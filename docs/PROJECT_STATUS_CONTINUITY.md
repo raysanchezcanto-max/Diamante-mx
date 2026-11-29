@@ -31,3 +31,7 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 - LMB Pericos: comunicado oficial 6/nov anuncia regreso de Sergio Omar Gastélum para 2027; entrevista 23/nov confirma el mismo nombramiento. Un solo evento con URL primaria y URL relacionada exacta.
 - LMP Charros: presentación oficial 14/sep confirma continuidad de Benjamín Gil para 2026–27; ratificación, no contratación nueva ni alta de jugador. Separada de su nombramiento LMB en Diablos.
 - No registrar invitados a pretemporada ni jugadores de academia como altas oficiales. Pruebas agregadas; compilación y QA de producción pendientes.
+
+## QA Pericos y Charros — 28/nov/2026
+- Commit funcional df967c0: Vercel READY, producción (dpl_HhX3NZniMhKUV3uhPi6xAooTVYBS). HTTP 200 en Resumen y Movimientos de Pericos y Charros. Gastélum y Gil aparecen con fecha y categoría correctas, un evento por equipo.
+- La entrevista de Gastélum aparece en titulares laterales sin etiqueta documentada. Se añade el mismo criterio de URL exacta para cuerpo técnico en los titulares laterales de los cuatro componentes LMB/LMP, y de regreso anunciado en los dos LMB. Sin crear eventos adicionales ni alterar navegación externa. Pruebas de regresión agregadas; pendiente nuevo build y comprobación del distintivo en producción. QA visual manual pendiente.

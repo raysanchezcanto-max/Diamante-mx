@@ -319,7 +319,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                   {displayedStories.slice(4,11).map((story,i)=>(
                     <a href={story.url} target="_blank" rel="noopener noreferrer" key={story.url}>
                       <span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span>
-                      <strong>{story.title}</strong>
+                      <strong>{story.title}{verifiedStaffNewsForClub("LMB","algodoneros",story.url).length>0&&<small className="clubSmallNote"> · CUERPO TÉCNICO · EVENTO DOCUMENTADO</small>}{verifiedLmbPlayerNewsForClub("algodoneros",story.url).length>0&&<small className="clubSmallNote"> · REGRESO ANUNCIADO · NO ALTA DE ROSTER</small>}</strong>
                     </a>
                   ))}
                 </div>

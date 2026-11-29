@@ -268,7 +268,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
                     {headlines.map((story,i)=>(
                       <a href={story.url} target="_blank" rel="noopener noreferrer" key={story.url}>
                         <span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span>
-                        <strong>{story.title}{transferLinked(story.url)&&<small className="clubSmallNote"> · CESIÓN DE DERECHOS DOCUMENTADA</small>}</strong>
+                        <strong>{story.title}{verifiedStaffNewsForClub("LMB",club.slug,story.url).length>0&&<small className="clubSmallNote"> · CUERPO TÉCNICO · EVENTO DOCUMENTADO</small>}{verifiedLmbPlayerNewsForClub(club.slug,story.url).length>0&&<small className="clubSmallNote"> · REGRESO ANUNCIADO · NO ALTA DE ROSTER</small>}{transferLinked(story.url)&&<small className="clubSmallNote"> · CESIÓN DE DERECHOS DOCUMENTADA</small>}</strong>
                       </a>
                     ))}
                   </div>

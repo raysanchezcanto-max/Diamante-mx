@@ -172,7 +172,7 @@ export default async function AlgodonerosLmpProfile({searchParams}:Props){
             <div className="clubSideHeading"><h2>{COPY.summary.headlineTitle}</h2><span>LMP</span></div>
             <div className="clubHeadlines">
               {news.slice(5,8).map((story,i)=><a href={story.url} key={story.url} target="_blank" rel="noopener noreferrer">
-                <span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span><strong>{story.title}</strong>
+                <span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span><strong>{story.title}{verifiedStaffNewsForClub("LMP","algodoneros",story.url).length>0&&<small className="clubSmallNote"> · CUERPO TÉCNICO · EVENTO DOCUMENTADO</small>}</strong>
               </a>)}
             </div>
             {!news.length&&<p className="clubSmallNote">Sin publicaciones verificadas en este momento.</p>}

@@ -103,7 +103,7 @@ export default function LmpDirectoryClubProfile({club,view,roster,news,record,fi
     </div>
     <aside className="clubSideRight">
      <section className="clubPanel"><div className="clubSideHeading"><h2>{COPY.summary.headlineTitle}</h2><span>LMP</span></div>
-      <div className="clubHeadlines">{news.slice(6,8).map((story,i)=><a key={story.url} href={story.url} target="_blank" rel="noopener noreferrer"><span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span><strong>{story.title}</strong></a>)}</div>
+      <div className="clubHeadlines">{news.slice(6,8).map((story,i)=><a key={story.url} href={story.url} target="_blank" rel="noopener noreferrer"><span className="clubHeadlineIndex">{String(i+1).padStart(2,"0")}</span><strong>{story.title}{verifiedStaffNewsForClub("LMP",club.slug,story.url).length>0&&<small className="clubSmallNote"> · CUERPO TÉCNICO · EVENTO DOCUMENTADO</small>}</strong></a>)}</div>
       {!news.length&&<p className="clubSmallNote">Sin publicaciones individuales verificadas en esta consulta.</p>}
      </section>
      <section className="clubPanel"><div className="clubSideHeading"><h2>Historia</h2><span>LMP</span></div><p>Palmarés histórico de {club.name}, títulos y sede actual.</p><a className="clubDirectoryDetailLink" href={home+"?vista=historia"}>Historia del equipo ↗</a></section>

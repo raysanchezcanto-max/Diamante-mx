@@ -820,4 +820,10 @@ for(const p of ["app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodoneros/p
  const page=read(p);check(/export const revalidate\s*=\s*900/.test(page),p+" 15-minute SSR cache");
 }
 check(read("app/equipos/lmb/[slug]/page.tsx").includes("EN SEGUIMIENTO · SIN CONFIRMACIÓN OFICIAL"),"Press rumor visually separated from official story");
+for(const file of ["app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodoneros/page.tsx","components/LmpDirectoryClubProfile.tsx","app/equipos/lmp/algodoneros/page.tsx"]) {
+ const source=read(file); const start=source.indexOf('className="clubHeadlineIndex"');
+ const headline=source.slice(start,source.indexOf("</a>",start));
+ check(start>=0 && headline.includes("verifiedStaffNewsForClub(") && headline.includes("CUERPO TÉCNICO · EVENTO DOCUMENTADO"),"Verified staff label also appears in lateral headlines: "+file);
+ if(file.includes("/lmb/")) check(headline.includes("verifiedLmbPlayerNewsForClub("),"LMB verified return label also appears in lateral headlines: "+file);
+}
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");
