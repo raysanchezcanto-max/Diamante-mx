@@ -24,6 +24,12 @@ export type VerifiedPersonnelEvent = {
 
 const EVENTS: readonly VerifiedPersonnelEvent[] = [
   {
+    league:"LMP",clubSlug:"caneros",date:"2026-06-24",person:"Chris Coste",role:"Mánager",
+    kind:"ratification",effectiveSeason:"2026–27",
+    url:"https://editor.lmp.mx/caneros-ratifica-a-chris-coste/",
+    description:"Cañeros de Los Mochis confirmó la continuidad de Chris Coste como mánager para 2026–27, tras relevar a Félix Fermín al cierre de la temporada anterior. No es una nueva contratación.",
+  },
+  {
     league:"LMB",clubSlug:"pericos",date:"2026-11-06",person:"Sergio Omar Gastélum",role:"Mánager",
     kind:"appointment",effectiveSeason:"2027",
     url:"https://lmb.com.mx/noticias/sergio-omar-gastelum-regresa-al-timon-de-los-pericos-de-puebla",

@@ -826,4 +826,8 @@ for(const file of ["app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodonero
  check(start>=0 && headline.includes("verifiedStaffNewsForClub(") && headline.includes("CUERPO TÉCNICO · EVENTO DOCUMENTADO"),"Verified staff label also appears in lateral headlines: "+file);
  if(file.includes("/lmb/")) check(headline.includes("verifiedLmbPlayerNewsForClub("),"LMB verified return label also appears in lateral headlines: "+file);
 }
+const costeUrl="https://editor.lmp.mx/caneros-ratifica-a-chris-coste/";
+check(verifiedPersonnelEventsForClub("LMP","caneros").some(e=>e.person==="Chris Coste" && e.kind==="ratification" && e.date==="2026-06-24" && e.url===costeUrl),"Cañeros official June ratification is independent of earlier interim role");
+check(verifiedStaffNewsForClub("LMP","caneros",costeUrl).length===1 && verifiedStaffNewsForClub("LMP","charros",costeUrl).length===0,"Coste primary announcement links only to Cañeros");
+check(read("lib/lmbMovements.ts").includes('BASE + "/noticias/lmb-movimientos-en-listas-de-reserva-19-de-noviembre-de-2026"'),"Verified Acereros-Leones rights bulletin stays in historical candidate set");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");

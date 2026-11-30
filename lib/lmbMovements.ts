@@ -58,6 +58,7 @@ const VERIFIED_TRANSFER_BULLETINS = [
   BASE + "/noticias/lmb-movimientos-en-listas-de-reserva-7-de-octubre-de-2026",
   BASE + "/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
   BASE + "/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+  BASE + "/noticias/lmb-movimientos-en-listas-de-reserva-19-de-noviembre-de-2026",
 ];
 
 function movementDate(url: string): string | null {

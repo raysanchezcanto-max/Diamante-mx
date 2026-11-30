@@ -35,3 +35,8 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 ## QA Pericos y Charros — 28/nov/2026
 - Commit funcional df967c0: Vercel READY, producción (dpl_HhX3NZniMhKUV3uhPi6xAooTVYBS). HTTP 200 en Resumen y Movimientos de Pericos y Charros. Gastélum y Gil aparecen con fecha y categoría correctas, un evento por equipo.
 - La entrevista de Gastélum aparece en titulares laterales sin etiqueta documentada. Se añade el mismo criterio de URL exacta para cuerpo técnico en los titulares laterales de los cuatro componentes LMB/LMP, y de regreso anunciado en los dos LMB. Sin crear eventos adicionales ni alterar navegación externa. Pruebas de regresión agregadas; pendiente nuevo build y comprobación del distintivo en producción. QA visual manual pendiente.
+
+## Auditoría Acereros y Cañeros — 30/nov/2026
+- b8aac4f READY en Vercel, producción, alias sin error. Resumen Pericos HTTP 200; la entrevista ya no apareció entre titulares, distintivo pendiente de observación.
+- Acereros y Leones: HTTP 200 en ambas vistas Movimientos; Andretty Cordero Medina, 19/nov, cesión definitiva Acereros → Leones, dirección y contraparte correctas, un registro por ficha. Se conserva el boletín del 19/nov en el conjunto histórico para no perderlo por ventana reciente.
+- Cañeros: comunicado LMP del 24/jun/2026 confirma ratificación de Chris Coste para 2026–27; faltaba evento independiente. El historial público registra interinato en boletín mixto del 18/dic/2025; no se modifica ni duplica ese registro. Se añade ratificación y pruebas. El comunicado de cuerpo técnico del 17/sep devolvió 403 al abrirse, no se añaden coaches no corroborados. Pendientes build, QA de ratificación y análisis de clasificación de boletines mixtos.
