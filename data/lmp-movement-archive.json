@@ -1,4 +1,2029 @@
 {
   "version": 1,
-  "clubs": {}
+  "clubs": {
+    "aguilas": [
+      {
+        "date": "2026-11-24",
+        "description": "Águilas de Mexicali informa la activación de Vinny Nittoli, Ángel López Atondo, Tomás Telis y Antonio Castañeda. Desactivando a David Reyes, Sergio Garcia-Repper, Chuckie Robinson y Jonathan Ornelas."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Águilas de Mexicali informa la activación de Sergio García-Repper, desactivando a Ángel López Atondo."
+      },
+      {
+        "date": "2026-11-21",
+        "description": "Águilas de Mexicali informa la activación del receptor Alejandro Flores Carrillo, desactivando a Brandon Jaime."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Águilas de Mexicali informa la activación de Ángel López Atondo, desactivando a Jake Garland."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Águilas de Mexicali informa la desactivación de Sergio García-Repper, activando en su lugar a Alain Peña."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Águilas de Mexicali informa las siguientes activaciones: Sergio García-Repper, Yamil Castillo y Brandon Jaime. Desactivando a Ángel López Atondo, Jesús Alain Peña y Alejandro Flores."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Águilas de Mexicali da de alta a Gil Velázquez #4 como manager del equipo."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Águilas de Mexicali desactiva a Phillip Evans, Yamil Castillo y Sergio García-Repper; activando a Kai Murphy, Ángel López Atondo y Jesús Alain Peña."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Águilas de Mexicali informa la activación del lanzador Valente Bellozo, inactivando a Jesús Alain Peña."
+      },
+      {
+        "date": "2026-11-06",
+        "description": "Águilas de Mexicali informa la inactivación de Clay Dungan, Zac Rosscup, Daniel Nuñez y Antonio Castañeda; activando en su lugar a Taiki Sekine, Angel Perdomo, Sergio Garcia-Repper y Yamil Castillo."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Águilas de Mexicali informa la activación de Jonathan Ornelas y Daniel Nuñez, inactivando a Sergio García-Repper y Yamil Castillo."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Águilas de Mexicali inactiva a Daniel Nuñez, activando en su lugar al lanzador Ángel López Atondo."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Águilas de Mexicali activa a Yamil Castillo, inactivando para hacer la activación a Alain Peña."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Águilas de Mexicali inactivan a Yamil Castillo y Roberto Gonzalez, activando en su lugar al lanzador Sergio Garcia-Repper y el jardinero Antonio Castañeda."
+      },
+      {
+        "date": "2026-10-25",
+        "description": "Águilas de Mexicali inactiva de su plantilla a Daniel Nuñez, activando en su lugar a Roberto González."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Águilas de Mexicali activa a los lanzadores Daniel Nuñez y Alonso Becerra, desactivando a Sergio García-Repper y Roberto González."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Águilas de Mexicali inactiva a Alonso Becerra, activando en su lugar al lanzador Ángel López Atondo."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Águilas de Mexicali informa la activación de Jesús Alain Peña, inactivando a Angel Atondo."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Águilas de Mexicali inactiva al lanzador Yamil Castillo, para activar al lanzador Daniel Nuñez."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Águilas de Mexicali inactiva de su plantilla al jugador de cuadro Roberto Gonzalez y al lanzador Sergio García-Repper Torres. Activando en su lugar a Fernando Lozano y Alonso Becerra."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Águilas de Mexicali inactiva a Daniel Alejandro Nuñez, Roberto Ramos y Alonso Becerra. Activando a Phillip Evans, Jacob Garland y Roberto González."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Águilas de Mexicali activa al lanzador Yamil Castillo y desactivan al lanzador Jesús Peña."
+      },
+      {
+        "date": "2026-08-31",
+        "description": "Águilas de Mexicali ceden los derechos definitivos del lanzador derecho José Isidro Márquez Mendívil a Algodoneros de Guasave, recibiendo a cambio al jugador de cuadro Roberto Ramos."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Águilas de Mexicali para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Edgar Benítez (PD)."
+      },
+      {
+        "date": "2026-06-23",
+        "description": "Águilas de Mexicali registra como PRIMERA FIRMA al siguiente jugador: Gael Moroyoqui Arce (PD) en la posición número 70 que estaba libre."
+      },
+      {
+        "date": "2026-04-15",
+        "description": "Águilas de Mexicali ceden los derechos definitivos del jardinero Leo Heras y el lanzador derecho Roque Gutiérrez a Algodoneros de Guasave, recibiendo a cambio al jugador de cuadro Esteban Quiroz y el lanzador derecho Norman Elenes."
+      },
+      {
+        "date": "2026-01-11",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: A partir de esta fecha, damos de alta en la plantilla de activos al jugador de cuadro Willie Calhoun."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: Retroactivo a la fecha 29 de diciembre, inactivamos al receptor Gilberto Vizcarra, quien consentimos podrá ser activado a partir del día 3 de enero, y toma su lugar en la plantilla de activos el receptor Julián León. A partir de esta fecha, inactivamos al jugador de cuadro Raudy Read, y toma su lugar en la plantilla de activos el receptor Alexis Wilson. A partir de esta fecha, inactivamos al jardinero Ren Tachioka, y toma su lugar en la plantilla de activos el jugador de cuadro Cade Gotta. A partir de esta fecha, inactivamos al lanzador zurdo Tomás Solís, y toma su lugar en la plantilla de activos el lanzador derecho Mark Simon. A partir de esta fecha, damos de alta como entrenador al Sr. Alfonso Jiménez."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: Retroactivo a la fecha 24 de diciembre, inactivamos al receptor Julián León, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Irving López. Retroactivo a la fecha 1 de diciembre, inactivamos al jugador de cuadro Gilberto Carrera, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Lozano."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 20 de noviembre, inactivamos al receptor Alen Pineda, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Sergio García-Repper."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Sergio García-Repper, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el jardinero Norberto Obeso."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 21 de diciembre, inactivamos al jardinero Norberto Obeso, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el jardinero Manuel Orduño."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 19 de diciembre, inactivamos al jardinero Manuel Orduño, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Sergio García-Repper."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: A partir de esta fecha, damos de baja como mánager al Sr. Pat Listach, y ocupa su lugar el Sr. Roberto Vizcarra. Retroactivo a la fecha 22 de diciembre, inactivamos al jardinero Cade Gotta, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el jardinero Manuel Orduño. Retroactivo a la fecha 15 de noviembre, inactivamos al jardinero Antonio Castañeda, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el receptor Alen Pineda. Retroactivo a la fecha 17 de diciembre, inactivamos al lanzador derecho Sergio García-Reepper, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Alonso Becerra."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: A partir de la fecha 24 de diciembre, inactivamos al jugador de cuadro Irving López, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Gilberto Carrera."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Alonso Becerra, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Sergio García-Repper. A partir de esta fecha, inactivamos al lanzador zurdo Yoennis Yera, quien consentimos podrá ser activado a partir del día 2 de enero, y toma su lugar en la plantilla de activos el jardinero Ren Tachioka."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 20 de diciembre, inactivamos al receptor Alen Pineda, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el jardinero Antonio Castañeda."
+      },
+      {
+        "date": "2025-12-20",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 19 de diciembre, inactivamos al jardinero Manuel Orduño, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el receptor Alejandro Flores."
+      },
+      {
+        "date": "2025-12-19",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: retroactivo a la fecha 18 de diciembre, inactivamos al jardinero Ren Tachioka quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Raudy Read."
+      },
+      {
+        "date": "2025-12-18",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: retroactivo a la fecha 15 de diciembre, inactivamos al receptor Alejandro Flores quien consentimos podrá ser activado a partir del día 20 de diciembre, y toma su lugar en la plantilla de activos el receptor Alen Pineda. Retroactivo a la fecha 17 de diciembre, inactivamos al lanzador derecho Sergio García-Repper quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Valente Bellozo."
+      },
+      {
+        "date": "2025-12-16",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: retroactivo a la fecha 13 de diciembre, inactivamos al lanzador derecho Fernando Lozano, quien consentimos podrá ser activado a partir del día 20 de diciembre, y toma su lugar en la plantilla de activos el jardinero Manuel Orduño."
+      },
+      {
+        "date": "2025-12-16",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: retroactivo a la fecha 15 de diciembre, inactivamos al jugador de cuadro Phillip Evans, quien consentimos podrá ser activado a partir del día 20 de diciembre, y toma su lugar en la plantilla de activos el jardinero Ren Tachioka. A partir de esta fecha, damos de baja como entrenador al Sr. Bronswell Patrick."
+      },
+      {
+        "date": "2025-12-14",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 11 de diciembre, inactivamos al jardinero Ren Tachioka, quien consentimos podrá ser activado a partir del día 16 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Yoennis Yera."
+      },
+      {
+        "date": "2025-12-11",
+        "description": "Águilas de Mexicali otorga en préstamo para las temporadas 2025-26 y 2026-27 a Luis Santos (IF) al club Jaguares de Nayarit."
+      },
+      {
+        "date": "2025-12-11",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 1 de diciembre, inactivamos al jardinero Manuel Orduño, quien consentimos podrá ser activado a partir del día 12 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Kurt Heyer."
+      },
+      {
+        "date": "2025-12-09",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: Retroactivo a la fecha 8 de diciembre, inactivamos al lanzador zurdo Jason Blanchard, quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el jardinero Manuel Orduño."
+      },
+      {
+        "date": "2025-12-04",
+        "description": "Águilas de Mexicali ceden los derechos definitivos de Trevor Kuncl (PD) al club de beisbol Algodoneros de Guasave, recibiendo a cambio a Wynton Bernard (OF)."
+      },
+      {
+        "date": "2025-12-04",
+        "description": "El club de beisbol Águilas de Mexicali realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho C. J. Van Eyk, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el jardinero Wynton Bernard."
+      },
+      {
+        "date": "2025-12-03",
+        "description": "Águilas de Mexicali da de alta como batboy al Sr. Miguel Ángel Mena."
+      },
+      {
+        "date": "2025-12-03",
+        "description": "El club de beisbol Águilas de Mexicali realiza los siguientes movimientos: Retroactivo a la fecha 28 de noviembre, inactivamos al jugador de cuadro Luis Santos, quien consentimos podrá ser activado a partir del día 4 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Tomás Solís. Retroactivo a la fecha 1 de diciembre, inactivamos al jugador de cuadro Gilberto Carrera, quien consentimos podrá ser activado a partir del día 4 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Sergio García-Repper. Retroactivo a la fecha 1 de diciembre, inactivamos al jardinero Manuel Orduño, quien consentimos podrá ser activado a partir del día 6 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Marco Jaime."
+      }
+    ],
+    "naranjeros": [
+      {
+        "date": "2026-11-29",
+        "description": "Naranjeros de Hermosillo informa la activación de Francisco Lugo y Zac Grotz. Desactivando a Elvin Carrillo y Nick Margevicius."
+      },
+      {
+        "date": "2026-11-28",
+        "description": "Naranjeros de Hermosillo informa la desactivación de Raúl Barrón, Rolando Mora y Ángel Hernández. Activando en su lugar a Saúl Soto, Augusto Mendieta y Omar Muñoz."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Naranjeros de Hermosillo informa la desactivación de Cristhofer Lozoya, Colten Brewer y Jorge Ramírez. Activando en su lugar Rolando Mora, Willie Calhoun y Agustín Acosta."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Naranjeros de Hermosillo informa la activación de Cristhofer Lozoya, desactivando a Augusto Mendieta."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Naranjeros de Hermosillo informa la desactivación de Cristhofer Lozoya, Omar Muñoz, Saúl Soto, Edson García y Luis González. Activando en su lugar a Eduardo Vera, Miguel Guzmán, Ángel Gabriel Hernández, Augusto Mendieta y Elvin Carrillo."
+      },
+      {
+        "date": "2026-11-24",
+        "description": "Naranjeros de Hermosillo informa la activación de Blake Cederlind, Omar Muñoz, Jorge Ramírez y Cristhofer Lozoya. Desactivando a Nick Solak, Augusto Mendieta, Sergio Burruel y Ángel Hernández."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Naranjeros de Hermosillo informa la activación del lanzador derecho Saúl Soto, desactivando a Rolando Mora."
+      },
+      {
+        "date": "2026-11-21",
+        "description": "Naranjeros de Hermosillo informa la activación de los lanzadores Rolando Mora y Orlando González. Desactivando a Saúl Soto y Enrique Castillo."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Naranjeros de Hermosillo informa la desactivación del lanzador zurdo Ángel Camacho y el lanzador derecho Orlando González, activando en su lugar a los lanzadores derechos Ángel Hernández y Saúl Soto."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Naranjeros de Hermosillo informa la desactivación de Saúl Soto y Omar Muñoz, activando en su lugar a Enrique Castillo y Ángel Camacho."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Naranjeros de Hermosillo desactiva a Ángel Hernández, Cristhofer Lozoya y Miguel Guzmán, activando al lanzador derecho Saúl Soto, al lanzador derecho Omar Muñoz y al jugador de cuadro Milán Tolentino."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Naranjeros de Hermosillo activa a Augusto Mendieta y Cristhofer Lozoya, desactivando a Rolando Mora y Eduardo Vera."
+      },
+      {
+        "date": "2026-11-15",
+        "description": "Naranjeros de Hermosillo informa la activación de Raúl Barrón, Omar Muñoz y Rolando Mora. Desactivando a Ángel Camacho, Cristhofer Lozoya y Augusto Mendieta."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Naranjeros de Hermosillo informa la activación de Cristhofer Lozoya, Ángel Hernández y Jimmy Burnette, desactivando de la plantilla a Joel Ibarra, Orlando González y Zac Grotz."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Naranjeros de Hermosillo informa la activación de Bryan Sammons, Agustín Murillo, Joel Ibarra y Augusto Mendieta. Inactivando a Matt Foster, Cristhofer Lozoya, Omar Muñoz y Agustín Acosta."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Naranjeros de Hermosillo informa la activación de los lanzadores Eduardo Vera y Ángel Hernández, desactivando a Cristhofer Lozoya y Ángel Camacho."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Naranjeros de Hermosillo desactiva a Rolando Mora y Ángel Hernández, activando en su lugar a Cristhofer Lozoya y Ángel Camacho."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Naranjeros de Hermosillo desactiva a Ángel Camacho para activar en su lugar a Augusto Mendieta."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Naranjeros de Hermosillo inactiva a Orlando González y Jimmy Burnette, para de igual forma activar a Rolando Mora y Matt Foster."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Naranjeros de Hermosillo inactiva de su plantilla a Augusto Mendieta, activando en su lugar a Joel Ibarra."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Naranjeros de Hermosillo informa la activación del lanzador Rolando Mora, inactivando a Ángel Hernández."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Naranjeros de Hermosillo inactiva a Christofer Lozoya y Ángel Camacho, activando en su lugar a Augusto Mendieta y Ángel Hernández."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Naranjeros de Hermosillo inactiva de su plantilla a Ángel Hernández, activando en su lugar a Orlando González."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Naranjeros de Hermosillo inactiva de su plantilla a Saúl Soto, Orlando González, Augusto Mendieta y Rolando Mora, para tomar su lugar Joel Ibarra, Cristhofer Lozoya, Ángel Camacho y Ángel Hernández."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Naranjeros de Hermosillo informa la activación de Rolando Mora y Gabriel Gutiérrez, desactivando al lanzador Ángel Hernández y al receptor César Salazar."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Naranjeros de Hermosillo inactiva a Joel Ibarra, activando en su lugar al lanzador derecho Saúl Soto."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "El Club Naranjeros de Hermosillo inactivaron a Matt Foster, Augusto Mendieta, Cristhofer Lozoya y Francisco Lugo. Activando en su lugar al jugador de cuadro Rubén Ibarra, el lanzador José Samayoa, el lanzador Orlando González y el lanzador derecho Saúl Soto."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Naranjeros de Hermosillo activa a los lanzadores Nick Margevicius, Augusto Mendieta y Cristhofer Lozoya. Desactivando de la plantilla a Rolando Mora, Enrique Castillo y Orlando González."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Naranjeros de Hermosillo inactiva al lanzador derecho Cristhofer Lozoya y al lanzador derecho Augusto Mendieta. Activa en su lugar al lanzador derecho Orlando González y al lanzador derecho José Rolando Mora."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Naranjeros de Hermosillo desactivan al lanzador zurdo Ángel Camacho y al lanzador derecho Orlando González, para activar al lanzador derecho Wilmer Ríos y al lanzador derecho Christhofer Lozoya."
+      },
+      {
+        "date": "2026-08-21",
+        "description": "Naranjeros de Hermosillo otorga en préstamo, exclusivamente para la Temporada 2026-27, al lanzador zurdo Jorge Rodríguez a Cañeros de Los Mochis."
+      },
+      {
+        "date": "2026-07-13",
+        "description": "Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán."
+      },
+      {
+        "date": "2026-07-13",
+        "description": "Naranjeros de Hermosillo da de baja al lanzador derecho Jesús Guillermo Rodríguez para ajustar su lista de reservas a 70 jugadores."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Naranjeros de Hermosillo para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Francisco Lugo (OF), Gabriel Gutiérrez (C), José Albertos (PD), Jesús Loya (OF) y Jaime Melendez (PD)."
+      },
+      {
+        "date": "2026-07-01",
+        "description": "Naranjeros de Hermosillo ceden los derechos de Gabriel Gutiérrez (C) a Yaquis de Cd. Obregón, recibiendo a cambio el derecho de seleccionar en la tercera ronda del DRAFT 2026 de jugadores nacionales que había otorgado Naranjeros de Hermosillo en el boletín 17/2026."
+      },
+      {
+        "date": "2026-06-30",
+        "description": "Naranjeros de Hermosillo ceden el derecho de seleccionar en la tercera ronda del DRAFT 2026 de jugadores nacionales a Yaquis de Cd. Obregón, recibiendo a cambio al receptor Gabriel Gutiérrez."
+      },
+      {
+        "date": "2026-06-30",
+        "description": "Naranjeros de Hermosillo da de baja al PZ Oscar Samaniego para ajustar su lista de reservas a 70."
+      },
+      {
+        "date": "2026-06-22",
+        "description": "Naranjeros de Hermosillo registra como PRIMERA FIRMA a los siguientes jugadores: Héctor Yael Cancio Icedo (PD) en la posición número 70 que estaba libre. Eduardo Alán Villegas Báez (PD) en la posición número 45, dejando libre a Luis Ángel Olivarría (PZ). José Miguel Acuña Montaño (PD) en la posición número 47, dejando libre a Oswaldo Pacheco (PZ)."
+      },
+      {
+        "date": "2026-05-15",
+        "description": "Naranjeros de Hermosillo registra el contrato del lanzador derecho Colten Brewer, dejando libre de su reserva extranjera al jardinero T. T. Bowens. Así mismo, registra el contrato del lanzador zurdo Jimmy Burnette, dejando libre de su reserva extranjera al lanzador zurdo Chase Jessee."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: Retroactivo a la fecha 24 de diciembre, inactivamos al jugador de cuadro Elvin Carrillo, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Reivaj García. A partir de esta fecha, inactivamos al lanzador derecho Daniel Missaki, y toma su lugar en la plantilla de activos el lanzador zurdo Braulio Torres-Pérez. A partir de esta fecha, inactivamos al lanzador derecho Rolando Mora, y toma su lugar en la plantilla de activos el lanzador zurdo Jorge Rodríguez. A partir de esta fecha, inactivamos al lanzador zurdo Diego Galúe, y toma su lugar en la plantilla de activos el lanzador derecho Orlando González."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Jorge Rodríguez, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Diego Galúe. A partir de esta fecha, inactivamos al lanzador derecho Orlando González, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Enrique Castillo. Retroactivo a la fecha 29 de diciembre, inactivamos al lanzador derecho Touki Toussaint, quien consentimos podrá ser activado a partir del día 8 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Garrett Dávila. A partir de esta fecha, inactivamos al jardinero Jesús Loya, quien consentimos podrá ser activado a partir del día 4 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Elvin Carrillo."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Diego Galúe, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Orlando González."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho José Albertos, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Diego Galúe. A partir de esta fecha, inactivamos al lanzador derecho Enrique Castillo, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Ozzie Méndez. A partir de esta fecha, inactivamos al lanzador derecho Orlando González, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Rolando Mora. A partir de esta fecha, inactivamos al jardinero José Cardona, quien consentimos podrá ser activado a partir del día 2 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Jorge Rodríguez. Retroactivo a la fecha 22 de diciembre, inactivamos al lanzador derecho Paul Campbell, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Andretty Cordero."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: Retroactivo a la fecha 12 de diciembre, inactivamos al jardinero Francisco Lugo, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el jardinero Jesús Loya. Retroactivo a la fecha 24 de diciembre, inactivamos al jugador de cuadro Elvin Carrillo, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Edson García."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: Retroactivo a la fecha 12 de diciembre, inactivamos al lanzador derecho Rolando Mora, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Omar Cruz. Retroactivo a la fecha 21 de diciembre, inactivamos al receptor Andrés Sosa, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho José Albertos."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador zurdo Jorge Rodríguez, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Enrique Castillo. Retroactivo a la fecha 24 de diciembre, inactivamos al jardinero Todd Lott, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el jardinero Daniel Johnson."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Diego Galúe, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Jorge Rodríguez."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Enrique Castillo, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Orlando González. Retroactivo a la fecha 20 de diciembre, inactivamos al jugador de cuadro Edson García, quien consentimos podrá ser activado a partir del día 25 de diciembre, y toma su lugar en la plantilla de activos el jardinero Francisco Lugo."
+      },
+      {
+        "date": "2025-12-21",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza el siguiente movimiento: Retroactivo a la fecha 12 de diciembre, inactivamos al lanzador zurdo Jorge Rodríguez, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Enrique Castillo."
+      },
+      {
+        "date": "2025-12-20",
+        "description": "El club de beisbol Naranjeros de Hermosillo realiza los siguientes movimientos: Retroactivo a la fecha 11 de diciembre, inactivamos al jardinero Francisco Lugo, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Isaac Paredes. A partir de esta fecha, inactivamos al lanzador derecho Enrique Castillo, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Diego Galúe. A partir de esta fecha, inactivamos al lanzador derecho José Albertos, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el receptor Sergio Burruel. A partir de esta fecha, inactivamos al lanzador derecho Orlando González, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Rolando Mora."
+      }
+    ],
+    "yaquis": [
+      {
+        "date": "2026-11-22",
+        "description": "Yaquis de Obregón informa la activación de Cristian Alvarado, desactivando al lanzador derecho Finn del Bonta Smith."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Yaquis de Obregón informa la activación de Tomoya Inoue y Jesús Guerrero, desactivando a Jorge Alfaro y Edgar Gallegos."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Yaquis de Obregón informa la activación de Jesús Broca, desactivando al lanzador derecho Giovanni Vargas."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Yaquis de Obregón activa a Giovanni Vargas, Alfredo Hurtado y Kouki Kajiwara. Desactivando a Jesús Broca, Jesús Guerrero y Dominic Pipkin."
+      },
+      {
+        "date": "2026-11-15",
+        "description": "Yaquis de Obregón informa la activación del lanzador zurdo Jesús Broca, inactivando a Giovanni Vargas."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Yaquis de Obregón informa la desactivación de Jesús Broca, activando en su lugar a Cristian Alvarado."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Yaquis de Obregón informa la activación de Jesús Luna, inactivando a Cristian Alvarado."
+      },
+      {
+        "date": "2026-11-12",
+        "description": "Yaquis de Obregón informa la activación del lanzador Jesús Broca, desactivando a Jesús Luna."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Yaquis de Obregón informa la activación de Jesús Luna en su plantilla, desactivando a Jesús Broca."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Yaquis de Obregón activa a Edgar Gallegos, inactivando a Jesús Luna."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Yaquis de Obregón informa la activación de Jesús Broca, desactivando a Edgar Gallegos."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Yaquis de Obregón activa a Cristian Alvarado, desactivando a Jesús Broca."
+      },
+      {
+        "date": "2026-11-06",
+        "description": "Yaquis de Obregón informa la activación de Jesús Broca, inactivando a Cristian Alvarado."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Yaquis de Obregón inactiva a Alfredo Hurtado, activando en su lugar a Jesús Guerrero."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Yaquis de Obregón informa el cambio de número de Guillermo Williamson, que ahora usará el #8."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Yaquis de Obregón activa al receptor Nestor Ríos, e inactiva al lanzador Jesús Broca."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Yaquis de Obregón informa la activación de Jesús Broca, inactivando a Alberto Leyva."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Yaquis de Obregón infoma la desactivación de la plantilla a Jesús Broca, para activar en su lugar a Jesús Luna."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Yaquis de Obregón inactiva a Nestor Ríos, activando en su lugar a Jesús Broca."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Yaquis de Obregón informa la inactivación de Nestor Ríos y Jesús Luna, activando en su lugar a Cristian Alvarado y Giovanni Vargas."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Yaquis de Obregón inactiva a Daniel Zazueta, Bryan Valenzuela y Kyle Garlick, activando en su lugar a Bryan Valenzuela, Antonis Macias y Calvin Mitchell."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Yaquis de Obregón informa la activación de Daniel Ponce de León y Cristian Alvarado, inactivando a Jesús Luna y Jeff Brigham."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Yaquis de Obregón inactiva de su plantilla a Cristian Alvarado, activando en su lugar a Edgar Gallegos."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Yaquis de Obregón desactiva al lanzador derecho Cristian Alvarado. En su lugar activa al lanzador derecho Finn del Bonta-Smith."
+      },
+      {
+        "date": "2026-07-06",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Yaquis de Cd. Obregón para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: José Juárez (PD)."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Yaquis de Cd. Obregón para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Luis Cabrera (PD), Juan Macías (PD), Rubén Salinas (PZ) y Javier Rodríguez (PZ)."
+      },
+      {
+        "date": "2026-06-22",
+        "description": "Yaquis de Cd. Obregón registra como PRIMERA FIRMA a los siguientes jugadores: Diego Humberto Serna Castelo (PZ) en la posición número 20, dejando libre a Jesse Chávez (PD). José Miguel Vega Valenzuela (PD) en la posición número 15, dejando libre a Martín Carrasco (PD). Ángel Valencia Contreras (PZ) en la posición número 52, dejando libre a Jorge Ramos Rubio (PD)."
+      },
+      {
+        "date": "2026-04-29",
+        "description": "Yaquis de Cd. Obregón registra el contrato del lanzador derecho Joey Krehbiel, dejando libre de su reserva extranjera al lanzador derecho Rubén Alaniz."
+      },
+      {
+        "date": "2026-04-15",
+        "description": "Yaquis de Cd. Obregón registra el contrato de jugador importado al jugador de cuadro Aledmys Díaz, dejando libre de su reserva extranjera al lanzador derecho Elián Leyva."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza los siguientes movimientos: Retroactivo a la fecha 23 de diciembre, inactivamos al jardinero Guillermo Williamson, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el receptor Fernando Villalobos. A partir de esta fecha, inactivamos al jardinero Taiki Sekine, y toma su lugar en la plantilla de activos el jugador de cuadro Domingo Leyba. A partir de esta fecha, inactivamos al lanzador derecho Elián Leyva, y toma su lugar en la plantilla de activos el jugador de cuadro Ramiro Peña. A partir de esta fecha, inactivamos al lanzador derecho Luis Romero, y toma su lugar en la plantilla de activos el jardinero Leobaldo Piña."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: Retroactivo a la fecha 23 de diciembre, inactivamos al lanzador zurdo Javier Rodríguez, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Raffi Vizcaíno."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: Retroactivo a la fecha 23 de diciembre, inactivamos al jardinero Braulio Cavero, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jonathan Aro."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza los siguientes movimientos: A partir de esta fecha, inactivamos al receptor Fernando Villalobos, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el jardinero Braulio Cavero. A partir de esta fecha, inactivamos al lanzador derecho Giovanni Vargas, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Josué Juárez."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: Retroactivo a la fecha 23 de diciembre, inactivamos al jardinero Braulio Cavero, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el receptor Fernando Villalobos."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Josué Juárez, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Giovanni Vargas."
+      },
+      {
+        "date": "2025-12-21",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Giovanni Vargas, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Josué Juárez."
+      },
+      {
+        "date": "2025-12-20",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza los siguientes movimientos: A partir de esta fecha, inactivamos al receptor Fernando Villalobos, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Antonis Macías. Retroactivo a la fecha 29 de noviembre, inactivamos al lanzador derecho Josué Juárez, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Elián Leyva."
+      },
+      {
+        "date": "2025-12-19",
+        "description": "El club de beisbol Yaquis de Obregón realiza los siguientes movimientos: a partir de esta fecha, inactivamos al lanzador derecho Luis Cabrera quien consentimos podrá ser activado a partir del día 20 de diciembre, y toma su lugar en la plantilla de activos el receptor Fernando Villalobos. Retroactivo a la fecha 15 de diciembre, inactivamos al lanzador derecho Brandon Brennan quien consentimos podrá ser activado a partir del día 25 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Romero. A partir de esta fecha, inactivamos al jugador de cuadro Riley Unroe quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Aníbal Cervantes."
+      },
+      {
+        "date": "2025-12-16",
+        "description": "El club de beisbol Yaquis de Obregón realiza el siguiente movimiento: retroactivo a la fecha 11 de diciembre, inactivamos al lanzador derecho Aníbal Cervantes, quien consentimos podrá ser activado a partir del día 17 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Javier Rodríguez."
+      },
+      {
+        "date": "2025-12-14",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Yaquis de Cd. Obregón para que incluya a su rostes de activos al siguiente jugador de la BOLSA DE LA LIGA: Javier Rodríguez (PZ)."
+      },
+      {
+        "date": "2025-12-13",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza los siguientes movimientos: A partir de esta fecha, inactivamos al receptor Fernando Villalobos, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el jardinero Braulio Cavero. Retroactivo a la fecha 7 de diciembre, inactivamos al lanzador derecho Rubén Alaniz, quien consentimos podrá ser activado a partir del día 17 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Giovanni Vargas."
+      },
+      {
+        "date": "2025-12-07",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: A partir de esta fecha, activamos al outifeld Alonso Gaitán."
+      },
+      {
+        "date": "2025-12-06",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: A partir de esta fecha, inactivamos al jugador de cuadro Matt McDermott, quien consentimos podrá ser activado a partir del día 11 de diciembre, y toma su lugar en la plantilla de activos el jardinero Taiki Sekine."
+      },
+      {
+        "date": "2025-12-06",
+        "description": "Yaquis de Cd. Obregón otorga en préstamo, exclusivo para la Temporada 2025-26 a Miguel Guzmán (OF) al club de beisbol Venados de Mazatlán, recibiendo a cambio por el mismo periodo a Alonso Gaitán (OF)."
+      },
+      {
+        "date": "2025-12-02",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: Retroactivo a la fecha 30 de noviembre, inactivamos al jardinero Zoilo Almonte, quien consentimos podrá ser activado a partir del día 5 de diciembre, y toma su lugar en la plantilla de activos el receptor Fernando Villalobos."
+      },
+      {
+        "date": "2025-11-30",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza los siguientes movimientos: A partir de esta fecha, inactivamos al jardinero Braulio Cavero, quien consentimos podrá ser activado a partir del día 1 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Juan Macías."
+      },
+      {
+        "date": "2025-11-30",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Yaquis de Cd. Obregón para que incluya a su plantilla de activos al siguiente jugador de la BOLSA DE LA LIGA: Juan Macías (PD)."
+      },
+      {
+        "date": "2025-11-28",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: Retroactivo a la fecha 27 de noviembre, inactivamos al lanzador derecho Giovanni Vargas, quien consentimos podrá ser activado a partir del día 29 de noviembre, y toma su lugar en la plantilla de activos el jugador de cuadro Juan Carlos Gamboa."
+      },
+      {
+        "date": "2025-11-26",
+        "description": "El club de beisbol Yaquis de Cd. Obregón realiza el siguiente movimiento: A partir de esta fecha, inactivamos al receptor Fernando Villalobos, quien consentimos podrá ser activado a partir del día 27 de noviembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Cabrera."
+      },
+      {
+        "date": "2025-11-26",
+        "description": "Yaquis de Cd. Obregón ceden los derechos definitivos de Saúl Vázquez (PZ) a Algodoneros de Guasave, recibiendo a cambio a Jesús Broca (PZ)."
+      }
+    ],
+    "caneros": [
+      {
+        "date": "2026-11-29",
+        "description": "Cañeros de Los Mochis informa la activación de Brander Guevara e Irving Cota. Desactivando a Yahír Gámez y Víctor Manuel García."
+      },
+      {
+        "date": "2026-11-28",
+        "description": "Cañeros de Los Mochis informa la activación de Francisco Pazos, Yahir Gámez y Víctor Manuel García. Desactivando a Sergio Rodríguez, Luis Roberto Urías y Mario Gómez."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Cañeros de Los Mochis informa la activación de Luis Roberto Urías y Mario Gómez. Desactivando a Yahír Gámez y Víctor Manuel García."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Cañeros de Los Mochis informa la desactivación de Alexander Armenta y Mario Gómez. Activando a Víctor Manuel García y Yahír Gámez."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Cañeros de Los Mochis informa la desactivación de Víctor Manuel García, Yahir Gámez, Irving Cota y Colten Davis. Activando en su lugar a Alexander Armenta, Sergio Rodríguez Murillo, Aarón Lugo y Mario Gómez."
+      },
+      {
+        "date": "2026-11-24",
+        "description": "Cañeros de Los Mochis activa a Irving Cota y Jorge Rodríguez, desactivando a Sergio Rodríguez y Aaron Lugo."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Cañeros de Los Mochis informa la activación de Sergio Rodríguez Murillo, desactivando en su lugar a Jorge Rodríguez."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Cañeros de Los Mochis informa la activación de Miguel Ángel León y Ramón Urías, desactivando a Alexander Armenta y Luis Roberto Urías."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Cañeros de Los Mochis informa la activación de Alexander Armenta, Yahir Gámez y Jayson Bass. Desactivando a Sergio Rodríguez, Raúl Castellón y Miguel Ángel León."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Cañeros de Los Mochis informa la activación de Miguel Ángel León, desactivando a Mario Gómez."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Cañeros de Los Mochis informa la activación de Víctor Manuel García, desactivando para realizar la activación a Alexander Armenta."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Cañeros de Los Mochis informa la activación de Alexander Armenta y Raúl Castellón, inactivando a Miguel Ángel León y Víctor Manuel García."
+      },
+      {
+        "date": "2026-11-12",
+        "description": "Cañeros de Los Mochis informa la activación de Luis Roberto Urías, desactivando a Jayson Bass."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Cañeros de Los Mochis informa la activación de Miguel Ángel León, desactivando a Raúl Castellón."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Cañeros de Los Mochis informa la activación de Raúl Castellón y Víctor Manuel García; desactivando a Miguel Ángel León y Alejandro Carrillo."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Cañeros de Los Mochis informa la activación de Erubiel Armenta, desactivando al lanzador Francisco Pazos."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Cañeros de Los Mochis activa a Francisco Pazos, desactivando a Raúl Castellón."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Cañeros de Los Mochis informa la activación de Alejandro Carrillo, desactivando Erubiel Armenta."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Cañeros de Los Mochis inactiva a Mallex Smith, Francisco Pazos y Mario Gómez; activando en su lugar a Konnor Ash, Raúl Castellón y Diego Soto."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Cañeros de Los Mochis informa la activación de Miguel Ángel León y Jayson Bass, desactivando a Diego Soto y Alejandro Carrillo."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Cañeros de Los Mochis activa en su plantilla a Miguel Ángel León, inactivando a Víctor Manuel García."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Cañeros de Los Mochis informa la inactivación de Francisco Pazos y Miguel Ángel León, activando en su lugar a los lanzadores Alejandro Carrillo y Víctor Manuel García."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Cañeros de Los Mochis inactiva a Raúl Castellón y Alejandro Carrillo, activando en su lugar a Francisco Pazos y Rainel Rosario."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Cañeros de Los Mochis informa la activación de Jonás Garibay, Raúl Castellón, Erubiel Armenta y Yusniel Díaz; inactivando a Jayson Bass, Miguel Ángel León, Victor Manuel García y Konnor Thomas."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Cañeros de Los Mochis informa la activación de Luis Roberto Urías, inactivando a Erubiel Armenta."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Cañeros de Los Mochis inactiva a Raúl Castellón, activando en su lugar al lanzador derecho Víctor Manuel García."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "El Club Cañeros de Los Mochis informa la desactivación de Francisco Pazos y Jonás Garibay; activando en su lugar a Raúl Castellón y Mario Gómez."
+      },
+      {
+        "date": "2026-10-20",
+        "description": "Cañeros de Los Mochis desactiva al lanzador zurdo Aljandro Carrillo, activando en su lugar al lanzador derecho Francisco Pazos."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Cañeros de Los Mochis desactivan al jugador de cuadro Luis Roberto Urías, al lanzador derecho Francisco Pazos y al lanzador zurdo Alejandro Carrillo. En su lugar activan al jugador de cuadro Luis Ángel Medina, al lanzador derecho Erubiel Armenta y al lanzador derecho Konnor Ash."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Cañeros de Los Mochis desactivan al lanzador zurdo Erubiel Armenta, en su lugar activan al lanzador derecho Luis Miguel Romero."
+      },
+      {
+        "date": "2026-08-21",
+        "description": "Cañeros de Los Mochis otorga en préstamo, exclusivamente para la Temporada 2026-27, al lanzador derecho Juan Gamez a Naranjeros de Hermosillo."
+      },
+      {
+        "date": "2026-08-03",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Cañeros de Los Mochis para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Heriberto Sánchez Nataren (PZ)."
+      },
+      {
+        "date": "2026-07-06",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Cañeros de Los Mochis para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: José Antonio Almeida (C) y Sergio Rodríguez (PZ)."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Cañeros de Los Mochis para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Gonzalo Flores (PD)."
+      },
+      {
+        "date": "2026-06-19",
+        "description": "Cañeros de Los Mochis registra como PRIMERA FIRMA a los siguientes jugadores: Santiago Guerrero Loera (PZ), en la posición número 4, dejando libre a Javier Alexis Arena Cota (PD). Carlos Daniel Meza Ruiz (PD), en la posición número 41, dejando libre a Damián Mora López (IF). Alejandro Raúl Rubio Meza (PD), en la posición número 55, dejando libre a Roque Salinas Sanmiguel (OF)."
+      },
+      {
+        "date": "2026-06-19",
+        "description": "Cañeros de Los Mochis registra el contrato del lanzador derecho Yoan López, dejando libre de su reserva extranjera al lanzador zurdo Ramón Pérez."
+      },
+      {
+        "date": "2026-05-20",
+        "description": "Cañeros de Los Mochis ceden los derechos definitivos del jugador de cuadro Alejo López a Jaguares de Nayarit, recibiendo a cambio al jardinero Randy Romero y al jugador de cuadro José Luis Robledo."
+      },
+      {
+        "date": "2026-05-20",
+        "description": "Cañeros de Los Mochis da de baja al jardinero Beder Gutiérrez para ajustar su lista de reservas a 70 jugadores."
+      },
+      {
+        "date": "2026-05-14",
+        "description": "Cañeros de Los Mochis registra el contrato del lanzador derecho Luis Romero, dejando libre de su reserva extranjera al jardinero Yusniel Díaz"
+      },
+      {
+        "date": "2026-05-11",
+        "description": "Cañeros de Los Mochis registra el contrato del jardinero Yusniel Díaz, dejando libre de su reserva extranjera al jardinero Josh Rehwaldt."
+      },
+      {
+        "date": "2026-05-07",
+        "description": "Cañeros de Los Mochis registra el contrato del jardinero Justin Connell, dejando libre de su reserva extranjera al jardinero Kyle Martin."
+      },
+      {
+        "date": "2026-04-15",
+        "description": "Cañeros de Los Mochis ceden los derechos definitivos del lanzador derecho Miguel Vázquez a Tomateros de Culiacán, recibiendo a cambio al lanzador zurdo Juan Pablo López."
+      },
+      {
+        "date": "2026-04-15",
+        "description": "Cañeros de Los Mochis ceden los derechos definitivos del receptor Juan Uriarte a Venados de Mazatlán, recibiendo a cambio al receptor Christopher Escárrega."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza los siguientes movimientos: Retroactivo a la fecha 30 de diciembre, inactivamos al jugador de cuadro Roberto Urías, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Juan Pablo López. A partir de esta fecha, inactivamos al lanzador derecho José Eduardo Luna, y toma su lugar en la plantilla de activos el lanzador derecho Darel Torres. A partir de esta fecha, inactivamos al jardinero Nick Williams, y toma su lugar en la plantilla de activos el lanzador derecho Edwyn Valle."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Christian Allegretti, quien consentimos podrá ser activado a partir del día 9 de enero, y toma su lugar en la plantilla de activos el lanzador derecho Miller Hogan. Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador derecho Jordy Arias, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jonás Garibay."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza el siguiente movimiento: Retroactivo a la fecha 27 de diciembre, inactivamos al lanzador derecho Tanner Kiest, quien consentimos podrá ser activado a partir del día 6 de enero, y toma su lugar en la plantilla de activos el jardinero Jimmy Kerrigan."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Juan Pablo López, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Manuel Urías Gastélum. Retroactivo a la fecha 21 de diciembre, inactivamos al lanzador derecho Jonás Garibay, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Rodolfo Amador. A partir de esta fecha, activamos al lanzador zurdo Christian Allegretti."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Manuel Urías Gastélum, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Juan Pablo López."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza el siguiente movimiento: Retroactivo a la fecha 22 de diciembre, inactivamos al jugador de cuadro Rodolfo Amador, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el jardinero Carlos Figueroa."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Cañeros de Los Mochis para que incluya a su rostes de activos al siguiente jugador de la BOLSA DE LA LIGA: Carlos Figueroa (OF)."
+      },
+      {
+        "date": "2025-12-18",
+        "description": "El club de beisbol Cañeros de Los Mochis realiza los siguientes movimientos: a partir de esta fecha inactivamos al lanzador derecho Yahir Gámez quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Juan Pablo López. A partir de esta fecha, damos de baja como manager al Sr. Félix Fermín y ocupa su lugar de manera interina, el Sr. Chris Coste."
+      }
+    ],
+    "tomateros": [
+      {
+        "date": "2026-11-24",
+        "description": "Tomateros de Culiacán informa la desactivación de Víctor Castañeda, Rafael Castañeda y Ramiro Peña. Activando en su lugar a Pedro Reyes, Axel Sauceda y Jesús Higuera."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Tomateros de Culiacán informa la activación de Enrique Burgos y Sebastián García. Desactivando a Axel Sauceda y Pedro Reyes."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Tomateros de Culiacán informa la desactivación de Rafael Nava, activando en su lugar a Robert Gsellman."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Tomateros de Culiacán activa en su plantilla al receptor Ildelfonso Ruíz, desactivando a Kevin Robledo."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Tomateros de Culiacán informa la activación de Pedro Reyes, inactivando a Rafael Nava."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Tomateros de Culiacán inactiva a Víctor Castañeda y Rafael Nava; activando en su lugar a Pedro Reyes y Baltazar Arredondo."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Tomateros de Culiacán informa la desactivación de Pedro Reyes y Baltazar Arredondo, activando en su lugar a José Luis Bravo y Rafael Nava."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Tomateros de Culiacán desactiva a Rafael Nava, activando en su lugar al lanzador derecho Pedro Reyes."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Tomateros de Culiacán inactiva al lanzador derecho Miguel Vázquez, activando en su lugar al lanzador zurdo Baltazar Arredondo."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Tomateros de Culiacán y Yaquis de Obregón intercambian vía préstamo a Edgar Torres y Fernando Flores, respectivamente. Siendo activados ambos en los plantillas de los equipos."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Tomateros de Culiacán inactiva a Baltazar Arredondo, activando al lanzador derecho Miguel Vázquez."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Tomateros de Culiacán informa la desactivación de Valentín Hernández y Christian Lucero, activando en su lugar a Joey Meneses y JP Martínez."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Tomateros de Culiacán activa al lanzador derecho Axel Sauceda, inactivando a Rafael Nava."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Tomateros de Culiacán inactiva a Axel Sauceda, activando en su lugar a Rafael Nava, lanzador derecho."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Tomateros de Culiacán informa la activación de Valentín Hernández, desactivando a JP Martínez."
+      },
+      {
+        "date": "2026-10-25",
+        "description": "Tomateros de Culiacán inactiva a Kevin Robledo, activando en su lugar a Christian Lucero."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Tomateros de Culiacán informa la activación de Kevin Robledo, quién toma el lugar de Baltazar Arredondo."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Tomateros de Culiacán desactiva de su plantilla al lanzador Axel Sauceda, activando en su lugar a Pedro Reyes."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Tomateros de Culiacán inactiva al lanzador derecho Pedro Reyes, activando en su lugar al lanzador derecho Víctor Castañeda."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Tomateros de Culiacán inactiva al lanzador derecho Martín Urías para activar al lanzador derecho Luis Cessa."
+      },
+      {
+        "date": "2026-08-31",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Tomateros de Culiacán para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Jesús Alfredo Juárez Arredondo (PZ)."
+      },
+      {
+        "date": "2026-08-25",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Tomateros de Culiacán para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Fernando Burgueño (PD), Martín Urías (PD) y Jorge Álvarez (PD)."
+      },
+      {
+        "date": "2026-08-19",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Tomateros de Culiacán para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Germán Revilla (C)."
+      },
+      {
+        "date": "2026-06-23",
+        "description": "Tomateros de Culiacán registra como PRIMERA FIRMA a los siguientes jugadores: Dereck Alexander López Romero (PD) en la posición número 70 que estaba libre. Gabriel Valdez Angulo (PD) en la posición número 14, dejando libre a José Ignacio Cervantes (OF). Ezequiel Rivera Velarde (IF) en la posición número 38, dejando libre a Hugo Meraz (PD)."
+      },
+      {
+        "date": "2026-05-15",
+        "description": "Tomateros de Culiacán registra el contrato del jugador de cuadro Robinson Canó, dejando libre de su reserva extranjera al lanzador derecho Stephen Nogosek."
+      },
+      {
+        "date": "2026-01-21",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: Retroactivo a la fecha 9 de enero, inactivamos al jugador de cuadro Jesús Higuera, quien consentimos podrá ser activado a partir del día 22 de enero, y toma su lugar en la plantilla de activos el jardinero Dwight Smith."
+      },
+      {
+        "date": "2026-01-18",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, damos de alta en la plantilla de activos al jardinero Estevan Florial."
+      },
+      {
+        "date": "2026-01-11",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, damos de alta en la plantilla de activos al jardinero Allen Cordoba."
+      },
+      {
+        "date": "2026-01-03",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, incapacitamos al jardinero J. P. Martínez, quien consentimos podrá ser activado a partir del día 8 de enero, y toma su lugar en la plantilla de activos el jardinero Bryan Corral."
+      },
+      {
+        "date": "2026-01-02",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, incapacitamos al jardinero Dwight Smith, quien consentimos podrá ser activado a partir del día 7 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Jesús Higuera."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Cristian Castillo, y toma su lugar en la plantilla de activos el lanzador zurdo Anthony Gose. A partir de esta fecha, inactivamos al jugador de cuadro Diosbel Arias, y toma su lugar en la plantilla de activos el lanzador derecho Nate Alexander. A partir de esta fecha, inactivamos al lanzador derecho Cristhofer Lozoya, y toma su lugar en la plantilla de activos el lanzador derecho Axel Sauceda."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Axel Sauceda, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Pedro Reyes."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador derecho Brian McKenna, quien consentimos podrá ser activado a partir del día 3 de enero, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Olguín."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Fernando Olguín, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Cristhofer Lozoya. A partir de esta fecha, inactivamos al lanzador derecho Pedro Reyes, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Sauceda."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: Retroactivo a la fecha 21 de diciembre, inactivamos al lanzador derecho Cristhofer Lozoya, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Olguín."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Axel Sauceda, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Pedro Reyes. A partir de esta fecha, inactivamos al lanzador derecho Fernando Olguín, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Cristhofer Lozoya."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Anthony Goose, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el lanzador derecho Keone Kela."
+      },
+      {
+        "date": "2025-12-21",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Pedro Reyes, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Olguín. A partir de esta fecha, inactivamos al lanzador derecho Cristhofer Lozoya, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Sauceda."
+      },
+      {
+        "date": "2025-12-20",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Fernando Olguín, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Francisco Haro. Retroactivo a la fecha 30 de noviembre, inactivamos al jardinero Brayan Corral, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Cessa. Retroactivo a la fecha 18 de diciembre, inactivamos al lanzador derecho Jalen Miller, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Diosbel Arias."
+      },
+      {
+        "date": "2025-12-18",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: a partir de esta fecha inactivamos al lanzador derecho Axel Sauceda quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Cristhofer Lozoya."
+      },
+      {
+        "date": "2025-12-17",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: a partir de esta fecha inactivamos al lanzador derecho Cristhofer Lozoya quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el jardinero Bryan Corral."
+      },
+      {
+        "date": "2025-12-14",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: Retroactivo a la fecha 11 de diciembre, inactivamos al lanzador derecho Keone Kela, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Fineas del Bonta-Smith."
+      },
+      {
+        "date": "2025-12-13",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, devolvemos a la BOLSA de la Liga al lanzador zurdo José Carlos Medina, y toma su lugar en la plantilla de activos el jardinero Bryan Corral."
+      },
+      {
+        "date": "2025-12-12",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: Retroactivo a la fecha 10 de diciembre, inactivamos al lanzador derecho Luis Cessa, quien consentimos podrá ser activado a partir del día 17 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo José C. Medina."
+      },
+      {
+        "date": "2025-12-11",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Pedro Reyes, quien consentimos podrá ser activado a partir del día 12 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Olguín."
+      },
+      {
+        "date": "2025-12-10",
+        "description": "El club de beisbol Tomateros de Culiacán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Fernando Olguín, quien consentimos podrá ser activado a partir del día 11 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Pedro Reyes."
+      },
+      {
+        "date": "2025-12-05",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Clay Helvey, quien consentimos podrá ser activado a partir del día 15 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jalen Miller. A partir de esta fecha, inactivamos al lanzador derecho Pedro Reyes, quien consentimos podrá ser activado a partir del día 6 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Miguel Vázquez."
+      },
+      {
+        "date": "2025-12-04",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: Retroactivo a la fecha 27 de noviembre, inactivamos al lanzador zurdo Juan Pablo López, quien consentimos podrá ser activado a partir del día 5 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Pedro Reyes. Retroactivo a la fecha 1 de diciembre, inactivamos al jardinero Bryan Corral, quien consentimos podrá ser activado a partir del día 5 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Cristhofer Lozoya."
+      },
+      {
+        "date": "2025-12-03",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: Retroactivo a la fecha 28 de noviembre, inactivamos al lanzador derecho Cristhofer Lozoya, quien consentimos podrá ser activado a partir del día 4 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Sauceda. A partir de esta fecha, damos de baja como entrenador al Sr. Héctor Daniel Rodríguez."
+      },
+      {
+        "date": "2025-12-02",
+        "description": "El club de beisbol Tomateros de Culiacán realiza los siguientes movimientos: Retroactivo a la fecha 1 de diciembre, inactivamos al jardinero Valentín Hernández, quien consentimos podrá ser activado a partir del día 3 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Fernando Olguín. A partir de esta fecha, damos de baja como manager al Sr. Roberto Vizcarra, ocupando su lugar el Sr. Lorenzo Bundy. A partir de esta fecha, damos de alta como entrenador al Sr. David Sinohui."
+      }
+    ],
+    "venados": [
+      {
+        "date": "2026-11-24",
+        "description": "Venados de Mazatlán informa la activación de Jonathan Haab y Leonel Becerra. Desactivando a Jésus Corralez y Hendrick Briones."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Venados de Mazatlán informa la activación de Jesús Corralez, desactivando a Leonel Becerra."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Venados de Mazatlán informa la desactivación de Elkin Alcala, Víctor Morales y Miguel Ojeda, activando en su lugar a José Luis Urquidy, Hendrick Briones y Juan Kirk."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Venados de Mazatlán activa en su plantilla a Miguel Ojeda, Iván Lozano, Jacob Rhinesmith, Leonel Becerra, Edgar Rodríguez, Alejandro Carrillo y Jonah Dipoto. Desactivando a Juan Kirk, Carlos Tirado, Gaige Howard, Gionti Turner, Rubén Reyes, Hendrick Briones y Ernesto Borges."
+      },
+      {
+        "date": "2026-11-15",
+        "description": "Venados de Mazatlán informa la activación de Ernesto Borges y Víctor Morales. Desactivando a Jesús Ríos y Guillermo Arvizu."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Venados de Mazatlán informa la activación de Rubén Reyes y Hendrick Briones, desactivando a Víctor Morales y Edgar Rodríguez."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Venados de Mazatlán informa la activación de Gionti Turner, dando de baja a Nick Lucky."
+      },
+      {
+        "date": "2026-11-12",
+        "description": "Venados de Mazatlán informa la activación de Carlos Tirado y Leonardo German, desactivando a Santiago Gomez y Hendrick Briones."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Venados de Mazatlán informa los movimientos en su plantilla que incluyen la desactivación de Rubén Reyes y Ernesto Borges, activando en su lugar a Guillermo Arvizu y Hendrick Briones."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Venados de Mazatlán desactiva a Leonel Becerra y Demetrio Gutiérrez, activando en su lugar a Ernesto Borges y Rubén Reyes."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Venados de Mazatlán informa la activación de Leonel Becerra, desactivando a Rubén Reyes."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Venados de Mazatlán informa el movimiento en la plantilla que activa a Víctor Morales, lanzador derecho; y desactiva a Leonel Becerra."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Venados de Mazatlán informa la activación de Jacob Nix, inactivando a Carlos Tirado."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Venados de Mazatlán activa a Rubén Reyes y Carlos Tirado, inactivando a Ernesto Borges y Santiago Contreras."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Venados de Mazatlán informa la activación de Ernesto Borges, inactivando a Rubén Reyes."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Venados de Mazatlán activa a los lanzadores Roel Ramírez y Edgar Rodríguez, inactivando a Guillermo Arvizu y Víctor Morales."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Venados de Mazatlán informa la desactivación de Leo Germán, activando en su lugar a Santiago Contreras."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Venados de Mazatlán inactiva al lanzador Ernesto Borges, activando en su lugar a Santiago Gómez."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Venados de Mazatlán inactiva al jugador de cuadro Santiago Gómez, activando en su lugar a Ernesto Borges."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Venados de Mazatlán informa la activación de Austin Davis, desactivando a Gabriel Cancel."
+      },
+      {
+        "date": "2026-10-25",
+        "description": "Venados de Mazatlán activa a Orlando Piña y Rubén Reyes, desactivando para su alta a Ryan Cermark y Hendrick Briones."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Venados de Mazatlán registra las siguientes inactivaciones Octavio Acosta, Rubén Reyes, Ernesto Borges y Juan Mora, activando en su lugar a Hendrick Briones, Leonel Becerra, Edgar Rodríguez y Santiago Gómez."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Venados de Mazatlán activa en su plantilla a Ernesto Borges y Emmanuel Ávila, desactivando a Leonel Becerra y Santiago Gómez."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Venados de Mazatlán inactiva a Víctor Morales y Carlos Tirado, activando en su lugar a Jonathan Bernal y Santiago Gómez."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Venados de Mazatlán informa que inactiva de su plantilla a Emmanuel Ávila, activando en su lugar a Rubén Reyes."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Venados de Mazatlán desactiva al lanzador derecho Edgar Rodríguez, activando al lanzador derecho Raúl Zoe Carrillo."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Venados de Mazatlán desactivan a los lanzadores Ernesto Borges y Rubén Reyes, así como al jugador de cuadro Santiago Gómez, para activar a Octavio Acosta, Edgar Rodríguez y Leonel Becerra."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Venados de Mazatlán desactiva de la plantilla al lanzador Edgar Rodríguez, al lanzador Hendrick Briones y al lanzador Leonel Becerra, para en su lugar activar a los lanzadores Jesús Ríos, Víctor Morales y Aldo Montes."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Venados de Mazatlán desactivan de su plantilla a Miguel Ojeda (C), Iván Lozano (IF), Víctor Morales (P), Jesús Ríos (P) y Jonathan Bernal (P), para activar a Leonel Becerra (P), Edgar Rodríguez (P), Hendrick Briones (P), Carlos Tirado (IF) y Jonathan Bermúdez (P)."
+      },
+      {
+        "date": "2026-08-25",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Venados de Mazatlán para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Iván Salas (PZ)."
+      },
+      {
+        "date": "2026-07-30",
+        "description": "Venados de Mazatlán da de baja al lanzador zurdo Braulio Torres-Pérez de su lista de reserva extranjera."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Venados de Mazatlán para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Ricky Álvarez (IF)."
+      },
+      {
+        "date": "2026-06-16",
+        "description": "Venados de Mazatlán registra como PRIMERA FIRMA a los siguientes jugadores: Oscar Alberto Jiménez Lizárraga (C), en la posición número 16, dejando libre a Manuel Flores (PD). José Cruz Sánchez Zatarain (PZ), en la posición número 70 que estaba libre. Nelson Escalante Montiel (PD), en la posición número 7, dejando libre a Edgar Bravo (OF)."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: Retroactivo a la fecha 29 de diciembre, inactivamos al jugador de cuadro Brayan Quintero, quien consentimos podrá ser activado a partir del día 3 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Iván Lozano. Retroactivo a la fecha 29 de diciembre, inactivamos al lanzador zurdo Braulio Torres, quien consentimos podrá ser activado a partir del día 8 de enero, y toma su lugar en la plantilla de activos el lanzador derecho Edgar Rodríguez. A partir de esta fecha, inactivamos al lanzador derecho Raúl Castellón, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Adolfo Ramírez."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Guillermo Arvizu, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Raúl Castellón. A partir de esta fecha, inactivamos al lanzador derecho Edgar Rodríguez, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco. A partir de esta fecha, inactivamos al lanzador derecho Adolfo Ramírez, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Ítalo Motta."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Aaron Shortridge, quien consentimos podrá ser activado a partir del día 7 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Guillermo Arvizu."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Jorge Franco, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el receptor Miguel Ojeda."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: Retroactivo a la fecha 24 de diciembre, inactivamos al receptor Miguel Ojeda, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el receptor Jorge Morales."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: Retroactivo a la fecha 21 de diciembre, inactivamos al receptor Jorge Morales, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Santiago Gómez. Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador derecho Raúl Castellón, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Oscar Rojas."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Guillermo Arvizu, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Raúl Castellón."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Oscar Rojas, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: A partir de esta fecha, inactivamos al jugador de cuadro Santiago Gómez, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco."
+      },
+      {
+        "date": "2025-12-21",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Jorge Franco, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Guillermo Arvizu. A partir de esta fecha, inactivamos al lanzador derecho Raúl Castellón, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Oscar Rojas."
+      },
+      {
+        "date": "2025-12-19",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: retroactivo a la fecha 17 de diciembre, inactivamos al lanzador derecho Jorge Franco quien consentimos podrá ser activado a partir del día 20 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Raúl Castellón."
+      },
+      {
+        "date": "2025-12-18",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: a partir de esta fecha, inactivamos al lanzador derecho Raúl Castellón quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco. Retroactivo a la fecha 15 de diciembre, inactivamos al lanzador derecho Óscar Rojas quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Erick Rodríguez. Retroactivo a la fecha 8 de diciembre, inactivamos al jugador de cuadro Ítalo Motta quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el receptor Miguel Ojeda."
+      },
+      {
+        "date": "2025-12-17",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: a partir de esta fecha inactivamos al lanzador derecho Jorge Franco quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Aaron Shortridge. A partir de esta fecha inactivamos al lanzador derecho Erick Rodríguez quien consentimos podrá ser activado partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Adolfo Ramírez."
+      },
+      {
+        "date": "2025-12-16",
+        "description": "El club de beisbol Venados de Mazatlán realiza el siguiente movimiento: retroactivo a la fecha 15 de diciembre, inactivamos al lanzador derecho Nolan Kingham, quien consentimos podrá ser activado a partir del día 25 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco."
+      },
+      {
+        "date": "2025-12-14",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Jonathan Bernal, quien consentimos podrá ser activado a partir del día 15 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Rafael Kelly. A partir de esta fecha, inactivamos al lanzador derecho Adolfo Ramírez, quien consentimos podrá ser activado a partir del día 15 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Edgar Rodríguez. A partir de esta fecha, inactivamos al lanzador derecho Jorge Franco, quien consentimos podrá ser activado a partir del día 15 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Erick Rodríguez. A partir de esta fecha, inactivamos al jugador de cuadro Iván Lozano, quien consentimos podrá ser activado a partir del día 15 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Ítalo Motta."
+      },
+      {
+        "date": "2025-12-13",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Edgar Rodríguez, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jonathan Bernal. A partir de esta fecha, inactivamos al lanzador derecho Erick Rodríguez, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Raúl Castellón. Retroactivo a la fecha 6 de diciembre, inactivamos al lanzador derecho José Urquidy, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Franco."
+      },
+      {
+        "date": "2025-12-12",
+        "description": "El club de beisbol Venados de Mazatlán realiza los siguientes movimientos: Retroactivo a la fecha 8 de diciembre, inactivamos al lanzador derecho Scott Engler, quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Octavio Acosta. Retroactivo a la fecha 7 de diciembre, inactivamos al lanzador derecho Raúl Castellón, quien consentimos podrá ser activado a partir del día 13 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Edgar Rodríguez. Retroactivo a la fecha 5 de diciembre, inactivamos al lanzador derecho Jorge Franco, quien consentimos podrá ser activado a partir del día 13 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Santiago Gómez."
+      }
+    ],
+    "jaguares": [
+      {
+        "date": "2026-11-24",
+        "description": "Jaguares de Nayarit informa la activación de Edwin Zamudio y Juan Díaz. Desactivando a Gerardo Salas y Tahnaj Thomas."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Jaguares de Nayarit informa la activación de Juan P. López y Obed Balderas. Desactivando en su lugar a Edwin Zamudio y José Miranda."
+      },
+      {
+        "date": "2026-11-22",
+        "description": "Jaguares de Nayarit informa la activación de Juan Pablo López y Obed Balderas; desactivando a Edwin Zamudio y José Miranda."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Jaguares de Nayarit informa la activación de José Miranda, desactivando a Obed Balderas."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Jaguares de Nayarit informa la activación de Edwin Zamudio, Marco Fregozo y Obed Balderas. Desactivando a Héctor Villalobos, Francisco Ríos y Juan P. López."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Jaguares de Nayarit informa la desactivación de Obed Balderas, activando en su lugar a Juan P. López."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Jaguares de Nayarit desactiva a Keone Kela y Marco Fregozo, activando en su lugar a Tahnaj Thomas y José Soria."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Jaguares de Nayarit informa la desactivación de José Soria y Juan P. López; activando en su lugar a Erick Rodríguez y Diego Hernández."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Jaguares de Nayarit desactiva a Luis Ochoa, Diego Hernández y Erick Rodríguez. Activando a Marco Fregozo,Obed Balderas y Mario García."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Jaguares de Nayarit informa la desactivación de Bo Takahashi y Manuel Boscán, activando a Keone Kela y Seth Beer."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Jaguares de Nayarit informa la desactivación de Marco Fregozo, para activar en su lugar a Gerardo Salas."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Jaguares de Nayarit informa la desactivación de Dom Johnson, Adolfo Ramírez y Gerardo Salas. Activando en su lugar a Bo Takahashi, José Soria y Marco Fregozo."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Jaguares de Nayarit informa la inactivación de José Soria y Faustino Carrera, activando en su lugar a Luis Ochoa y Cristian Mejía."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Jaguares de Nayarit informa la activación de José Soria, Randall Wynne y Erick Rodríguez, inactivando a Mario García, Brennen Oxford y Marco Fregozo."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Jaguares de Nayarit informa la activación de Chavez Young, desactivando a Edwin Zamudio."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Jaguares de Nayarit informa la inactivación de José Soria y Juan Pablo López, activando en su lugar a Francisco Ríos y Luis Ochoa."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Jaguares de Nayarit anuncia la activación de Gerardo Salas y Erick Rodríguez, inactivando a Porfirio Guerrero y José Miranda."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Jaguares de Nayarit informa la activación de Adolfo Ramírez, Porfirio Guerrero, José Miranda y Dom Johnson; inactivando a Marco Fregozo, Gerardo Salas, Erick Rodríguez y Bo Takahashi."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Jaguares de Nayarit inactiva a Adolfo Ramírez, Jaxx Groshans y Marcos Castañón, activando en su lugar a Marco Fregozo, Manuel Boscan y Omar Sainz."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Jaguares de Nayarit inactiva a José Manuel Soria, para activar en su lugar a Erick Daniel Rodríguez."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Jaguares de Nayarit informa la activación de Yoanner Negrin, desactivando a Gerardo Salas."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Jaguares de Nayarit informa la activación de Edwin Zamudio, inactivando a Erick Daniel Rodríguez."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Jaguares de Nayarit informa que inactiva a Leam Mendez y Francisco Ríos, activando en su lugar a Adolfo Ramírez y José Manuel Soria."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Jaguares de Nayarit inactiva a Edwin Zamudio, activando en su lugar a Bo Takahashi."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Jaguares de Nayarit inactiva al lanzador derecho Adolfo Ramírez, activando en su lugar a Aldo Flores."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Jaguares de Nayarit activa a los lanzadores Diego Hernández y Erick Rodríguez, inactivando a Luis M. Ochoa y Gil Luna."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Jaguares de Nayarit desactiva de su plantilla a los lanzadores Erick Rodríguez y Diego Hernández, para activar en su lugar a Brennen Oxford y Marco Fregozo."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Jaguares de Nayarit desactiva de la plantilla al lanzador derecho Marco Fregozo para activar al lanzador zurdo Faustino Carrera."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Jaguares de Nayarit activa al lanzador zurdo Alex Delgado, desactivan al lanzador derecho Porfirio Guerrero."
+      },
+      {
+        "date": "2026-09-01",
+        "description": "Jaguares de Nayarit da de baja al jardinero Daniel Cornejo."
+      },
+      {
+        "date": "2026-08-31",
+        "description": "Jaguares de Nayarit devuelve al jugador de cuadro Luis Santos a Águilas de Mexicali"
+      },
+      {
+        "date": "2026-08-25",
+        "description": "Jaguares de Nayarit devuelve a la BOLSA DE LA LIGA a Aarón Ramírez (PD)."
+      },
+      {
+        "date": "2026-08-25",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Jaguares de Nayarit para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Edwin Zamudio (PD)."
+      },
+      {
+        "date": "2026-08-20",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Jaguares de Nayarit para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: José Carlos Medina (PZ)."
+      },
+      {
+        "date": "2026-08-06",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Jaguares de Nayarit para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Aarón Fabrizio Ramírez Manzanero (PD)."
+      },
+      {
+        "date": "2026-07-17",
+        "description": "Jaguares de Nayarit devuelve al receptor Heber Villalobos a Algodoneros de Guasave."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Jaguares de Nayarit para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Luis Manuel Ochoa (PD), Carlos Muñoz (IF), Amílcar Gómez (OF) y Manuel Orduño (IF)."
+      },
+      {
+        "date": "2026-06-23",
+        "description": "Jaguares de Nayarit registra como PRIMERA FIRMA al siguiente jugador: Antonio Covarrubias Ríos (PD) en la posición número 32, dejando libre a Carlos Pacheco (OF)."
+      },
+      {
+        "date": "2026-05-15",
+        "description": "Jaguares de Nayarit registra el contrato del lanzador derecho Keone Kela, dejando libre de su reserva extranjera al lanzador derecho Robert Dugger."
+      },
+      {
+        "date": "2026-04-21",
+        "description": "Jaguares de Nayarit registra el contrato de jugador importado del lanzador derecho Brady Miller, dejando libre de su reserva extranjera al lanzador derecho Víctor Lizárraga."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Jaguares de Nayarit realiza los siguientes movimientos: A partir de esta fecha, inactivamos al receptor Heber Villalobos, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Omar Sainz. A partir de esta fecha, inactivamos al lanzador derecho Daniel Martínez, y toma su lugar en la plantilla de activos el jardinero River Town."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Jaguares de Nayarit realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Omar Sainz, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Carlos Medina. A partir de esta fecha, inactivamos al jugador de cuadro Joel Flores, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el receptor Heber Villalobos. A partir de esta fecha, inactivamos al jugador de cuadro Justin Wylie, quien consentimos podrá ser activado a partir del día 4 de enero, y toma su lugar en la plantilla de activos el jardinero Arístides Aquino."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Jaguares de Nayarit realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Carlos Medina, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Marco Fregozo. A partir de esta fecha, inactivamos al lanzador zurdo Stephen Gonsalves, quien consentimos podrá ser activado a partir del día 8 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro David Hensley."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Jaguares de Nayarit realiza los siguientes movimientos: Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador derecho Porfirio Guerrero, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Aldo Flores. A partir de esta fecha, inactivamos al lanzador derecho Marco Fregozo, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Alexis Vera."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Jaguares de Nayarit realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Alexis Vera, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Carlos Medina."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Jaguares de Nayarit realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Carlos Medina, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Marco Fregozo."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Jaguares de Nayarit realiza los siguientes movimientos: Retroactivo a la fecha 12 de diciembre, inactivamos al lanzador derecho Arturo Roque, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Carlos Medina. Retroactivo a la fecha 14 de diciembre, inactivamos al lanzador derecho Marco Fregozo, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Joel Rangel."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Jaguares de Nayarit realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Carlos Medina, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Alexis Vera."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Jaguares de Nayarit realiza el siguiente movimiento: A partir de la fecha 24 de diciembre, inactivamos al jardinero Aarón Zavala, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Daniel Martínez."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Jaguares de Nayarit realiza el siguiente movimiento: A partir de esta fecha, inactivamos al jardinero Daniel Cornejo, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Jesse Castillo."
+      }
+    ],
+    "charros": [
+      {
+        "date": "2026-11-28",
+        "description": "Charros de Jalisco informa la activación de Jorge Hernández, Irving Vázquez y Connor Hollis. Desactivando a Mateo Gil, Isaías Félix y Luis Moreno."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Charros de Jalisco informa la activación de Mateo Gil, desactivando a Jorge Hernández."
+      },
+      {
+        "date": "2026-11-24",
+        "description": "Charros de Jalisco informa la desactivación de Dan Kubiuk y Mateo Gil, activando en su lugar a Axel Muñoz y Jorge Hernández."
+      },
+      {
+        "date": "2026-11-21",
+        "description": "Charros de Jalisco informa la activación de Darío Gardea y Jesús Córdova, desactivando a Irving Vázquez y Omar Saínz."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Charros de Jalisco informa la activación de Isaias Félix y Bryce Bonnin, desactivando a Darío Gardea y Connor Hollis."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Charros de Jalisco informa la activación del lanzador novato Irving Vázquez, desactivando a Axel Muñoz."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Charros de Jalisco informa la activación de Jonathan López, desactivando a Irving Vázquez."
+      },
+      {
+        "date": "2026-11-15",
+        "description": "Charros de Jalisco activa en su plantilla a Luis Moreno, desactivando al lanzador novato Isaias Félix."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Charros de Jalisco informa la activación de Axel Muñoz e Isaías Félix, desactivando a Jonathan López y Luis Ángel Rodríguez."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Charros de Jalisco informa la activación de Luis Ángel Rodríguez, Jonathan López, Connor Hollis y Jared Serna. Inactivando a Jesús Córdova, Carlos Báez, Luis Moreno y Jorge Hernández."
+      },
+      {
+        "date": "2026-11-12",
+        "description": "Charros de Jalisco activa a Irving Vázquez y Carlos Baez, desactivando a Jonathan López y Mario Meza."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Charros de Jalisco activa en su plantilla al lanzador Manny Bañuelos y al receptor Jesús Córdova, desactivando a Axel Muñoz e Isaias Félix."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Charros de Jalisco activa al lanzador Darío Gardea, inactivando a Irving Vázquez."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Charros de Jalisco activa al lanzador Irving Vázquez, desactivando a Jesús Cordova."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Charros de Jalisco desactiva a Carlos Baez y Luis Ángel Rodríguez, activando en su lugar a Luis Moreno y Axel Muñoz."
+      },
+      {
+        "date": "2026-11-06",
+        "description": "Charros de Jalisco inactiva a Irving Vázquez y Luis Moreno, activando en su lugar a Carlos Baez y Luis Ángel Rodríguez."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Charros de Jalisco informa la inactivación de Axel Muñoz, activando en su lugar a Luis Moreno."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Charros de Jalisco y Jaguares de Nayarit informan el intercambio en vía préstamo de Antonio Alemao Hernández y Omar Sainz."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Charros de Jalisco informa la activación de Jesús Cordova, desactivando a Darío Gardea."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Charros de Jalisco activa al lanzador Dario Gardea, desactivando a Connor Hollis."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Charros de Jalisco informa la activación de Luis Ángel Rodríguez, desactivando a Axel Muñoz."
+      },
+      {
+        "date": "2026-10-30",
+        "description": "Charros de Jalisco activa a los lanzadores Jonathan López y Axel Muñoz, inactivando a Luis Moreno y Oscar Valenzuela."
+      },
+      {
+        "date": "2026-10-29",
+        "description": "Charros de Jalisco inactiva a Jonathan López y Axel Muñoz, activando en su lugar a los lanzadores Luis Moreno e Isaias Félix."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Charros de Jalisco informa la activación de Irving Vázquez, lanzador novato. Inactivando al lanzador novato Luis Moreno."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Charros de Jalisco inactiva a Luis Ángel Rodríguez y a Irving Vázquez, activando en su lugar a Luis Moreno y Oscar Valenzuela."
+      },
+      {
+        "date": "2026-10-25",
+        "description": "Charros de Jalisco desactiva a Luis Moreno y Luis Iván Rodríguez, activando en su lugar a Jonathan López y Luis Ángel Rodríguez."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Charros de Jalisco informa la desactivación de Isaias Félix, activando en su lugar a Luis Moreno."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Charros de Jalisco inactiva de su plantilla Luis Moreno, Oscar Valenzuela y Jonathan López, para reactivar a los lanzadores Irving Vázquez, Axel Muñoz y Gerardo Reyes."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Charros de Jalisco inactiva al jugador de cuadro Carlos Baez, el lanzador Irving Vázquez y el receptor Jesús Cordova. Activndo a Isaias Félix, Luis Moreno y César Gómez."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Charros de Jalisco inactiva de su plantilla a los lanzadores Isaias Félix, Luis Moreno y Axel Muñoz; activando a Oscar Valenzula, Carlos Baez y Connor Hollis."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Charros de Jalisco informa el movimiento en su plantilla, desactivando a Oscar Valenzuela y Jonathan López, para activar a Luis Payán y Luis Ángel Rodríguez."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Charros de Jalisco inactiva a Michael Wielansky para activar en su lugar al lanzador Alemao Hernández."
+      },
+      {
+        "date": "2026-07-27",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Charros de Jalisco para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Luis Moreno Villa (PD)."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Charros de Jalisco para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Alan Espinoza (C)."
+      },
+      {
+        "date": "2026-06-24",
+        "description": "Charros de Jalisco registra como PRIMERA FIRMA a los siguientes jugadores: Said Manuel González Chávez (PZ) en la posición número 70, dejando libre a Sergio Villalbas (OF). Noé León Sánchez Saucedo (OF) en la posición número 22, dejando libre a Antonio Garzón (PZ)."
+      },
+      {
+        "date": "2026-01-18",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: A partir de esta fecha, damos de alta en la plantilla de activos al lanzador derecho Jesús Cruz."
+      },
+      {
+        "date": "2026-01-11",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: A partir de esta fecha, damos de alta en la plantilla de activos al receptor Santiago Chávez."
+      },
+      {
+        "date": "2026-01-08",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 5 de enero, incapacitamos al receptor Carlos Mendivil, quien consentimos podrá ser activado a partir del día 10 de enero, y toma su lugar en la plantilla de activos el jardinero Tirso Ornelas."
+      },
+      {
+        "date": "2026-01-04",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 3 de enero, incapacitamos al receptor Dean Nevárez, quien consentimos podrá ser activado a partir del día 8 de enero, y toma su lugar en la plantilla de activos el receptor Gael Guzmán."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Axel Muñoz, y toma su lugar en la plantilla de activos el lanzador derecho Brayan Lozano."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 16 de diciembre, inactivamos al jardinero Tirso Ornelas, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Isaac Jiménez."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Zac Rosscup, quien consentimos podrá ser activado a partir del día 7 de enero, y toma su lugar en la plantilla de activos el jardinero Bligh Madris."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Charros de Jalisco realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Gael Bojórquez, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Muñoz. A partir de esta fecha, inactivamos al lanzador derecho Brayan Lozano, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Trevor Clifton. A partir de esta fecha, inactivamos al jardinero Billy Hamilton, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Connor Hollis."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 24 de diciembre, inactivamos al receptor Gael Guzmán, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jared Wilson."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 20 de diciembre, inactivamos al lanzador derecho Edgar Manzo, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el jardinero Christian Morales."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Charros de Jalisco realiza los siguientes movimientos: A partir de la fecha 24 de diciembre, inactivamos al lanzador derecho Axel Muñoz, quien consentimos podrá ser activado a partir del día 25 de diciembre, y toma su lugar en la plantilla de activos el receptor Gael Guzmán. Retroactivo a la fecha 23 de diciembre, inactivamos al jardinero Bligh Madris, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Gael Bojórquez."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Charros de Jalisco realiza los siguientes movimientos: Retroactivo a la fecha 20 de noviembre, inactivamos al receptor Gael Guzmán, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el receptor Carlos Mendívil. A partir de esta fecha, inactivamos al lanzador derecho Isaac Jiménez, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Muñoz."
+      },
+      {
+        "date": "2025-12-22",
+        "description": "El club de beisbol Charros de Jalisco realiza el siguiente movimiento: Retroactivo a la fecha 18 de diciembre, inactivamos al jardinero Christian Morales, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Edgar Manzo."
+      },
+      {
+        "date": "2025-12-21",
+        "description": "El club de beisbol Charros de Jalisco realiza los siguientes movimientos: Retroactivo a la fecha 20 de diciembre, inactivamos al lanzador derecho Edgar Manzo, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jonathan López. Retroactivo a la fecha 17 de diciembre, inactivamos al lanzador derecho Axel Muñoz, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Brayan Lozano."
+      },
+      {
+        "date": "2025-12-20",
+        "description": "El club de beisbol Charros de Jalisco realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Gael Bojórquez, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el jardinero Billy Hamilton. A partir de esta fecha, inactivamos al lanzador derecho Jonathan López, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Axel Muñoz. A partir de esta fecha, inactivamos al lanzador derecho Brayan Lozano, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el jardinero Christian Morales."
+      }
+    ],
+    "mayos": [
+      {
+        "date": "2026-11-22",
+        "description": "Mayos de Navojoa informa la activación del jardinero José Cervantes y el lanzador derecho Gerardo López. Desactivando a Nick Senzel y Nick Horvath."
+      },
+      {
+        "date": "2026-11-21",
+        "description": "Mayos de Navojoa informa la activación de José Carlos Ureña, desactivando a Gerardo López."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Mayos de Navojoa informa la desactivación de Eduardo Mares, activando en su lugar a Jorge Moroyoqui."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Mayos de Navojoa informa la desactivación de Jorge Moroyoqui y Nelson Quiroz, activando en su lugar a Eduardo Mares y Luis Amador."
+      },
+      {
+        "date": "2026-11-14",
+        "description": "Mayos de Navojoa informa la desactivación de Eduardo Mares, activando en su lugar a Luis Váldez."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Mayos de Navojoa activa a Eduardo Mares y André Sánchez, inactivando a Óscar Soria y Luis Valdez."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Mayos de Navojoa informa la activación de Jesús Fabela, inactivando a Eduardo Mares."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Mayos de Navojoa informa la inactivación de José Luis Sauceda, activando en su lugar a Eduardo Mares."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Mayos de Navojoa informa la inactivación de Eduardo Mares, activando en su lugar a Gerardo López."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Mayos de Navojoa activa a los lanzadores Oscar Soria y Eduardo Mares, inactivando a Mario Mario Mendoza y Gerardo López."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Mayos de Navojoa informa la activación de Gerardo López, inactivando a José Cervantes."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Mayos de Navojoa informa la activación de Gerardo López y Mario Mario Mendoza, desactivando a José Cervantes y Jonathan Cortés."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Mayos de Navojoa informa la baja de Jake Miednik, además de activar a Jonathan Cortés."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Mayos de Navojoa activa a los lanzadores Jorge Moroyoqui y Oscar Soria, inactivando para hacerlas efectivas a Gerardo López y Mario Mario Mendoza."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Mayos de Navojoa informa la activación de Mario Mario Mendoza, desactivando a Eduardo Mares."
+      },
+      {
+        "date": "2026-10-25",
+        "description": "Mayos de Navojoa informa la activación de Eduardo Mares y Luis Valdez, inactivando a Oscar Soria y Jorge Moroyoqui."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Mayos de Navojoa informa la activación de Oscar Soria y Gerardo López, desactivando a Luis Valdez y Mario Mendoza."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Mayos de Navojoa informa la desactivación del lanzador derecho Collin Wiles, activando en su lugar al jugador de cuadro Nick Senzel."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Mayos de Navojoa inactiva de su plantilla a los lanzadores Gerardo López, Oscar Soria y Eduardo Mares. Activando en su lugar a Luis Valdez, Mario Mendoza y Jorge Moroyoqui."
+      },
+      {
+        "date": "2026-10-20",
+        "description": "Mayos de Navojoa inactiva de su plantilla a los lanzadores Carlos Bustamanete y Luis Valdez, activando en su lugar a los lanzadores derechos Oscar Soria y Gerardo López."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "Mayos de Navojoa activa al lanzador derecho Elian Leyva #53, inactivando al lanzador derecho Oscar Soria #58."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Mayos de Navojoa desactiva al jardinero José Cervantes para activar en su lugar al lanzador Nick Horvath."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Mayos de Navojoa activa al lanzador derecho Dalton Rodríguez, desactivando al jugador de cuadro Ramiro Domínguez."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Mayos de Navojoa desactivan de la plantilla a Jesús Fabela y a Jorge Moroyoqui, para activar a José Carlos Ureña y R.J. Martinez"
+      },
+      {
+        "date": "2026-08-28",
+        "description": "Mayos de Navojoa da de baja al lanzador derecho Garrett Alexander de su lista de reserva extranjera."
+      },
+      {
+        "date": "2026-08-04",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Mayos de Navojoa para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Roberto Castro (OF)."
+      },
+      {
+        "date": "2026-07-13",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Mayos de Navojoa para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Luis Rábago (PD) e Israel López (PD)."
+      },
+      {
+        "date": "2026-06-19",
+        "description": "Mayos de Navojoa registra como PRIMERA FIRMA a los siguientes jugadores: Jesús Antonio Almada Pazos (PD), en la posición número 9 que estaba libre. Jorge Almicar Moroyoqui Piña (PD), en la posición número 38 que estaba libre. Bryan Ismael Zazueta Castro (PD), en la posición número 43 que estaba libre."
+      },
+      {
+        "date": "2026-06-08",
+        "description": "Mayos de Navojoa ceden los derechos definitivos del jardinero Brayan Mendoza, jugador de cuadro Aldo Núñez y lanzador zurdo Jonathan Partida a Jaguares de Nayarit, recibiendo a cambio al lanzador derecho Carlos Morales."
+      },
+      {
+        "date": "2026-04-21",
+        "description": "Mayos de Navojoa ceden los derechos definitivos del jardinero Gaige Howard a Venados de Mazatlán, recibiendo a cambio al lanzador derecho Scott Engler."
+      },
+      {
+        "date": "2026-04-21",
+        "description": "Mayos de Navojoa ceden los derechos definitivos del lanzador derecho Raúl Carrillo y el lanzador derecho Esteban Bloch a Venados de Mazatlán, recibiendo a cambio al jardinero Alonso Gaitán."
+      },
+      {
+        "date": "2024-12-28",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 27 de diciembre, inactivamos al jugador de cuadro Luis Juárez, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el receptor Francisco Noel Pérez."
+      },
+      {
+        "date": "2024-12-27",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 26 de diciembre, inactivamos al lanzador derecho Damián Mendoza, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Luis Sauceda."
+      },
+      {
+        "date": "2024-12-25",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 14 de diciembre, inactivamos al lanzador derecho Esteban Bloch, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Damián Mendoza."
+      },
+      {
+        "date": "2024-12-22",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Jorge Sauceda, quien consentimos podrá ser activado a partir del día 23 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Villavicencio."
+      },
+      {
+        "date": "2024-12-21",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 15 de diciembre, inactivamos al receptor Luis Amador, quien consentimos podrá ser activado a partir del día 22 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Sauceda."
+      },
+      {
+        "date": "2024-12-20",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Mario Villavicencio, quien consentimos podrá ser activado a partir del día 21 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Esteban Bloch."
+      },
+      {
+        "date": "2024-12-18",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Damián Mendoza, quien consentimos podrá ser activado a partir del día 19 de diciembre, y toma su lugar en la plantilla de activos el receptor Luis Amador."
+      },
+      {
+        "date": "2024-12-17",
+        "description": "El club de beisbol Mayos de Navojoa realiza los siguientes movimientos: Retroactivo a la fecha 16 de diciembre, inactivamos al lanzador derecho Jorge Luis Sauceda, quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Damián Mendoza. Retroactivo a la fecha 16 de diciembre, inactivamos al lanzador derecho Esteban Bloch, quien consentimos podrá ser activado a partir del día 18 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Villavicencio."
+      },
+      {
+        "date": "2024-12-15",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al receptor Luis Amador, quien consentimos podrá ser activado a partir del día 16 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Sauceda. damos de alta como entrenador al Sr. Matías Carrillo."
+      },
+      {
+        "date": "2024-12-13",
+        "description": "El club de beisbol Mayos de Navojoa realiza los siguientes movimientos: Retroactivo a la fecha 12 de diciembre, inactivamos al lanzador derecho Damián Mendoza, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el receptor Gilberto Vizcarra. A partir de esta fecha, inactivamos al lanzador derecho Luis Villavicencio, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Daniel Zazueta."
+      },
+      {
+        "date": "2024-12-11",
+        "description": "El club de beisbol Mayos de Navojoa realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Jorge Sauceda, quien consentimos podrá ser activado a partir del día 12 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Damián Mendoza. Retroactivo a la fecha 6 de diciembre, inactivamos al lanzador zurdo Daniel Zazueta, quien consentimos podrá ser activado a partir del día 12 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Luis Villavicencio."
+      },
+      {
+        "date": "2024-12-10",
+        "description": "Águilas de Mexicali otorga en préstamo para la Temporada 2024-25 a Gilberto Vizcarra (C) a Mayos de Navojoa."
+      },
+      {
+        "date": "2024-12-10",
+        "description": "El club de beisbol Mayos de Navojoa realiza los siguientes movimientos: Retroactivo a la fecha 9 de diciembre, inactivamos al receptor Juan Uriarte, quien consentimos podrá ser activado a partir del día 14 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Sauceda. Retroactivo a la fecha 6 de diciembre, inactivamos al lanzador derecho Damián Mendoza, quien consentimos podrá ser activado a partir del día 11 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Daniel Zazueta."
+      },
+      {
+        "date": "2024-12-08",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 6 de diciembre, inactivamos al lanzador zurdo Daniel Zazueta, quien consentimos podrá ser activado a partir del día 9 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho T. J. Zeuch."
+      },
+      {
+        "date": "2024-12-06",
+        "description": "El club de beisbol Mayos de Navojoa realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador zurdo Jonathan Partida, quien consentimos podrá ser activado a partir del día 13 de diciembre, y toma su lugar en la plantilla de activos el receptor Luis Amador. A partir de esta fecha, inactivamos al lanzador derecho Alex Valverde, quien consentimos podrá ser activado a partir del día 16 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Edgar Lugo."
+      },
+      {
+        "date": "2024-12-05",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Jorge Luis Sauceda, quien consentimos podrá ser activado a partir del día 6 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Damián Mendoza."
+      },
+      {
+        "date": "2024-12-04",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Octavio Acosta, quien consentimos podrá ser activado a partir del día 11 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Sauceda."
+      },
+      {
+        "date": "2024-12-03",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: Retroactivo a la fecha 2 de diciembre, inactivamos al jugador de cuadro Edgar Lugo, quien consentimos podrá ser activado a partir del día 4 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Denny Román."
+      },
+      {
+        "date": "2024-12-01",
+        "description": "El club de beisbol Mayos de Navojoa realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Denny Román, quien consentimos podrá ser activado a partir del día 2 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Daniel Zazueta."
+      }
+    ],
+    "algodoneros": [
+      {
+        "date": "2026-11-24",
+        "description": "Algodoneros de Guasave informa la activación de Rafael Córdova, Jorge Sánchez y Kyle Tyler. Desactivando a Nick Zwack, Joel Rangel y Jeff Ibarra."
+      },
+      {
+        "date": "2026-11-20",
+        "description": "Algodoneros de Guasave informa la activación de Néstor Anguamea, Kevin Antonio Ribón y Josué Gómez. Desactivando a José Álvarez, Adrián Gerardo Bojórquez y Jorge Sánchez."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Algodoneros de Guasave informa la desactivación de Kevin Ribón y Kevin Abel, activando en su lugar a Joel Rangel y Adrián Bojórquez."
+      },
+      {
+        "date": "2026-11-19",
+        "description": "Algodoneros de Guasave recibe los derechos del jugador Nestor Anguamea en calidad de préstamo por la temporada 2026-2027, cedido por los Jaguares de Nayarit."
+      },
+      {
+        "date": "2026-11-18",
+        "description": "Algodoneros de Guasave informa la activación de José Álvarez, Jorge Sánchez y Rogelio Cobos, desactivando a Josué Gómez, Joel Rangel y Yael Romero."
+      },
+      {
+        "date": "2026-11-17",
+        "description": "Algodoneros de Guasave activa a Joel Rangel, Drew Avans, Josué Gómez y Alan Essau López. Desactivando a Rogelio Cobos, Dalton Guthrie, José Julián Álvarez y Víctor Rodríguez."
+      },
+      {
+        "date": "2026-11-15",
+        "description": "Algodoneros de Guasave informa la activación de José Álvarez, desactivando a Joel Rangel."
+      },
+      {
+        "date": "2026-11-13",
+        "description": "Algodoneros de Guasave informa la activación de Carlos Vázquez, Joel Rangel, Víctor Manuel Buelna, Víctor Rodríguez y Rogelio Cobos, inactivando a Jorge Monroy, Adrián Gerardo Bojórquez, Jorge Sanchez, Alejandro Chávez y José Julián Álvarez."
+      },
+      {
+        "date": "2026-11-12",
+        "description": "Algodoneros de Guasave desactivan a Josué Gómez, Víctor Rodríguez y Joel Rangel. Activando en su lugar a Alejandro Chavez, Julián León y José Álvarez."
+      },
+      {
+        "date": "2026-11-11",
+        "description": "Algodoneros de Guasave activa en su plantilla a los lanzadores diestros Jorge Monroy y Josué Gómez, desactivando a Heber Villalobos y Rogelio Cobos."
+      },
+      {
+        "date": "2026-11-10",
+        "description": "Algodoneros de Guasave inactiva a Drew Avans, activando en su lugar al jugador de cuadro Dalton Guthrie."
+      },
+      {
+        "date": "2026-11-08",
+        "description": "Algodoneros de Guasave activa a Adrián Gerardo Bojórquez, desactivando a José Álvarez."
+      },
+      {
+        "date": "2026-11-07",
+        "description": "Algodoneros de Guasave informa la activación de José Julián Álvarez, Jorge Sánchez, Víctor Rodríguez y Adrián Gerardo Bojórquez, desactivando a Víctor Manuel Buelna, Josué Gómez, Heber Villalobos y Saúl Vázquez."
+      },
+      {
+        "date": "2026-11-05",
+        "description": "Algodoneros de Guasave inactiva a Christian Isaías López y Víctor Rodríguez, activando en su lugar a Josué Gómez y Heber Villalobos."
+      },
+      {
+        "date": "2026-11-04",
+        "description": "Algodoneros de Guasave informa la desactivación Carlos Garzón y Yael Romero, activando en su lugar a Alberto Barriga y Christian Isaías López."
+      },
+      {
+        "date": "2026-11-03",
+        "description": "Algodoneros de Guasave inactiva a Josué Emmanuel Gómez y Heber Villalobos, activando en su lugar a Kevin Ribón y Rogelio Cobos."
+      },
+      {
+        "date": "2026-10-31",
+        "description": "Algodoneros de Guasave informa la activación de Rogelio Cobos, inactivando a Kevin Antonio Ribón."
+      },
+      {
+        "date": "2026-10-28",
+        "description": "Algodoneros de Guasave informa la activación de Yael Romero y Carlos Garzón, inactivando a Julián León y Rogelio Cobos."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Algodoneros de Guasave informa el cambio de número de Juan Mora, quien ahora vestirá el #80."
+      },
+      {
+        "date": "2026-10-27",
+        "description": "Algodoneros de Guasave informa la inactivación de Dalton Guthrie, Adrián Gerardo Bojórquez, José Álvarez y Yael Romero. Activando en su lugar a Kevin Abel, Heber Villalobos, Rogelio Cobos y Víctor Rodríguez."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Algodoneros de Guasave inactiva de su plantilla a Christian Isaías López, Joel Rangel y Orlando Piña; activando en su lugar a José Álvarez, Jorge Sánchez y Adrián Gerardo Bojórquez."
+      },
+      {
+        "date": "2026-10-24",
+        "description": "Algodoneros de Guasave y Venados de Mazatlán informan el intercambio en préstamo por el resto de la temporada de Orlando Piña y Juan Mora."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Algodoneros de Guasave inactiva de su plantilla a Jorge Sánchez, Adrián Gerardo Bojórquez y Alejandro Chávez, activando en su lugar a Christian Isaías López, Adrián Ulises Hernández y Joel Rangel."
+      },
+      {
+        "date": "2026-10-23",
+        "description": "Algodoneros de Guasave informa el cambio de número del receptor Julián León, quien portará el #64."
+      },
+      {
+        "date": "2026-10-22",
+        "description": "Algodoneros de Guasave informa la cesión de derechos definitivos de Brandon Jaime a Águilas de Mexicali, recibiendo a cambio los derechos de Julián León."
+      },
+      {
+        "date": "2026-10-21",
+        "description": "Algodoneros de Guasave informa que desactiva de su plantilla a Rogelio Cobos, activando en su lugar a Heber Villalobos."
+      },
+      {
+        "date": "2026-10-18",
+        "description": "El Club de Béisbol Algodoneros de Guasave inactiva al lanzador derecho Josúe Emmanuel Gómez, al jugador de cuadro Yael Romero y al jardinero Rogelio Cobos. Activando en su lugar a Christian López, José Álvarez y al jugador de cuadro Víctor Rodríguez."
+      },
+      {
+        "date": "2026-10-17",
+        "description": "Algodoneros de Guasave desactiva de su plantilla a Jorge Sanchez y José Álvarez, activando en su lugar a Carlos Garzón y Roque Gutiérrez."
+      },
+      {
+        "date": "2026-10-16",
+        "description": "Algodoneros de Guasave desactiva al lanzador diestro Kevin Abel, en su lugar activa al lanzador derecho Ross Carver."
+      },
+      {
+        "date": "2026-10-15",
+        "description": "Algodoneros de Guasave inactiva al jugador de cuadro Víctor Rodríguez para activar en su lugar al lanzador zurdo Saúl Vázquez."
+      },
+      {
+        "date": "2026-08-28",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Algodoneros de Guasave para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Rogelio Cobos (OF)."
+      },
+      {
+        "date": "2026-08-21",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Algodoneros de Guasave para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Alejandro Chávez (PD)."
+      },
+      {
+        "date": "2026-08-07",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Algodoneros de Guasave para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: José Julián Álvarez Leyva (PD)."
+      },
+      {
+        "date": "2026-08-04",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Algodoneros de Guasave para que invite a sus próximos entrenamientos al siguiente jugador de la BOLSA DE LA LIGA: Xorge Carrillo (C)."
+      },
+      {
+        "date": "2026-07-27",
+        "description": "Algodoneros de Guasave da de baja al lanzador derecho Jorge Pérez de su reserva extranjera."
+      },
+      {
+        "date": "2026-07-21",
+        "description": "Algodoneros de Guasave ceden los derechos definitivos de José H. Félix a Jaguares de Nayarit, recibiendo a cambio al lanzador derecho Joel Rangel."
+      },
+      {
+        "date": "2026-07-02",
+        "description": "La presidencia de la Liga autoriza al club de béisbol Algodoneros de Guasave para que invite a sus próximos entrenamientos a los siguientes jugadores de la BOLSA DE LA LIGA: Yosshel Hurtado (PD) y Rafael Franco (OF)."
+      },
+      {
+        "date": "2026-06-23",
+        "description": "Algodoneros de Guasave registra como PRIMERA FIRMA a los siguientes jugadores: Mikel Nieblas Muñoz (C) en la posición número 47, dejando libre a Yael Orea (C). Jesús Armando Rivera Ramos (PD) en la posición número 48, dejando libre a Edi Orenday (PD). Leonel Villa Camacho (OF) en la posición número 68, dejando libre a José Ángel Vázquez (PD)."
+      },
+      {
+        "date": "2026-05-15",
+        "description": "Algodoneros de Guasave registra el contrato del lanzador derecho Tyler Yvey, dejando libre de su reserva extranjera al lanzador zurdo Avery Weems."
+      },
+      {
+        "date": "2026-05-08",
+        "description": "Algodoneros de Guasave registra el contrato del jugador de cuadro Albert Lara, dejando libre de su reserva extranjera al jardinero Phillip Ervin."
+      },
+      {
+        "date": "2026-04-15",
+        "description": "Algodoneros de Guasave ceden los derechos definitivos del lanzador zurdo Ariel Gracia a Charros de Jalisco, recibiendo a cambio al lanzador derecho Isaac Jiménez."
+      },
+      {
+        "date": "2026-01-11",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: Retroactivo a la fecha 2 de enero, incapacitamos al jugador de cuadro Kristian Delgado, quien consentimos podrá ser activado a partir del día 12 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Ricky Álvarez. A partir de esta fecha, damos de alta en la plantilla de activos al lanzador zurdo Tyler Jandron."
+      },
+      {
+        "date": "2025-12-31",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: A partir de esta fecha, inactivamos al receptor José Lizárraga, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el receptor Alan Espinoza. A partir de esta fecha, inactivamos al jugador de cuadro Yael Romero, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Ariel Gracia. Retroactivo a la fecha 26 de diciembre, inactivamos al jugador de cuadro Ricky Álvarez, quien consentimos podrá ser activado a partir del día 1 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Samar Leyva. A partir de esta fecha, inactivamos al lanzador derecho Mario García, y toma su lugar en la plantilla de activos el lanzador zurdo Ethan Lindrow. A partir de esta fecha, inactivamos al lanzador derecho Jorge Monroy, y toma su lugar en la plantilla de activos el lanzador derecho Román Méndez. A partir de esta fecha, inactivamos al lanzador derecho Kevin Ribón, y toma su lugar en la plantilla de activos el lanzador derecho Víctor Buelna."
+      },
+      {
+        "date": "2025-12-30",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: Retroactivo a la fecha 28 de diciembre, inactivamos al lanzador derecho Víctor Buelna, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Mario García. Retroactivo a la fecha 29 de diciembre, inactivamos al lanzador zurdo Ariel Gracia, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Jorge Monroy. Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador zurdo Ian Medina, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Kevin Ribón. Retroactivo a la fecha 28 de diciembre, inactivamos al lanzador derecho Domingo Acevedo, quien consentimos podrá ser activado a partir del día 7 de enero, y toma su lugar en la plantilla de activos el jugador de cuadro Yael Romero. A partir de esta fecha, inactivamos al lanzador zurdo Connor Curlis, quien consentimos podrá ser activado a partir del día 9 de enero, y toma su lugar en la plantilla de activos el receptor José Lizárraga."
+      },
+      {
+        "date": "2025-12-29",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: A partir de esta fecha, inactivamos al jardinero Tito Polo, quien consentimos podrá ser activado a partir del día 3 de enero, y toma su lugar en la plantilla de activos el lanzador zurdo Connor Curlis. Retroactivo a la fecha 27 de diciembre, inactivamos al jugador de cuadro Yael Romero, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Víctor Buelna. Retroactivo a la fecha 27 de diciembre, inactivamos al receptor Alberto Barriga, quien consentimos podrá ser activado a partir del día 30 de diciembre, y toma su lugar en la plantilla de activos el jardinero Rafael Franco."
+      },
+      {
+        "date": "2025-12-28",
+        "description": "El club de beisbol Algodoneros de Guasave realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador derecho Víctor Buelna, quien consentimos podrá ser activado a partir del día 29 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Jorge Flores."
+      },
+      {
+        "date": "2025-12-27",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: Retroactivo a la fecha 22 de diciembre, inactivamos al lanzador derecho Kevin Ribón, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Víctor Buelna. Retroactivo a la fecha 26 de diciembre, inactivamos al receptor Alan Espinoza, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el receptor Francisco Peña. A partir de esta fecha, inactivamos al jardinero Rafael Franco, quien consentimos podrá ser activado a partir del día 28 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Ian Medina."
+      },
+      {
+        "date": "2025-12-26",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: A partir de esta fecha, inactivamos al lanzador derecho Víctor Buelna, quien consentimos podrá ser activado a partir del día 27 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Kevin Ribón. A partir de esta fecha, inactivamos al jugador de cuadro Eddy Díaz, quien consentimos podrá ser activado a partir del día 31 de diciembre, y toma su lugar en la plantilla de activos el jugador de cuadro Yael Romero."
+      },
+      {
+        "date": "2025-12-25",
+        "description": "El club de beisbol Algodoneros de Guasave realiza los siguientes movimientos: Retroactivo a la fecha 24 de diciembre, inactivamos al lanzador zurdo Ian Medina, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador derecho Víctor Buelna. Retroactivo a la fecha 22 de diciembre, inactivamos al lanzador derecho Kevin Ribón, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el lanzador zurdo Ariel Gracia. Retroactivo a la fecha 23 de diciembre, inactivamos al lanzador derecho Mario García, quien consentimos podrá ser activado a partir del día 26 de diciembre, y toma su lugar en la plantilla de activos el jardinero Rafael Franco."
+      },
+      {
+        "date": "2025-12-23",
+        "description": "El club de beisbol Algodoneros de Guasave realiza el siguiente movimiento: A partir de esta fecha, inactivamos al lanzador zurdo Ariel Gracia, quien consentimos podrá ser activado a partir del día 24 de diciembre, y toma su lugar en la plantilla de activos el receptor Alberto Barriga."
+      }
+    ]
+  }
 }
