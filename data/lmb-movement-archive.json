@@ -534,6 +534,546 @@
         "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
         "automatic": true
       }
+    ],
+    "rieleros": [
+      {
+        "date": "2026-11-27",
+        "type": "Cuerpo técnico",
+        "title": "Da de baja de su cuerpo técnico al entrenador Jesús…",
+        "description": "Da de baja de su cuerpo técnico al entrenador Jesús Moreno.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-27-de-noviembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-22",
+        "type": "Baja de lista",
+        "title": "Jomar Michel Reyes Pimentel",
+        "description": "Da de baja a Jomar Michel Reyes Pimentel (D/D, jugador de cuadro, Santo Domingo, República Dominicana) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-22-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-22",
+        "type": "Traspaso o derechos",
+        "title": "Andre Martinas Seitz Lipcius",
+        "description": "El club Dorados de Chihuahua cede de manera definitiva los derechos de Andre Martinas Seitz Lipcius (D/D, jardinero, Maryland, EUA) al club Rieleros de Aguascalientes.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-22-de-octubre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Dorados de Chihuahua"
+      },
+      {
+        "date": "2026-09-15",
+        "type": "Cuerpo técnico",
+        "title": "Marco Soto",
+        "description": "Da de baja de su cuerpo técnico al entrenador Antonio Aguilera y al trainer Marco Soto.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-15-de-septiembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Alta y activación",
+        "title": "Deivy Alberto Cruz Paulino",
+        "description": "Da de alta al agente libre Deivy Alberto Cruz Paulino #90 (D/D, P, Bani, República Dominicana) en su lista de jugadores no nacidos en México y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Activación en la plantilla",
+        "title": "Luis Carlos Pacheco Monger",
+        "description": "Coloca a Luis Carlos Pacheco Monger #75 (D/D, P, Palo Negro, Venezuela) en su lista de jugadores no nacidos en México y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Baja de lista",
+        "title": "Eduardo José Paredes Durán y Williander José Moreno…",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Eduardo José Paredes Durán (D/D, P, Trujillo, Venezuela) y Williander José Moreno Gómez (D/D, P, Girardot, Venezuela) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Activación en la plantilla",
+        "title": "Mario García",
+        "description": "Activa en la plantilla a Mario García #45 (D/D, P, Los Mochis, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Desactivación de plantilla",
+        "title": "Emiliano Vega",
+        "description": "Desactiva de la plantilla a Emiliano Vega (D/Z, jugador de cuadro, Cancún, Quintana Roo).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-08",
+        "type": "Cuerpo técnico",
+        "title": "Adán Muñoz",
+        "description": "Da de alta en su cuerpo técnico al manager Adán Muñoz.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-8-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-05",
+        "type": "Activación en la plantilla",
+        "title": "Emiliano Vega",
+        "description": "Activa en la plantilla a Emiliano Vega #26 (D/Z, jugador de cuadro, Cancún, Quintana Roo).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-5-de-junio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-05",
+        "type": "Desactivación de plantilla",
+        "title": "Óscar Cuello",
+        "description": "Desactiva de la plantilla a Óscar Cuello (Z/Z, P, Nuevo Laredo, Tamaulipas).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-5-de-junio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Alta y activación",
+        "title": "Pedro Fernando Rodríguez Querecuto",
+        "description": "Da de alta al agente libre Pedro Fernando Rodríguez Querecuto #70 (D/D, P, Anzoátegui, Venezuela) en su lista de jugadores no nacidos en México y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Alta y activación",
+        "title": "Matthew Jon McDermott",
+        "description": "Da de alta al agente libre Matthew Jon McDermott #14 (D/D, jugador de cuadro, Nueva Jersey, EUA) en su lista de jugadores no nacidos en México y lo activa en la plantilla).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Activación en la plantilla",
+        "title": "Gabriel Noriega",
+        "description": "Activa en la plantilla a Gabriel Noriega #16 (D/D, jugador de cuadro, Maturín, Venezuela).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Baja de lista",
+        "title": "Samuel Reyes y Ángel Miguel Rondón",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Samuel Reyes (D/D, P, Bajos de Haina, República Dominicana) y Ángel Miguel Rondón (D/D, P, Higuey, República Dominicana) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Baja de lista",
+        "title": "Fabián Arel Campoy",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Fabián Arel Campoy (D/D, jugador de cuadro, Ciudad Obregón, Sonora) de su lista de jugadores nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-05-19",
+        "type": "Cuerpo técnico",
+        "title": "Da de baja de su cuerpo técnico al psicólogo Francisco…",
+        "description": "Da de baja de su cuerpo técnico al psicólogo Francisco Ruiz.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-mayo-de-2026",
+        "automatic": true
+      }
+    ],
+    "saraperos": [
+      {
+        "date": "2026-10-16",
+        "type": "Cuerpo técnico",
+        "title": "José Alberto Carbonell Trejo",
+        "description": "Da de alta en su cuerpo técnico al batboy José Alberto Carbonell Trejo.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-07",
+        "type": "Cuerpo técnico",
+        "title": "Manuel Pérez, Víctor García y Héctor Balcázar",
+        "description": "Da de alta en su cuerpo técnico a los trainers Manuel Pérez, Víctor García y Héctor Balcázar.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-7-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-07",
+        "type": "Cuerpo técnico",
+        "title": "Javier Morales y Claudio Peraza",
+        "description": "Da de baja de su cuerpo técnico a los batboys Javier Morales y Claudio Peraza.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-7-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-07",
+        "type": "Cuerpo técnico",
+        "title": "Da de baja de su cuerpo técnico al clubbie Salvador…",
+        "description": "Da de baja de su cuerpo técnico al clubbie Salvador Tenorio.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-7-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-09-28",
+        "type": "Traspaso o derechos",
+        "title": "Gregory Allen",
+        "description": "El club Saraperos de Saltillo cede de manera definitiva los derechos de Gregory Allen (D/S, jardinero, California, EUA) al club Caliente de Durango.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-28-de-septiembre-de-2026-0",
+        "automatic": true,
+        "direction": "out",
+        "otherClub": "Caliente de Durango"
+      },
+      {
+        "date": "2026-09-28",
+        "type": "Traspaso o derechos",
+        "title": "Dairon Blanco Lamadrid",
+        "description": "El club Bravos de León cede de manera definitiva los derechos de Dairon Blanco Lamadrid (D/D, jardinero, Camagüey, Cuba) al club Saraperos de Saltillo.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-28-de-septiembre-de-2026-0",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Bravos de León"
+      },
+      {
+        "date": "2026-09-28",
+        "type": "Cuerpo técnico",
+        "title": "José Molina, así como a los entrenadores Luis Carlos…",
+        "description": "Da de baja de su cuerpo técnico al manager José Molina, así como a los entrenadores Luis Carlos Martínez, Leobardo Arauz, José Valentín, Juan Carlos Uribe, Vicente Palacios, Darryl Brinkley y Julián Mariano Martínez Lora.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-28-de-septiembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-09-28",
+        "type": "Cuerpo técnico",
+        "title": "Richard Antonio Pérez Jiménez, Rubén Antonio Márquez Meza, Jesús…",
+        "description": "Da de baja de su cuerpo técnico a los trainers Richard Antonio Pérez Jiménez, Rubén Antonio Márquez Meza, Jesús Oswaldo González y Francisco Fharid Moreno González.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-28-de-septiembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-26",
+        "type": "Activación en la plantilla",
+        "title": "Sergio García-Repper",
+        "description": "Activa en la plantilla a Sergio García-Repper #83 (D/D, P, Culiacán, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-26-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-26",
+        "type": "Desactivación de plantilla",
+        "title": "Leonardo Delgado",
+        "description": "Desactiva a Leonardo Delgado (D/D, P, Hermosillo, Sonora).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-26-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-25",
+        "type": "Activación en la plantilla",
+        "title": "Óscar Rojas y Leonardo Delgado",
+        "description": "Activa en la plantilla a Óscar Rojas #11 (D/D, P, Uriangato, Guanajuato) y Leonardo Delgado #37 (D/D, F, Hermosillo, Sonora).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-25-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-25",
+        "type": "Desactivación de plantilla",
+        "title": "Erich Uelmen y Sergio García-Reppper",
+        "description": "Desactiva de la plantilla a Erich Uelmen (D/D, P, Nevada, EUA) y Sergio García-Reppper (D/D, P, Culiacán, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-25-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-25",
+        "type": "Operación oficial",
+        "title": "Christian Pacheco en la plantilla",
+        "description": "Coloca a Christian Pacheco #11 (D/D, jugador de cuadro, Saltillo, Coahuila) en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-25-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-13",
+        "type": "Activación en la plantilla",
+        "title": "Cristian Morales",
+        "description": "Activa en la plantilla a Cristian Morales #61 (D/D, jardinero, Saltillo, Coahuila).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-13",
+        "type": "Desactivación de plantilla",
+        "title": "Sergio García-Repper",
+        "description": "Desactiva de la plantilla a Sergio García-Repper (D/D, P, Culiacán, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
+        "automatic": true
+      }
+    ],
+    "sultanes": [
+      {
+        "date": "2026-11-20",
+        "type": "Cuerpo técnico",
+        "title": "Da de baja de su cuerpo técnico al entrenador Ángel…",
+        "description": "Da de baja de su cuerpo técnico al entrenador Ángel Mario Reséndez Zúñiga.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-20-de-noviembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-11-03",
+        "type": "Baja de lista",
+        "title": "Jared Daniel Wilson",
+        "description": "Da de baja a Jared Daniel Wilson (D/D, P, California, EUA) de su lista de jugadores no nacidos en Méxic",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-noviembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-16",
+        "type": "Traspaso o derechos",
+        "title": "Aderlín Rodríguez Sánchez",
+        "description": "El club Bravos de León cede de manera definitiva los derechos de Aderlín Rodríguez Sánchez (D/D, jugador de cuadro, Santo Domingo, República Dominicana) al club Sultanes de Monterrey.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Bravos de León"
+      },
+      {
+        "date": "2026-10-16",
+        "type": "Traspaso o derechos",
+        "title": "Gustavo Adolfo Núñez Castillo",
+        "description": "El club Sultanes de Monterrey cede de manera definitiva los derechos de Gustavo Adolfo Núñez Castillo (D/A, jugador de cuadro, San Pedro de Macorís, República Dominicana) al club Toros de Tijuana.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+        "automatic": true,
+        "direction": "out",
+        "otherClub": "Toros de Tijuana"
+      },
+      {
+        "date": "2026-07-16",
+        "type": "Traspaso o derechos",
+        "title": "Richard Agustín Rodríguez",
+        "description": "Coloca a Richard Agustín Rodríguez (D/D, P, Santiago, República Dominicana) en su lista de jugadores no nacidos en México, procedente de su lista de lesionados de 15 días.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-16",
+        "type": "Operación oficial",
+        "title": "Jacob Higginbotham",
+        "description": "Coloca a Jacob Higginbotham (D/D, jugador de cuadro, Georgia, EUA) en su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-16",
+        "type": "Baja de lista",
+        "title": "Rio Andrés Gómez y José Francisco Miranda Palacios",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Rio Andrés Gómez (Z/Z, P, Florida, EUA) y José Francisco Miranda Palacios (D/D, jugador de cuadro, Manatí, República Dominicana) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-06",
+        "type": "Baja de lista",
+        "title": "Ángel Miguel Rondón Álvarez e Ismael Alcántara Fernández",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Ángel Miguel Rondón Álvarez (D/D, P, Santo Domingo República Dominicana) e Ismael Alcántara Fernández (D/D, jardinero, Santo Domingo, República Dominicana) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-6-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-06",
+        "type": "Traspaso o derechos",
+        "title": "Harold Andrés Ramírez y Daniel Joseph Mengden",
+        "description": "El club Tecos de los Dos Laredos cede de manera definitiva los derechos de Harold Andrés Ramírez (D/D, OF-IF, Cartagena, Colombia) y Daniel Joseph Mengden (D/D, P, Texas, EUA) al club Sultanes de Monterrey.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-6-de-julio-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Tecos de los Dos Laredos"
+      },
+      {
+        "date": "2026-06-13",
+        "type": "Traspaso o derechos",
+        "title": "Óscar Mauricio Mercado",
+        "description": "El club Caliente de Durango cede de manera definitiva los derechos de Óscar Mauricio Mercado (D/D, jardinero, Cartagena, Colombia) al club Sultanes de Monterrey.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Caliente de Durango"
+      },
+      {
+        "date": "2026-06-13",
+        "type": "Desactivación de plantilla",
+        "title": "Carlos Soto",
+        "description": "Desactiva de la plantilla a Carlos Soto (D/D, receptor, Los Mochis, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-junio-de-2026",
+        "automatic": true
+      }
+    ],
+    "toros": [
+      {
+        "date": "2026-10-16",
+        "type": "Traspaso o derechos",
+        "title": "Gustavo Adolfo Núñez Castillo",
+        "description": "El club Sultanes de Monterrey cede de manera definitiva los derechos de Gustavo Adolfo Núñez Castillo (D/A, jugador de cuadro, San Pedro de Macorís, República Dominicana) al club Toros de Tijuana.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Sultanes de Monterrey"
+      },
+      {
+        "date": "2026-10-16",
+        "type": "Academia de novatos",
+        "title": "Andrés Rafael Amador Rueda",
+        "description": "Da de baja a Andrés Rafael Amador Rueda (D/D, P, Mexicali, Baja California) de su lista de academia de novatos.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-octubre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-10-01",
+        "type": "Traspaso o derechos",
+        "title": "Richard Reyes Martínez",
+        "description": "El club Piratas de Campeche cede de manera definitiva los derechos de Richard Reyes Martínez (Z/Z, P, California, EUA) al club Toros de Tijuana.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-1-de-octubre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Piratas de Campeche"
+      },
+      {
+        "date": "2026-08-04",
+        "type": "Activación en la plantilla",
+        "title": "Jonathan Aro , Jordi Serna , Randy Acosta…",
+        "description": "Activa en la plantilla a Jonathan Aro #49 (D/D, P, La Vega, República Dominicana), Jordi Serna #59 (D/D, P, Guaymas, Sonora), Randy Acosta #6 (D/D, jardinero, Acaponeta, Nayarit), Bryan Zazueta #80 (D/D, P, Navojoa, Sonora).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-agosto-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-08-04",
+        "type": "Desactivación de plantilla",
+        "title": "Roel Ramírez , David Reyes , Noah Skirrow…",
+        "description": "Desactiva de la plantilla a Roel Ramírez (D/D, P, Texas, EUA), David Reyes (D/D, P, Los Mochis, Sinaloa), Noah Skirrow (D/D, P, Ontario, Canadá) y Danry Vásquez (D/Z, jardinero, Ocumare de Tuy, Venezuela).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-agosto-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-08-04",
+        "type": "Academia de novatos",
+        "title": "Abraham Favela",
+        "description": "Coloca a Abraham Favela #58 (D/D, jugador de cuadro, Tijuana, Baja California) en su lista de jugadores nacidos en México (procedente de su lista de academia de novatos) y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-agosto-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-04-29",
+        "type": "Activación en la plantilla",
+        "title": "Feigl Brady Matthew",
+        "description": "Coloca a Feigl Brady Matthew #23 (D/Z, P, Maryland, EUA) en su lista de jugadores no nacidos en México y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-29-de-abril-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-03-16",
+        "type": "Operación oficial",
+        "title": "El club Toros de Tijuana realiza los siguientes movimientos en…",
+        "description": "El club Toros de Tijuana realiza los siguientes movimientos en su lista de reservas:",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-marzo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-03-16",
+        "type": "Operación oficial",
+        "title": "Daniel James Zamora",
+        "description": "Coloca a Daniel James Zamora (Z/Z, P, California, EUA) en su lista de jugadores en retiro voluntario.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-marzo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-03-16",
+        "type": "Operación oficial",
+        "title": "José Andrés Villa Pantoja",
+        "description": "Coloca a José Andrés Villa Pantoja (D/D, jugador de cuadro, Mexicali, Baja California) en su lista de jugadores en retiro voluntario.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-marzo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-03-16",
+        "type": "Operación oficial",
+        "title": "Ángel Román Garza Cantú",
+        "description": "Coloca a Ángel Román Garza Cantú (D/D, P, Monterrey, Nuevo León) en su lista de jugadores en retiro voluntario.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-marzo-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-02-18",
+        "type": "Academia de novatos",
+        "title": "El club Toros de Tijuana da de alta a Olyver…",
+        "description": "El club Toros de Tijuana da de alta a Olyver Rosas Espinoza (D/D, P, Córdoba, Veracruz) en su lista de academia de novatos.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-18-de-febrero-de-2026",
+        "automatic": true
+      }
+    ],
+    "diablos-rojos": [
+      {
+        "date": "2026-07-04",
+        "type": "Activación en la plantilla",
+        "title": "Trevor Andrew Bauer",
+        "description": "Coloca a Trevor Andrew Bauer #96 (D/D, P, California, EUA) en su lista de jugadores no nacidos en México y lo activa en la plantilla.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-04",
+        "type": "Activación en la plantilla",
+        "title": "Alejandro Rubio , Brandon Herrera y Carlos Sepúlveda",
+        "description": "Activa en la plantilla a Alejandro Rubio #75 (D/D, P, Ahome, Sinaloa), Brandon Herrera #73 (D/D, jugador de cuadro, Aguascalientes, Aguascalientes) y Carlos Sepúlveda #8 (D/Z, jugador de cuadro, Monclova, Coahuila).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-04",
+        "type": "Desactivación de plantilla",
+        "title": "Reynold Villarreal , Miguel Delgado y Jesús Villalobos",
+        "description": "Desactiva a Reynold Villarreal (D/D, P, Monterrey, Nuevo León), Miguel Delgado (D/D, jardinero, Veracruz, Veracruz) y Jesús Villalobos (D/D, jugador de cuadro, Los Cabos, Baja California Sur).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-07-04",
+        "type": "Baja de lista",
+        "title": "Edwin José Escobar Durán",
+        "description": "Da de baja (envía a lista de jugadores disponibles) a Edwin José Escobar Durán (Z/Z, P, La Boyera, Venezuela).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-4-de-julio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-22",
+        "type": "Activación en la plantilla",
+        "title": "Juan Pablo López",
+        "description": "Activa en la plantilla a Juan Pablo López #93 (Z/Z, P, Guasave, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-22-de-junio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-06-22",
+        "type": "Desactivación de plantilla",
+        "title": "Leonel Villa",
+        "description": "Desactiva de la plantilla a Leonel Villa (D/D, jardinero, Guasave, Sinaloa).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-22-de-junio-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2025-10-10",
+        "type": "Traspaso o derechos",
+        "title": "manera definitiva de Víctor Arano y Fernando Villalobos…",
+        "description": "El club Rieleros de Aguascalientes recibe los derechos de manera definitiva de Víctor Arano y Fernando Villalobos procedentes del club Diablos Rojos del México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-10-de-octubre-de-2025",
+        "automatic": true
+      },
+      {
+        "date": "2025-08-21",
+        "type": "Alta de lista",
+        "title": "El club Diablos Rojos del México registra en lista de…",
+        "description": "El club Diablos Rojos del México registra en lista de no profesionales a Jesús Noé Acosta Cárdenas y Gael Paulin Canó (no pueden ser activados en la temporada 2025).",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-21-de-agosto-de-2025",
+        "automatic": true
+      }
     ]
   }
 }
