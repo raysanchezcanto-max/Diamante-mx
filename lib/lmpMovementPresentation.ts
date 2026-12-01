@@ -6,12 +6,24 @@ export function describeLmpMovement(description: string): {title:string;type:str
   const transfer = /\b(?:traspas(?:a|o|ado)|ced(?:e[n]?|i[oó]|idos?)|derechos|intercambio|pr[eé]stamo)\b/i.test(description);
   const signed = /\b(?:contrat(?:a|aci[oó]n)|firma(?:n|do)?|agente libre)\b/i.test(description);
 
+  // Exigir una operación explícita cerca del cargo: una simple mención al
+  // mánager en un movimiento de jugador no constituye un cambio técnico.
+  const staffAction = /\b(?:da(?:n|mos)? de (?:alta|baja)|designa(?:n|mos)?|nombra(?:n|mos)?|ratifica(?:n|mos)?|contrata(?:n|mos)?|destituye(?:n)?|releva(?:n)?|cesa(?:n)?)\s+(?:(?:como|al|a la|el|la|a|nuevo|nueva)\s+){0,4}(?:m[aá]nager|manager|coach|entrenador(?:a)?|cuerpo t[eé]cnico)\b/i;
+  const clauses = description.split(/[;.!?]+/).map(s=>s.trim()).filter(Boolean);
+  const staff = clauses.some(s=>staffAction.test(s));
+  const playerOperation = clauses.some(s=>/\b(?:activ\w*|inactiv\w*|desactiv\w*|da(?:n|mos)? de (?:alta|baja)|ced\w*|traspas\w*|contrat\w*)\b/i.test(s) &&
+    /\b(?:lanzador(?:es|a|as)?|jugador(?:es|a|as)?|receptor(?:es)?|jardinero(?:s)?|pelotero(?:s)?|plantilla de activos|roster activo)\b/i.test(s) &&
+    !staffAction.test(s));
+  const mixed = staff && playerOperation;
   let type = "Actualización de plantilla";
   if(active && inactive) type="Altas y bajas";
   else if(active) type="Activación";
   else if(inactive) type="Baja de plantilla";
   else if(transfer) type="Traspaso o derechos";
   else if(signed) type="Contratación";
+
+  if (mixed) type = "Movimientos mixtos · Jugadores y cuerpo técnico";
+  else if (staff) type = "Cuerpo técnico";
 
   // Primer nombre o grupo mencionado, sin recortar la descripción oficial.
   // En bajas expresas, rescatar el nombre sin convertir la descripción en un título genérico.
@@ -33,5 +45,5 @@ export function describeLmpMovement(description: string): {title:string;type:str
   // La categoría ya aparece en la píldora superior; el título no debe repetirla.
   // Si la fuente no permite extraer nombres sin ambigüedad, se omite el título.
   const title = names ?? departureName ?? "";
-  return {title,type};
+  return {title: staff ? "" : title,type};
 }
