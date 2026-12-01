@@ -18,7 +18,7 @@ import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 import { getMlbClubVerifiedVideos } from "@/lib/mlbClubVideos";
 import { mlbTransferPresentation } from "@/lib/movementTransferPresentation";
 import { findVerifiedMlbSigning, findVerifiedMlbWaiverClaim, findVerifiedMlbTrade, findVerifiedMlbRelease } from "@/lib/mlbNewsMovements";
-import MovementGeminiDetails from "@/components/MovementGeminiDetails";
+import MovementPeopleDetails from "@/components/MovementPeopleDetails";
 import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
 
 export const revalidate = 1800;
@@ -365,7 +365,7 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
             <div className="clubMovementBody">
               {logo && <img src={logo} alt="" width={53} height={53}/>}
               <div>{movementPlayerTitle(item.player,item.description||"")&&<h3>{movementPlayerTitle(item.player,item.description||"")}</h3>}
-                {q?.estilo!=="original"?<MovementGeminiDetails text={item.description || item.label}/>:<p>{item.description || item.label}</p>}
+                <MovementPeopleDetails league="MLB" description={item.description || item.label} gemini={q?.estilo!=="original"} player={item.player} label={item.label} direction={item.tradeDirection}/>
                 {item.tradeDirection ? <div className="clubMovementDirection">
                   <span>{item.tradeDirection === "received" ? "RECIBIDO EN INTERCAMBIO" : "CEDIDO EN INTERCAMBIO"}</span>
                   {item.tradeCounterpart && <>

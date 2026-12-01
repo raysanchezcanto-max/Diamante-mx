@@ -837,4 +837,12 @@ check(describeMixedLmp(mixedCaneros).title==="","Mixed record does not misrepres
 check(describeMixedLmp("El club da de baja como manager al Sr. Félix Fermín.").type==="Cuerpo técnico","Explicit manager departure is not player release");
 check(describeMixedLmp("El club activa al lanzador derecho Juan Pérez por decisión del manager.").type==="Activación","Incidental staff mention does not change player classification");
 check(describeMixedLmp("El club activa al lanzador derecho Juan Pérez.").type==="Activación","Ordinary activation unchanged");
+const {movementPeople}=require("../lib/movementPeople.ts");
+const peopleCaneros=movementPeople(mixedCaneros,{league:"LMP"});
+check(peopleCaneros.some(r=>r.name==="Yahir Gámez"&&r.action==="Inactivación"),"Mixed bulletin names inactive player");
+check(peopleCaneros.some(r=>r.name==="Juan Pablo López"&&r.action==="Activación"),"Mixed bulletin names activated replacement");
+check(peopleCaneros.some(r=>r.name==="Félix Fermín"&&r.action==="Baja")&&peopleCaneros.some(r=>r.name==="Chris Coste"&&r.action==="Interino"),"Mixed bulletin names both managers");
+check(movementPeople("El club actualiza su plantilla.",{league:"LMB"}).length===0,"Ambiguous bulletin does not invent people");
+check(movementPeople("El club cede los derechos de Andretty Cordero Medina (D/D) al club Leones.",{league:"LMB",direction:"out"})[0]?.action==="Derechos cedidos","LMB rights direction remains source-gated");
+check(movementPeople("Trade",{league:"MLB",player:"Royce Lewis",label:"Intercambio",direction:"received"})[0]?.action==="Recibido en intercambio","MLB uses structured person and direction");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");

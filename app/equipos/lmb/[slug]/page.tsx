@@ -14,7 +14,7 @@ import OfficialPlayerAnnouncementSection from "@/components/OfficialPlayerAnnoun
 import { verifiedStaffNewsForClub } from "@/lib/verifiedStaffNewsCrosslink";
 import { verifiedLmbPlayerNewsForClub } from "@/lib/verifiedLmbPlayerAnnouncements";
 import { verifiedTransferNewsForClub, verifiedTransferNewsForMovement } from "@/lib/verifiedLmbTransferNews";
-import MovementGeminiDetails from "@/components/MovementGeminiDetails";
+import MovementPeopleDetails from "@/components/MovementPeopleDetails";
 import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
 import { lmbMovementPlayerTitle } from "@/lib/lmbMovementPresentation";
 import LmbToMlbClubProfile from "@/components/LmbToMlbClubProfile";
@@ -342,7 +342,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
                     <div className="clubMovementDate"><span>{formatDate(item.date)}</span><span className="clubMovementType">{item.type}</span></div>
                     <div className="clubMovementBody">
                       {logo&&<img src={logo} alt="" width={53} height={53}/>}
-                      <div><h3>{lmbMovementPlayerTitle(item.title)}</h3>{q?.estilo!=="original"?<MovementGeminiDetails text={item.description}/>:<p>{item.description}</p>}
+                      <div><h3>{lmbMovementPlayerTitle(item.title)}</h3><MovementPeopleDetails league="LMB" description={item.description} gemini={q?.estilo!=="original"} direction={item.exchange?undefined:item.direction} staff={item.sourceKind==="official-appointment"}/>
                         {item.direction && item.otherClub && (
                           <div className="clubMovementDirection" data-direction={item.exchange?undefined:item.direction}>
                             <span>{item.exchange?"INTERCAMBIO DE DERECHOS CON":item.direction === "out" ? (q?.estilo!=="original"?"→ ":"")+"DERECHOS CEDIDOS A" : (q?.estilo!=="original"?"← ":"")+"DERECHOS RECIBIDOS DE"}</span>

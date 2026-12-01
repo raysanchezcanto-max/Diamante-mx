@@ -10,7 +10,7 @@ import OfficialStaffHistorySection from "@/components/OfficialStaffHistorySectio
 import OfficialPlayerAnnouncementSection from "@/components/OfficialPlayerAnnouncementSection";
 import { verifiedStaffNewsForClub } from "@/lib/verifiedStaffNewsCrosslink";
 import { verifiedLmbPlayerNewsForClub } from "@/lib/verifiedLmbPlayerAnnouncements";
-import MovementGeminiDetails from "@/components/MovementGeminiDetails";
+import MovementPeopleDetails from "@/components/MovementPeopleDetails";
 import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
 import { lmbMovementPlayerTitle } from "@/lib/lmbMovementPresentation";
 import { getAlgodonerosNews, getAlgodonerosRoster, getLmbClubVideos } from "@/lib/lmbClubContent";
@@ -192,7 +192,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                     <img src={logo} alt="" width={53} height={53} />
                     <div>
                       <h3>{lmbMovementPlayerTitle(event.title)}</h3>
-                      {params?.estilo!=="original"?<MovementGeminiDetails text={event.description}/>:<p>{event.description}</p>}
+                      <MovementPeopleDetails league="LMB" description={event.description} gemini={params?.estilo!=="original"} direction={"direction" in event && typeof event.direction==="string"?event.direction:undefined} staff={"sourceKind" in event && event.sourceKind==="official-appointment"}/>
                       {"direction" in event && "otherClub" in event && event.direction && event.otherClub && (
                         <div className="clubMovementDirection" data-direction={event.direction}>
                           <span>{event.direction === "out" ? (params?.estilo!=="original"?"→ ":"")+"DERECHOS CEDIDOS A" : (params?.estilo!=="original"?"← ":"")+"DERECHOS RECIBIDOS DE"}</span>
