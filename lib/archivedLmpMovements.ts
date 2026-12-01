@@ -1,4 +1,4 @@
-import captured from "../data/lmp-movement-archive.json";
+import captured from "../data/lmp-movement-archive.json" with { type: "json" };
 /** Explicit snapshots recovered from previously rendered official LMP records.
  * Not an exhaustive archive, and not a statement of current roster status.
  */

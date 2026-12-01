@@ -61,3 +61,6 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 ## Captura acumulativa LMP — 01/dic/2026
 - 13c8f3a READY en producción; Cañeros HTTP 200, 52 registros, boletín recuperado 18/dic/2025 con cuatro protagonistas, y seis jugadores del 16/oct/2026 ordenados sin título redundante.
 - Se añade script `npm run capture:lmp-history` (simulación por defecto), `npm run capture:lmp-history -- --write` para actualizar archivo JSON versionado. Consulta diez clubes, valida fechas/texto, conserva registros previos ante errores por club, deduplica, escribe mediante reemplazo de archivo y protege contra cambios concurrentes detectables. El perfil consume archivo JSON y semilla previa. Cinco pruebas añadidas al build. No requiere nuevos servicios ni credenciales. Archivo inicial vacío salvo semilla existente; captura real, commit de datos y programación aún pendientes. No se modifican workflows ni permisos.
+
+## Compatibilidad Node.js del archivo — 01/dic/2026
+- c2c6e0b ERROR en Vercel: Node.js 24.22.3 requiere atributo type: json al importar el archivo desde una prueba ESM. Se añade el atributo explícito sin cambiar datos ni reglas de captura. Pendiente confirmar READY y primera consulta directa de los diez clubes.
