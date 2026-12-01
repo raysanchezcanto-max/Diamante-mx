@@ -1,3 +1,4 @@
+import captured from "../data/lmp-movement-archive.json";
 /** Explicit snapshots recovered from previously rendered official LMP records.
  * Not an exhaustive archive, and not a statement of current roster status.
  */
@@ -9,7 +10,8 @@ const ARCHIVE:Readonly<Record<string,readonly ArchivedLmpMovement[]>>={
  }],
 };
 export function archivedLmpMovements(slug:string|undefined):readonly ArchivedLmpMovement[]{
- return slug?ARCHIVE[slug]??[]:[];
+ const saved:Readonly<Record<string,readonly ArchivedLmpMovement[]>>=captured.clubs;
+ return slug?mergeLmpRosterHistory(saved[slug]??[],ARCHIVE[slug]??[]):[];
 }
 export function mergeLmpRosterHistory<T extends ArchivedLmpMovement>(recent:readonly T[],archived:readonly T[]):T[]{
  const seen=new Set<string>();

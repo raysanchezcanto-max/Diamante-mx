@@ -16,7 +16,8 @@
     "test:game-cards": "node scripts/game-card-status-regression.cjs",
     "test:mlb-profiles": "node scripts/mlb-club-profile-regression.cjs && node scripts/mlb-transactions-spanish-regression.cjs && node scripts/atlanta-profile-completeness-regression.cjs && node scripts/baltimore-profile-completeness-regression.cjs",
     "test:news": "node scripts/news-feed-regression.cjs && node scripts/staff-review-regression.cjs",
-    "audit:staff": "node scripts/staff-announcement-audit.cjs"
+    "audit:staff": "node scripts/staff-announcement-audit.cjs",
+    "capture:lmp-history": "node scripts/capture-lmp-history.cjs"
   },
   "dependencies": {
     "next": "latest",

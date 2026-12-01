@@ -858,4 +858,11 @@ check(movementPeople(savedCaneros[0].description,{league:"LMP"}).length===4,"Arc
 check(mergeLmpRosterHistory(savedCaneros,savedCaneros).length===1,"Archived and live identical records deduplicated");
 check(mergeLmpRosterHistory([],savedCaneros).length===1,"Historical bulletin survives unavailable live feed");
 check(archivedLmpMovements("charros").length===0,"Archive isolated by club");
+const {parseRecord,mergeRecords}=require("./capture-lmp-history.cjs");
+const capturedOne=parseRecord({transactionDate:"2026-11-30",description:"Movimiento oficial de prueba"});
+check(capturedOne?.date==="2026-11-30","Capture validates date and text");
+check(parseRecord({transactionDate:"2026-02-30",description:"Invalid date"})===null,"Capture rejects impossible dates");
+check(parseRecord({transactionDate:"2026-11-30",description:" "})===null,"Capture rejects empty descriptions");
+check(mergeRecords([capturedOne],[{...capturedOne,description:"Movimiento  oficial de prueba"}]).length===1,"Capture deduplicates normalized text");
+check(mergeRecords([capturedOne],[]).length===1,"Capture never drops historical entries");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");
