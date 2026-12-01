@@ -851,4 +851,11 @@ check(sixPeople.length===6 && sixPeople.filter(r=>r.action==="Activación").leng
 check(movementPeople("Cañeros de Los Mochis desactiva al lanzador zurdo Aljandro Carrillo, activando en su lugar al lanzador derecho Francisco Pazos.",{league:"LMP"}).some(r=>r.name==="Francisco Pazos"&&r.action==="Activación"),"Gerund replacement is captured");
 check(movementPeople("El club informa la activación de Francisco Pazos, Yahir Gámez y Víctor Manuel García.",{league:"LMP"}).length===3,"Explicit bare name list is captured without invented roles");
 check(movementPeople("El club informa la activación de Francisco Pazos y otros jugadores.",{league:"LMP"}).length===0,"Ambiguous list remains unparsed");
+const {archivedLmpMovements,mergeLmpRosterHistory}=require("../lib/archivedLmpMovements.ts");
+const savedCaneros=archivedLmpMovements("caneros");
+check(savedCaneros.length===1 && savedCaneros[0].date==="2025-12-18","Previously observed mixed bulletin preserved");
+check(movementPeople(savedCaneros[0].description,{league:"LMP"}).length===4,"Archived mixed bulletin retains four explicit names");
+check(mergeLmpRosterHistory(savedCaneros,savedCaneros).length===1,"Archived and live identical records deduplicated");
+check(mergeLmpRosterHistory([],savedCaneros).length===1,"Historical bulletin survives unavailable live feed");
+check(archivedLmpMovements("charros").length===0,"Archive isolated by club");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");
