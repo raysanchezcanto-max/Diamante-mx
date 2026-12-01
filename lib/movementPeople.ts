@@ -21,6 +21,23 @@ export function movementPeople(description:string,options:Options):MovementPerso
   scan(String.raw`\b(?:inactivamos|inactiva(?:n)?|desactiva(?:n|mos)?)\s+(?:al|a la)`,"Inactivación","Jugadores",ROLE);
   scan(String.raw`\b(?:activa(?:n|mos)?|da(?:n|mos)? de alta)\s+(?:al|a la)|\btoma su lugar en la plantilla de activos el`,"Activación","Jugadores",ROLE);
   scan(String.raw`\bda(?:n|mos)? de baja\s+(?:al|a la)`,"Baja","Jugadores",ROLE);
+  // Parse an explicit list only as a whole, stopping at the next operation.
+  // Optional role per person; never carry the previous person's role forward.
+  const listActions=/\b(desactivaci[oó]n de|inactivaci[oó]n de|activaci[oó]n de|desactivando a(?:l)?|inactivando a(?:l)?|activando en su lugar al|activando a(?:l)?|desactivan al|inactivan al|activan al|desactiva al|inactiva al|activa al)\s+/gi;
+  const markers=[...description.matchAll(listActions)];
+  for(let i=0;i<markers.length;i++){
+   const m=markers[i], start=m.index!+m[0].length;
+   const end=markers[i+1]?.index??description.length;
+   const segment=description.slice(start,end).split(/[.;]/)[0].replace(/,\s*$/,"").trim();
+   const parts=segment.split(/\s*,\s*|\s+y\s+/);
+   const parsed=parts.map(part=>{
+    const re=new RegExp("^(?:al\\s+|a la\\s+|a\\s+)?(?:"+ROLE+"\\s+)?"+NAME+"$","u");
+    return part.trim().match(re);
+   });
+   if(!parsed.length||parsed.some(match=>!match||!validName(match[2])))continue;
+   const action=/^(?:des|in)activ/i.test(m[1])?"Inactivación":"Activación";
+   for(const match of parsed)add(match![2],match![1]??"",action,"Jugadores");
+  }
   const staffRole=String.raw`(manager|mánager|coach|entrenador)`;
   scan(String.raw`\bda(?:n|mos)? de baja como`,"Baja","Cuerpo técnico",staffRole.replace(")",String.raw`)(?:\s+al Sr\.)?`));
   // A replacement is only attributed to the explicit role in this same sentence.

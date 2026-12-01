@@ -845,4 +845,10 @@ check(peopleCaneros.some(r=>r.name==="Félix Fermín"&&r.action==="Baja")&&peopl
 check(movementPeople("El club actualiza su plantilla.",{league:"LMB"}).length===0,"Ambiguous bulletin does not invent people");
 check(movementPeople("El club cede los derechos de Andretty Cordero Medina (D/D) al club Leones.",{league:"LMB",direction:"out"})[0]?.action==="Derechos cedidos","LMB rights direction remains source-gated");
 check(movementPeople("Trade",{league:"MLB",player:"Royce Lewis",label:"Intercambio",direction:"received"})[0]?.action==="Recibido en intercambio","MLB uses structured person and direction");
+const sixCaneros="Cañeros de Los Mochis desactivan al jugador de cuadro Luis Roberto Urías, al lanzador derecho Francisco Pazos y al lanzador zurdo Alejandro Carrillo. En su lugar activan al jugador de cuadro Luis Ángel Medina, al lanzador derecho Erubiel Armenta y al lanzador derecho Konnor Ash.";
+const sixPeople=movementPeople(sixCaneros,{league:"LMP"});
+check(sixPeople.length===6 && sixPeople.filter(r=>r.action==="Activación").length===3 && sixPeople.filter(r=>r.action==="Inactivación").length===3,"All six explicit roster changes are displayed");
+check(movementPeople("Cañeros de Los Mochis desactiva al lanzador zurdo Aljandro Carrillo, activando en su lugar al lanzador derecho Francisco Pazos.",{league:"LMP"}).some(r=>r.name==="Francisco Pazos"&&r.action==="Activación"),"Gerund replacement is captured");
+check(movementPeople("El club informa la activación de Francisco Pazos, Yahir Gámez y Víctor Manuel García.",{league:"LMP"}).length===3,"Explicit bare name list is captured without invented roles");
+check(movementPeople("El club informa la activación de Francisco Pazos y otros jugadores.",{league:"LMP"}).length===0,"Ambiguous list remains unparsed");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");

@@ -50,3 +50,6 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 
 ## Corrección de compilación — 01/dic/2026
 - 7a2ea42: Vercel ERROR TS2322 en app/equipos/mlb/[id]/page.tsx: dirección estructurada MLB admite null; el componente compartido no. Las 288 regresiones de noticias y las otras suites previas a TypeScript pasaron. Se admite null en el contrato del parser, conservando el comportamiento sin dirección explícita. Pendiente confirmar nuevo READY y QA de las tres ligas.
+
+## QA y listas de jugadores — 01/dic/2026
+- 9727cad READY producción; HTTP 200 en Yankees, Acereros y Cañeros. Desglose presente en 24/25, 2/12 y 9/51 registros respectivamente. Boletín Cañeros 18/dic/2025 fuera de ventana API actual (50 registros), no comprobable en vivo; prueba previa conserva cuatro nombres. El caso real 16/oct/2026 muestra solo dos de seis nombres; se amplía parser compartido de listas explícitas y gerundio de sustitución, sin inferir cargos ni acciones ambiguas. Cuatro regresiones añadidas; pendiente nuevo build y QA. No se modifica pizarra ni workflows.
