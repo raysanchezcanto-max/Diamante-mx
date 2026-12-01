@@ -1,3 +1,4 @@
+import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import type {LmpDirectoryMovement} from "@/lib/lmpClubDirectoryData";
 import {movementPeople} from "@/lib/movementPeople";
 import {describeLmpMovement} from "@/lib/lmpMovementPresentation";
@@ -14,6 +15,7 @@ const spanishDate=(value:string)=>new Intl.DateTimeFormat("es-MX",{
 /** El mismo diseño de movimientos para los diez equipos del Pacífico. */
 export default function LmpMovementTimeline({movements,logo,sourceUrl,gemini=false}:Props){
  return <>
+  <MovementHistoryStatus league="LMP"/>
   <p className="clubSmallNote">Historial de altas, bajas y otros cambios del registro LMP, complementado con anuncios institucionales verificados del cuerpo técnico. Los nombramientos conservan su fecha y fuente; no se consideran altas de jugadores ni prueban quién ocupa actualmente el cargo.</p>
   {movements.length?<div className="clubMovementsTimeline">
    {movements.map((item,index)=>{const presentation=describeLmpMovement(item.description);const isStaff=item.sourceKind==="official-appointment" && Boolean(item.staffKind);const transfer=isStaff||presentation.type.startsWith("Movimientos mixtos")||presentation.type==="Cuerpo técnico"?null:lmpTransferPresentation(item.description);const title=(transfer?lmpTransferTitle(item.description):null)||presentation.title;const displayedTitle=isStaff?item.person:movementPeople(item.description,{league:"LMP"}).length?null:title;return <article className="clubMovementItem" key={item.date+"-"+index}>

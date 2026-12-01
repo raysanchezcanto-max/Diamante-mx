@@ -1,3 +1,4 @@
+import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -329,6 +330,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
               <div><span className="clubKicker">{COPY.movements.kicker("LMB")}</span><h2>{COPY.movements.title(club.name)}</h2></div>
               <a href={official(club.slug)} target="_blank" rel="noopener noreferrer">Ver equipo en LMB ↗</a>
             </div>
+            <MovementHistoryStatus league="LMB"/>
             <p className="clubSmallNote">
               {movements?.sourceStatus==="connected"?
                 "Boletines de movimientos LMB con caché aproximada de 30 minutos y nombramientos institucionales verificados por separado.":

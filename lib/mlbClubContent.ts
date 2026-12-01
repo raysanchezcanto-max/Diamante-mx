@@ -1,3 +1,5 @@
+import savedMlb from "../data/mlb-movement-archive.json" with { type: "json" };
+import {mergeMovementHistory,historyKey} from "./movementArchiveMerge";
 import { MLB_CLUBS, mlbOfficialTeamUrl, type MlbClub } from "./mlbClubDirectory";
 import { translateMlbTransaction } from "./mlbTransactionSpanish";
 import { translateBaseballText } from "./translateBaseball";
@@ -110,7 +112,9 @@ export async function getMlbClubTransactions(club: MlbClub): Promise<MlbClubTran
   start.setUTCDate(start.getUTCDate() - 90);
   const data = await getJson("/transactions?teamId=" + club.id +
     "&startDate=" + mxDate(start) + "&endDate=" + mxDate(end), 1800);
-  if (!Array.isArray(data?.transactions)) return { sourceStatus: "unavailable", items: [] };
+  const archived:Readonly<Record<string,readonly MlbClubTransaction[]>>=savedMlb.clubs;
+  const saved=archived[String(club.id)]??[];
+  if (!Array.isArray(data?.transactions)) return { sourceStatus: "unavailable", items: [...saved] };
   const items = data.transactions.flatMap((row: any, index: number) => {
     const date = String(row?.effectiveDate ?? row?.date ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return [];
@@ -155,7 +159,7 @@ export async function getMlbClubTransactions(club: MlbClub): Promise<MlbClubTran
   }
   const distinct = [...unique.values()];
   distinct.sort((a: MlbClubTransaction, b: MlbClubTransaction) => b.date.localeCompare(a.date));
-  return { sourceStatus: "connected", items: distinct.slice(0, 25) };
+  return { sourceStatus: "connected", items: mergeMovementHistory(distinct.slice(0, 25),saved,item=>historyKey(item,item.player?item.label+"|"+item.player:item.label+"|"+item.key)) };
 }
 
 export type MlbClubFixture = {

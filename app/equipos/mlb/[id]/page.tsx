@@ -1,3 +1,4 @@
+import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStandings } from "@/lib/mlb";
@@ -352,9 +353,10 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
           <a href={official + "/roster/transactions"} target="_blank" rel="noopener noreferrer">
             Consultar movimientos MLB ↗</a>
         </div>
-        <p className="clubSmallNote">{transactions?.sourceStatus === "connected"
-          ? "Movimientos oficiales MLB de los últimos 90 días, presentados en español. Cuando la fuente no permite identificar un detalle con seguridad, se muestra una descripción general."
-          : "El historial oficial no estuvo disponible en esta consulta."}
+        <MovementHistoryStatus league="MLB"/>
+            <p className="clubSmallNote">{transactions?.sourceStatus === "connected"
+          ? "Movimientos oficiales MLB recientes y archivo histórico disponible, presentados en español. Cuando la fuente no permite identificar un detalle con seguridad, se muestra una descripción general."
+          : "La fuente reciente no estuvo disponible en esta consulta; se muestra el archivo si existe."}
           {" "}{COPY.movements.note}</p>
         {transactions?.items.length ? <div className="clubMovementsTimeline">
           {transactions.items.map(item => {const transfer=mlbTransferPresentation(item.label,item.description);return <article className="clubMovementItem" key={item.key}>

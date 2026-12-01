@@ -1,3 +1,4 @@
+import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 
 import type { Metadata } from "next";
@@ -171,6 +172,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                 Ver equipo en LMB ↗
               </a>
             </div>
+            <MovementHistoryStatus league="LMB"/>
             <p className="clubSmallNote">
               Operaciones oficiales de Unión Laguna. Las altas de academia y las cesiones
               de derechos no implican necesariamente movimientos del roster activo.

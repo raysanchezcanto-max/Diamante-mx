@@ -871,4 +871,10 @@ check(parseRecord({transactionDate:"2026-02-30",description:"Invalid date"})===n
 check(parseRecord({transactionDate:"2026-11-30",description:" "})===null,"Capture rejects empty descriptions");
 check(mergeRecords([capturedOne],[{...capturedOne,description:"Movimiento  oficial de prueba"}]).length===1,"Capture deduplicates normalized text");
 check(mergeRecords([capturedOne],[]).length===1,"Capture never drops historical entries");
+const {historyKey,mergeMovementHistory}=require("../lib/movementArchiveMerge.ts");
+const historyA={date:"2026-11-19",description:"Operación A",url:"https://lmb.com.mx/noticias/boletin"};
+const historyB={...historyA,description:"Operación B"};
+check(mergeMovementHistory([historyA],[historyA,historyB],r=>historyKey(r,r.url)).length===2,"LMB retains distinct operations in the same bulletin");
+check(mergeMovementHistory([], [historyA],r=>historyKey(r,r.url)).length===1,"Saved history survives missing recent source");
+check(mergeMovementHistory([historyA],[{...historyA,description:"Operación  A"}],r=>historyKey(r,r.url)).length===1,"History deduplicates normalized text");
 console.log("Noticias MLB/LMB/LMP: "+checks+" regression checks OK.");

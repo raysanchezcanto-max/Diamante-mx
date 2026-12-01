@@ -1,3 +1,5 @@
+import savedLmb from "../data/lmb-movement-archive.json" with { type: "json" };
+import {historyKey,mergeMovementHistory} from "./movementArchiveMerge";
 import { ALGODONEROS_MOVEMENTS } from "./algodonerosProfile";
 import { LMB_CLUB_DIRECTORY } from "./lmbClubs";
 import { localizeBaseballMovementTerms } from "./baseballSpanishTerms";
@@ -351,14 +353,11 @@ export async function getLmbClubMovements(
     automatic:false,
     sourceKind:"official-player-announcement" as const,
   }));
-  const combined = [...appointments, ...playerAnnouncements, ...fallback, ...articles.flat()];
-  const seen = new Set<string>();
-  const movements = combined.filter(item => {
-    const key = item.url + "|" + (item.automatic ? item.description : "");
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).sort((a,b) => b.date.localeCompare(a.date) || Number(b.automatic) - Number(a.automatic));
+  const slug=LMB_CLUB_DIRECTORY.find(club=>config.profileUrl.replace(/\/$/,"")===BASE+"/equipos/"+club.slug)?.slug;
+  const archived:Readonly<Record<string,readonly ClubMovement[]>>=savedLmb.clubs;
+  const saved=slug?archived[slug]??[]:[];
+  const combined = mergeMovementHistory([...appointments, ...playerAnnouncements, ...fallback, ...articles.flat()],saved,item=>historyKey(item,item.url));
+  const movements = combined.sort((a,b) => b.date.localeCompare(a.date) || Number(b.automatic) - Number(a.automatic));
   return {
     movements,
     sourceStatus: (html && profileLinks.length > 0) || (newsIndex && newsLinks.length > 0)

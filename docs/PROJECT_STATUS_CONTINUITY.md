@@ -71,3 +71,7 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 
 ## Corrección de regresiones para archivo acumulativo — 01/dic/2026
 - 04d8bd0: ERROR en Vercel porque la prueba del archivo inicial esperaba exactamente un registro de Cañeros. Se verifica la existencia única del boletín histórico por fecha y protagonistas, deduplicación y persistencia respecto al tamaño actual, aislamiento por club y mínimo de 501 registros sin duplicados en los diez clubes. JSON original no modificado. Pendiente confirmar READY y QA público; automatización periódica aún no habilitada.
+
+## Infraestructura histórica LMB y MLB e indicador — 01/dic/2026
+- aba6908 READY; auditoría pública LMP 10/10 HTTP 200, 524 movimientos del registro, 17 anuncios técnicos, cero duplicados exactos fecha/texto. 501 registros persistidos; 23 visibles adicionales pendientes de captura.
+- Se crean archivos JSON iniciales LMB y MLB, integración en lectores existentes, combinación de operaciones recientes e históricas y deduplicación por identidad de fuente/fecha/texto. LMB preserva operaciones distintas de un boletín; MLB conserva campos estructurados y los registros guardados si falla la fuente. Se agrega indicador de archivo en las tres ligas, con cantidades reales y fecha solo si consta en metadatos. No se afirma una ejecución automática sin registro. Tres regresiones añadidas. Archivos LMB/MLB vacíos inicialmente, captura y programación pendientes. Sin modificaciones a workflows ni permisos. Pendiente build y QA.
