@@ -1,7 +1,7 @@
 // Extract only explicit, bounded person/action phrases. Never create transactions.
 export type MovementPerson={name:string;role:string;action:string;group:"Jugadores"|"Cuerpo técnico"};
 type League="LMP"|"LMB"|"MLB";
-type Options={league:League;player?:string|null;label?:string;direction?:"in"|"out"|"received"|"sent"|string;staff?:boolean};
+type Options={league:League;player?:string|null;label?:string;direction?:"in"|"out"|"received"|"sent"|string|null;staff?:boolean};
 const NAME=String.raw`([A-ZÁÉÍÓÚÜÑ][\p{L}'’-]+(?:\s+(?:(?:de|del|la|los)\s+)?[A-ZÁÉÍÓÚÜÑ][\p{L}'’-]+){1,3})`;
 const ROLE=String.raw`(lanzador(?: derecho| zurdo)?|receptor|jardinero|jugador de cuadro|pitcher|catcher|infielder|outfielder)`;
 const END=String.raw`(?=\s+(?:quien|de su|de la|del club|al club|a cambio|y toma|en la|para la|por decisión)\b|[.,;()]|$)`;

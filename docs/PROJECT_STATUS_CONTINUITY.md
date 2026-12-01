@@ -47,3 +47,6 @@ Siguiente: comprobar Vercel y las fichas; si el boletín no aparece, diagnostica
 
 ## Desglose individual de movimientos — 01/dic/2026
 - Componente compartido para LMP, LMB (incluye Unión Laguna) y MLB; nombres, roles y acciones explícitas, grupos Jugadores/Cuerpo técnico, texto completo y enlaces oficiales conservados. MLB usa jugador y dirección estructurados del registro; no inventa participantes adicionales. LMB exige dirección verificada para cesiones; LMP caso mixto Cañeros con cuatro personas. Casos ambiguos conservan presentación original. No modifica datos, workflows ni bandeja editorial. Pruebas agregadas; build y QA pendientes. Parser inicial conservador, no cubre todas las listas o variantes de redacción.
+
+## Corrección de compilación — 01/dic/2026
+- 7a2ea42: Vercel ERROR TS2322 en app/equipos/mlb/[id]/page.tsx: dirección estructurada MLB admite null; el componente compartido no. Las 288 regresiones de noticias y las otras suites previas a TypeScript pasaron. Se admite null en el contrato del parser, conservando el comportamiento sin dirección explícita. Pendiente confirmar nuevo READY y QA de las tres ligas.
