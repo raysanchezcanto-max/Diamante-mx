@@ -2,7 +2,7 @@
 export type League="MLB"|"LMB"|"LMP";
 export type PersonRow={name:string;role:string;action:string;group:"Jugadores"|"Cuerpo técnico"};
 export type StaffIdentity={name:string;role:string;action:string;source:"announcement"|"register";official:boolean};
-export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string};
+export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string};
 const norm=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const words=(s:string)=>norm(s).split(" ").filter(Boolean);
 const unique=(xs:string[])=>[...new Set(xs.filter(Boolean))];
@@ -82,7 +82,7 @@ export function projectMovementCards(rows:CardData[]):CardData[]{
    for(const [i,person] of staff.entries()){
     const action=person.action==="Baja"?"departure":person.action==="Interino"?"interim":"appointment";
     const verb=action==="departure"?"da de baja a":action==="interim"?"designa de forma interina a":"incorpora a";
-    out.push({...row,key:row.key+"-staff-"+i,label:"Cuerpo técnico",title:person.name,description:row.club+" "+verb+" "+person.name+(person.role?" como "+person.role.toLowerCase():"")+".",people:[],staff:{name:person.name,role:staffRole(person.role),action,source:"register",official:row.league==="LMP"}});
+    out.push({...row,key:row.key+"-staff-"+i,label:"Cuerpo técnico",title:person.name,description:row.club+" "+verb+" "+person.name+(person.role?" como "+person.role.toLowerCase():"")+".",people:[],staff:{name:person.name,role:staffRole(person.role),action,source:"register",official:row.officialRegister===true}});
    }
    continue;
   }

@@ -1,0 +1,46 @@
+// Presentation of already captured official LMP text. No source requests or writes.
+import type {PersonRow} from "./movementCardPresentation";
+const NAME=/^[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)?[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*){1,5}$/u;
+const ROLE=/^(?:lanzador(?:es)?(?:\s+(?:derecho[s]?|zurdo[s]?))?|jugador(?:es)?(?: de cuadro)?|jardinero(?:s)?|receptor(?:es)?|pitcher|catcher|infielder|outfielder)\s+/i;
+function explicitName(text:string):string{
+ const s=text.trim().replace(/^(?:al|a la|a los|a las|a|el|la|los|las)\s+/i,"").replace(/^(?:Sr\.|Sra\.)\s*/,"").replace(ROLE,"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+#\d+\s*$/,"").replace(/[,.;]\s*$/,"").trim();
+ return NAME.test(s)&&!/\b(?:Club|Equipo|Liga|Temporada|Plantilla|Roster|Derechos|Otros)\b/.test(s)?s:"";
+}
+function rosterNames(text:string):string[]{
+ const parts=text.replace(/\([^)]*\)/g,"").replace(/\s+#\d+\b/g,"").split(/\s*,\s*|\s+y\s+/);
+ const names=parts.map(explicitName);
+ return names.length&&names.every(Boolean)?names:[];
+}
+export function explicitLmpStaff(text:string):{rows:PersonRow[];hasStaff:boolean;complete:boolean}{
+ const rows:PersonRow[]=[];
+ let hasStaff=false,complete=true;
+ const add=(name:string,role:string,action:string)=>{
+  const n=explicitName(name);if(!n){complete=false;return;}
+  if(!rows.some(x=>x.name===n&&x.action===action&&x.role===role))rows.push({name:n,role,action,group:"Cuerpo técnico"});
+ };
+ const before=/\b(?:da|dan|damos) de (alta|baja)\s+(?:como\s+|en su cuerpo técnico al\s+)(m[aá]nager|coach(?: de (?:primera base|tercera base|bateo|pitcheo|bullpen|banca))?|entrenador(?: de (?:primera base|tercera base|bateo|pitcheo|bullpen|banca))?)\s+(?:al\s+|a la\s+)?(?:Sr\.\s*)?(.+?)(?=,?\s+(?:y\s+ocupa|ocupando|así como)|[.;](?:\s|$)|$)/gi;
+ for(const m of text.matchAll(before)){
+  hasStaff=true;add(m[3],m[2],m[1].toLowerCase()==="baja"?"Baja":"Nombramiento");
+  const tail=text.slice(m.index!+m[0].length);
+  const replacement=tail.match(/^\s*,?\s*(?:y ocupa|ocupando) su lugar(?: de manera (interina))?,?\s*(?:el\s+)?(?:Sr\.\s*)?(.+?)(?=[.;](?:\s|$)|$)/i);
+  if(replacement)add(replacement[2],m[2],replacement[1]?"Interino":"Nombramiento");
+ }
+ const after=/\b(?:da|dan|damos) de (alta|baja)\s+a(?:l)?\s+([^.;]+?)\s+como\s+(m[aá]nager|coach(?: de (?:primera base|tercera base|bateo|pitcheo|bullpen|banca))?|entrenador(?: de (?:primera base|tercera base|bateo|pitcheo|bullpen|banca))?)\b/gi;
+ for(const m of text.matchAll(after)){hasStaff=true;add(m[2],m[3],m[1].toLowerCase()==="baja"?"Baja":"Nombramiento");}
+ const staffOperations=[...text.matchAll(/\b(?:da|dan|damos) de (?:alta|baja)\s+(?:como\s+|en su cuerpo técnico al\s+)(?:m[aá]nager|coach|entrenador)\b/gi)].length;
+ if(staffOperations>0){hasStaff=true;if(rows.length<staffOperations)complete=false;}
+ return {rows,hasStaff,complete:complete&&(!hasStaff||rows.length>0)};
+}
+export function explicitLmpRights(text:string):{rows:PersonRow[];otherClub:string;direction:"in"|"out";exchange:boolean}|null{
+ const outgoing=text.match(/\b(?:cede[n]?|cedi[oó]|informa la cesión de)\s+(?:los\s+)?derechos(?:\s+definitivos)?\s+(?:del|de)\s+(.+?)\s+(?:al club(?: de beisbol)?|a los|a las|a)\s+(.+?)(?=,\s*(?:recibiendo|a cambio)|[.]?$)/i);
+ const loan=text.match(/\botorga\s+en\s+pr[eé]stamo(?:,\s*exclusivamente para la Temporada \d{4}-\d{2},)?\s+al\s+(.+?)\s+(?:al club|a los|a las|a)\s+(.+?)(?=[.]?$)/i);
+ const incoming=text.match(/\brecibe[n]?\s+los derechos(?:\s+definitivos)?\s+(?:del|de)\s+(.+?)\s+en calidad de préstamo.*?cedido por\s+(?:los\s+|las\s+)?(.+?)(?=[.]?$)/i);
+ const m=outgoing??loan??incoming;if(!m)return null;
+ const otherClub=m[2].trim().replace(/[.]$/,"");
+ if(!/\b(?:Yaquis|Naranjeros|Cañeros|Charros|Tomateros|Águilas|Mayos|Venados|Algodoneros|Jaguares)\b/i.test(otherClub))return null;
+ const direction=outgoing||loan?"out":"in";
+ const rows:PersonRow[]=rosterNames(m[1]).map(name=>({name,role:"",action:direction==="out"?"Derechos cedidos":"Derechos recibidos",group:"Jugadores"}));
+ const received=outgoing?text.slice(outgoing.index!+outgoing[0].length).match(/,\s*recibiendo a cambio\s+(?:los derechos de\s+|al\s+|a la\s+|a\s+)?(.+?)(?=[.]?$)/i):null;
+ if(received&&!/^el derecho\b/i.test(received[1]))for(const name of rosterNames(received[1]))rows.push({name,role:"",action:"Derechos recibidos",group:"Jugadores"});
+ return {rows,otherClub,direction,exchange:rows.some(x=>x.action==="Derechos cedidos")&&rows.some(x=>x.action==="Derechos recibidos")};
+}

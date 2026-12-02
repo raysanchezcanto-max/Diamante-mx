@@ -125,7 +125,7 @@ assert(lmpTransferTitle("Naranjeros ceden los derechos de Gabriel Gutiérrez a Y
 const lmbSource=read("lib/lmbMovements.ts");
 const lmbPage=read("app/equipos/lmb/[slug]/page.tsx");
 assert(lmbSource.includes("normalizedClub(transfer[1]) === destination")&&lmbSource.includes("normalizedClub(transfer[3]) === origin"),"LMB reciprocal rights must be detected in both directions");n++;
-assert(lmbSource.includes("exchange: transfer.exchange")&&lmbPage.includes("INTERCAMBIO DE DERECHOS CON"),"LMB reciprocal rights use a neutral counterpart strip");n++;
+assert(lmbSource.includes("exchange: transfer.exchange")&&lmbPage.includes("<ClubMovementTimeline")&&read("lib/lmbMovementCards.ts").includes("INTERCAMBIO DE DERECHOS CON")&&read("components/ClubMovementCard.tsx").includes("data-direction={transfer.exchange?undefined:direction}"),"LMB reciprocal rights use a neutral counterpart strip");n++;
 assert(!lmbSource.includes("words.slice(0, 35)"),"LMB official descriptions must not be silently shortened to 35 words");n++;
 const samples=[
  ["Naranjeros informa la activación de Raúl Barrón y Omar Muñoz. Desactivando a Ángel Camacho.","Altas y bajas","Raúl Barrón y Omar Muñoz"],

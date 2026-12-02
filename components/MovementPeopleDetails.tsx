@@ -1,11 +1,11 @@
 import {movementPeople,hasUnparsedRosterClauses} from "@/lib/movementPeople";
 import styles from "./MovementPeopleDetails.module.css";
-type Props=Parameters<typeof movementPeople>[1]&{description:string;gemini?:boolean;title?:string|null};
-export default function MovementPeopleDetails({description,title,...options}:Props){
- const rows=movementPeople(description,options);
- const partial=hasUnparsedRosterClauses(description,options);
+type Props=Parameters<typeof movementPeople>[1]&{description:string;gemini?:boolean;title?:string|null;explicitRows?:ReturnType<typeof movementPeople>;transferView?:boolean};
+export default function MovementPeopleDetails({description,title,explicitRows,transferView=false,...options}:Props){
+ const rows=explicitRows??movementPeople(description,options);
+ const partial=!transferView&&hasUnparsedRosterClauses(description,options);
  return <div className={"movementPeopleDetails "+styles.content}>
- {!rows.length?<>{title&&title.trim()!==description.trim()&&<h3>{title}</h3>}<p>{description}</p></>:<>
+ {!rows.length?<>{title&&title.trim()!==description.trim()&&<h3>{title}</h3>}{transferView?<details className={styles.original}><summary>Ver comunicado completo</summary><p>{description}</p></details>:<p>{description}</p>}</>:<>
  {(["Jugadores","Cuerpo técnico"] as const).map(group=>{
   const rank=(action:string)=>/^(Baja|Inactivación|Derechos cedidos|Cedido|LIBERACIÓN REGISTRADA)/.test(action)?0:/^(Activación|Derechos recibidos|Recibido)/.test(action)?1:2;
   const members=rows.filter(row=>row.group===group).sort((a,b)=>rank(a.action)-rank(b.action)||a.action.localeCompare(b.action,"es"));return members.length?<section key={group} aria-label={group} className={styles.group}>

@@ -5,6 +5,7 @@ import {movementPeople,hasUnparsedRosterClauses} from "@/lib/movementPeople";
 import {staffRole,staffAction,verifiedStaffAction,type CardData} from "@/lib/movementCardPresentation";
 import {verifiedPersonnelEventsForClub,staffEventLabel} from "@/lib/verifiedPersonnelEvents";
 import ClubMovementTimeline from "./ClubMovementTimeline";
+import {explicitLmpStaff,explicitLmpRights} from "@/lib/lmpMovementCardDetails";
 type Props={movements:LmpDirectoryMovement[];logo:string|null;sourceUrl:string;clubName:string;gemini?:boolean};
 export default function LmpMovementTimeline({movements,logo,sourceUrl,clubName,gemini=false}:Props){
  const slug=sourceUrl.split("/").filter(Boolean).at(-1)??"";
@@ -15,14 +16,19 @@ export default function LmpMovementTimeline({movements,logo,sourceUrl,clubName,g
   const event=isStaff?verified.find(e=>e.url===item.sourceUrl&&e.person===item.person):undefined;
   const transfer=!isStaff&&!presentation.type.startsWith("Movimientos mixtos")&&presentation.type!=="Cuerpo técnico"?lmpTransferPresentation(item.description):null;
   const title=(transfer?lmpTransferTitle(item.description):null)||presentation.title;
-  const staff=isStaff||presentation.type==="Cuerpo técnico";
-  const direction=transfer?(transfer.label.includes("CEDIDOS")?"out":"in"):undefined;
-  const people=movementPeople(item.description,{league:"LMP",staff,direction});
-  const label=staff?(event?.kind==="appointment"?"Cuerpo técnico · "+staffEventLabel(event.kind):"Cuerpo técnico"):transfer?"Traspaso o derechos":presentation.type;
+  const staffDetails=explicitLmpStaff(item.description);
+  const originalPeople=movementPeople(item.description,{league:"LMP"});
+  const playerRows=originalPeople.filter(row=>row.group==="Jugadores");
+  const staff=isStaff||presentation.type==="Cuerpo técnico"||staffDetails.hasStaff&&!playerRows.length;
+  const explicitRights=!staff&&presentation.type==="Traspaso o derechos"?explicitLmpRights(item.description):null;
+  const direction=explicitRights?.direction??(transfer?(transfer.label.includes("CEDIDOS")?"out":"in"):undefined);
+  const people=staff?[]:[...playerRows,...(staffDetails.hasStaff?staffDetails.rows:originalPeople.filter(row=>row.group==="Cuerpo técnico"))];
+  const staffPerson=staffDetails.rows.length===1?staffDetails.rows[0]:undefined;
+  const label=staff?(event?.kind==="appointment"?"Cuerpo técnico · "+staffEventLabel(event.kind):"Cuerpo técnico"):transfer||explicitRights?"Traspaso o derechos":presentation.type;
   const links=[{url:isStaff?(item.sourceUrl??sourceUrl):sourceUrl,text:isStaff?"Consultar anuncio oficial LMP":"Consultar registro oficial LMP"}];
-  return {key:item.date+"-"+index,league:"LMP",club:clubName,date:item.date,label,title:event?.person??item.person??(transfer?title:null),description:item.description,people,partial:hasUnparsedRosterClauses(item.description,{league:"LMP",staff}),links,
-   transfer:transfer?{direction,otherClub:transfer.otherClub,heading:transfer.label}:presentation.type==="Traspaso o derechos"?{heading:""}:undefined,
-   staff:staff?{name:event?.person??item.person??"",role:staffRole(event?.role??item.description),action:event?verifiedStaffAction(event.kind):staffAction(item.description),source:isStaff?"announcement":"register",official:isStaff?Boolean(event):true}:undefined};
+  return {key:item.date+"-"+index,league:"LMP",club:clubName,date:item.date,label,title:event?.person??item.person??(staffPerson?.name??(transfer?title:null)),description:item.description,people,partial:hasUnparsedRosterClauses(item.description,{league:"LMP",staff})||(staffDetails.hasStaff&&!staffDetails.complete),links,officialRegister:!isStaff,transferRows:explicitRights?.rows.length?explicitRights.rows:undefined,
+   transfer:staff?undefined:explicitRights?{direction,otherClub:explicitRights.otherClub,heading:explicitRights.exchange?"INTERCAMBIO DE DERECHOS CON":direction==="out"?"DERECHOS CEDIDOS A":"DERECHOS RECIBIDOS DE",exchange:explicitRights.exchange}:transfer?{direction,otherClub:transfer.otherClub,heading:transfer.label}:presentation.type==="Traspaso o derechos"?{heading:""}:undefined,
+   staff:staff?{name:event?.person??item.person??staffPerson?.name??"",role:staffRole(event?.role??staffPerson?.role??item.description),action:event?verifiedStaffAction(event.kind):staffPerson?.action==="Interino"?"interim":staffAction(item.description),source:isStaff?"announcement":"register",official:isStaff?Boolean(event):true}:undefined};
  });
  return items.length?<ClubMovementTimeline items={items} logo={logo} gemini={gemini}/>:<div className="clubDirectoryNotice"><h3>No fue posible consultar movimientos en este momento</h3><p>La fuente oficial no devolvió registros para esta consulta.</p><a href={sourceUrl} target="_blank" rel="noopener noreferrer">Ver movimientos oficiales LMP ↗</a></div>;
 }

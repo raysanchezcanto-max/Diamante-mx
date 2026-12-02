@@ -16,7 +16,7 @@ export function lmbMovementCards(items:readonly ClubMovement[],club:string,slug:
   const transfer=item.direction||/traspaso o derechos|cesi[oó]n de derechos/i.test(item.type)?{direction,otherClub:item.otherClub,heading:item.exchange?"INTERCAMBIO DE DERECHOS CON":direction==="out"?"DERECHOS CEDIDOS A":direction==="in"?"DERECHOS RECIBIDOS DE":"",exchange:item.exchange}:undefined;
   const links=[{url:item.url,text:announcement?"Consultar anuncio oficial LMB":"Consultar comunicado LMB"}];
   const news=verifiedTransferNewsForMovement(slug,item);if(news)links.push({url:news,text:"Noticia relacionada"});
-  return {key:item.url+"-"+index,league:"LMB",club,date:item.date,label:isStaff?(announcement?.kind==="appointment"?"Cuerpo técnico · Nombramiento oficial":"Cuerpo técnico"):transfer?"Traspaso o derechos":item.type,title,description,links,transfer,
+  return {key:item.url+"-"+index,league:"LMB",club,date:item.date,label:isStaff?(announcement?.kind==="appointment"?"Cuerpo técnico · Nombramiento oficial":"Cuerpo técnico"):transfer?"Traspaso o derechos":item.type,title,description,links,transfer,officialRegister:register,
    people:movementPeople(description,{league:"LMB",direction,staff:isStaff}),partial:hasUnparsedRosterClauses(description,{league:"LMB",staff:isStaff}),
    staff:isStaff?{name:announcement?.person??title,role:staffRole(announcement?.role??description),action:announcement?verifiedStaffAction(announcement.kind):staffAction(description),source:announcement?"announcement":"register",official:Boolean(announcement)||register}:undefined};
  });

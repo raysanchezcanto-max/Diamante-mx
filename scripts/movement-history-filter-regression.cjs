@@ -61,3 +61,13 @@ assert.equal(projectMovementCards([baja])[0].description,baja.description);asser
 const rights={...baja,label:"Traspaso o derechos",transfer:{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"}};
 assert.deepEqual(projectMovementCards([rights])[0],rights);
 console.log("Shared card projection and staff deduplication: OK");
+
+const {explicitLmpRights,explicitLmpStaff}=require("../lib/lmpMovementCardDetails.ts");
+const rightsExample=explicitLmpRights("Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán.");
+assert.equal(rightsExample.otherClub,"Yaquis de Cd. Obregón");
+assert.deepEqual(rightsExample.rows.map(x=>[x.name,x.action]),[["José Cardona","Derechos cedidos"],["Víctor Mendoza","Derechos recibidos"],["Miguel Guzmán","Derechos recibidos"]]);
+assert.equal(rightsExample.exchange,true);
+const staffExample=explicitLmpStaff("Águilas de Mexicali da de alta a Gil Velázquez #4 como manager del equipo.");
+assert.equal(staffExample.rows[0].name,"Gil Velázquez");
+assert.equal(explicitLmpStaff("El club da de baja como manager al Sr. Félix Fermín y ocupa su lugar de manera interina, el Sr. Chris Coste.").rows.length,2);
+assert.equal(explicitLmpStaff("El club activa al lanzador derecho Juan Pérez por decisión del manager.").hasStaff,false);
