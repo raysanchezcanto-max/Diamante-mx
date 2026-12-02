@@ -42,9 +42,11 @@ const {movementPeople}=require("../lib/movementPeople.ts");
 const raw="Naranjeros de Hermosillo informa la activación de Francisco Lugo y Zac Grotz. Desactivando a Elvin Carrillo y Nick Margevicius.";
 const source={key:"1",league:"LMP",club:"Naranjeros de Hermosillo",date:"2026-11-29",label:"Altas y bajas",description:raw,people:movementPeople(raw,{league:"LMP"}),links:[{url:"https://www.lmp.mx/rosters/naranjeros",text:"Consultar registro oficial LMP"}]};
 const split=projectMovementCards([source]);
-assert.equal(split.length,2);
-assert.equal(split.find(x=>x.label==="Inactivación").description,"Naranjeros de Hermosillo inactiva a Elvin Carrillo y Nick Margevicius.");
-assert.equal(split.find(x=>x.label==="Activación").title,"Francisco Lugo y Zac Grotz");
+assert.equal(split.length,1);
+assert.deepEqual(split[0].typeIds,["activation","inactivation"]);
+assert.equal(split[0].description,raw);
+assert.equal(filterMovementRows([{...split[0],search:raw,groups:["players"]}],{...defaultMovementFilter,label:"activation"}).length,1);
+assert.equal(filterMovementRows([{...split[0],search:raw,groups:["players"]}],{...defaultMovementFilter,label:"inactivation"}).length,1);
 assert.equal(source.description,raw);
 assert.equal(projectMovementCards([{...source,partial:true}]).length,1);
 const base={...source,key:"2",league:"LMB",club:"Leones de Yucatán",date:"2026-11-23",label:"Cuerpo técnico · Nombramiento oficial",title:"Yadier Molina",description:"Leones anunció a Yadier Molina como nuevo mánager.",people:[],staff:{name:"Yadier Molina",role:"manager",action:"appointment",official:true,source:"announcement"},links:[{url:"https://lmb.com.mx/noticias/anuncio",text:"Consultar anuncio oficial LMB"}]};
@@ -59,7 +61,8 @@ assert.equal(sameStaffName("Yadier Molina","Yadier Benjamín Matta Molina"),true
 const baja={...source,league:"LMB",label:"Baja de lista",title:"Cameron Scott Gann",description:"Da de baja a Cameron Scott Gann (D/D, P, Texas, EUA) de su lista de jugadores no nacidos en México.",people:[]};
 assert.equal(projectMovementCards([baja])[0].description,baja.description);assert.equal(projectMovementCards([baja])[0].title,baja.title);
 const rights={...baja,label:"Traspaso o derechos",transfer:{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"}};
-assert.deepEqual(projectMovementCards([rights])[0],rights);
+assert.deepEqual(projectMovementCards([rights])[0].transfer,rights.transfer);
+assert.deepEqual(projectMovementCards([rights])[0].typeIds,["trade"]);
 console.log("Shared card projection and staff deduplication: OK");
 
 const {explicitLmpRights,explicitLmpStaff}=require("../lib/lmpMovementCardDetails.ts");
@@ -88,3 +91,18 @@ const reverseLoan=explicitLmpRights("Águilas de Mexicali otorga en préstamo pa
 assert.equal(reverseLoan.otherClub,"Águilas de Mexicali");
 assert.equal(reverseLoan.rows[0].action,"Derechos recibidos");
 assert.equal(reverseLoan.direction,"in");
+
+const {movementCatalog,classifyMovementCard,movementTextParts,movementDescription}=require("../lib/movementCardPresentation.ts");
+assert.equal(movementCatalog.LMP.some(x=>x.label==="Alta de lista"),false);
+assert.equal(movementCatalog.LMB.some(x=>x.label==="Alta de lista"),true);
+assert.deepEqual(classifyMovementCard({...baja,label:"Alta y activación",description:"Da de alta a Juan Pérez y lo activa."}).map(x=>x.id),["list-add","activation"]);
+assert.deepEqual(classifyMovementCard({...baja,label:"Alta de lista",description:"Da de alta a Juan Pérez. Da de baja a Pedro López."}).map(x=>x.id),["list-add","list-remove"]);
+assert.deepEqual(classifyMovementCard({...source,label:"Baja de plantilla",description:"Naranjeros de Hermosillo da de baja al lanzador Juan Pérez.",people:[]}).map(x=>x.id),["roster-removal"]);
+assert.deepEqual(classifyMovementCard({...source,label:"Baja de plantilla",description:"Naranjeros inactiva a Juan Pérez, quien podrá ser activado a partir del día 3.",people:[]}).map(x=>x.id),["inactivation"]);
+const highlighted=movementTextParts(raw,["Francisco Lugo","Zac Grotz","Elvin Carrillo","Nick Margevicius","Francisco Lúgo"]);
+assert.equal(highlighted.map(x=>x.text).join(""),raw);
+assert.equal(highlighted.filter(x=>x.bold).length,4);
+assert.equal(movementTextParts("Juan Pérez",["Juan Perez"]).some(x=>x.bold),false);
+assert.ok(movementDescription({...source,description:""}).includes("Francisco Lugo"));
+assert.equal(new Set(movementCatalog.MLB.map(x=>x.id)).size,movementCatalog.MLB.length);
+console.log("Fixed league catalogs, unmodified multi-type notices and exact highlighting: OK");

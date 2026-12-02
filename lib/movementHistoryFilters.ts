@@ -1,5 +1,5 @@
 export type MovementGroup = "players" | "staff" | "unknown";
-export type MovementFilterItem = { date:string; label:string; search:string; groups:MovementGroup[] };
+export type MovementFilterItem = { date:string; label:string; typeIds?:string[]; search:string; groups:MovementGroup[] };
 export type MovementFilter = {query:string; year:string; label:string; group:string; order:"recent"|"oldest"};
 export const defaultMovementFilter:MovementFilter = {query:"",year:"",label:"",group:"",order:"recent"};
 
@@ -21,7 +21,7 @@ export function filterMovementRows<T extends MovementFilterItem>(items:readonly 
  const tokens=normalizeMovementSearch(filter.query).split(" ").filter(Boolean);
  const matches=items.filter(item=>{
   if(filter.year&&item.date.slice(0,4)!==filter.year)return false;
-  if(filter.label&&item.label!==filter.label)return false;
+  if(filter.label&&!(item.typeIds??[item.label]).includes(filter.label))return false;
   if(filter.group&&!item.groups.some(group=>group===filter.group))return false;
   const haystack=normalizeMovementSearch(item.search+" "+item.label+" "+item.date);
   return tokens.every(token=>haystack.includes(token));

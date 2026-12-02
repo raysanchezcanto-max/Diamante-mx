@@ -2,7 +2,7 @@
 export type League="MLB"|"LMB"|"LMP";
 export type PersonRow={name:string;role:string;action:string;group:"Jugadores"|"Cuerpo técnico"};
 export type StaffIdentity={name:string;role:string;action:string;source:"announcement"|"register";official:boolean};
-export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string};
+export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string;typeIds?:string[];badges?:string[]};
 const norm=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const words=(s:string)=>norm(s).split(" ").filter(Boolean);
 const unique=(xs:string[])=>[...new Set(xs.filter(Boolean))];
@@ -59,40 +59,86 @@ export function dedupeStaffCards(rows:CardData[]):CardData[]{
  }
  return out.sort((a,b)=>b.date.localeCompare(a.date));
 }
-export function projectMovementCards(rows:CardData[]):CardData[]{
- const out:CardData[]=[];
- for(const row of rows){
-  if(row.staff||row.transfer){out.push(row);continue;}
-  const people=row.people??[],players=people.filter(x=>x.group==="Jugadores"),staff=people.filter(x=>x.group==="Cuerpo técnico");
-  const groups=new Map<string,PersonRow[]>();
-  for(const person of players){
-   let label=person.action;
-   if(label==="Baja")label="Baja de lista";
-   if(row.league==="LMB"&&label==="Inactivación"&&/^baja de lista/i.test(row.label))label="Baja de lista";
-   if(row.league==="LMB"&&label==="Activación"&&/^alta de lista/i.test(row.label))label="Alta de lista";
-   if(!groups.has(label))groups.set(label,[]);
-   groups.get(label)!.push(person);
+
+// Fixed vocabulary from the existing league archives and transaction classifiers.
+export type MovementType={id:string;label:string};
+const types=(entries:readonly (readonly [string,string])[]):MovementType[]=>entries.map(([id,label])=>({id,label}));
+export const movementCatalog:Record<League,MovementType[]>={
+ LMP:types([["activation","Activación"],["inactivation","Inactivación"],["signing","Contratación"],["trade","Traspaso o derechos"],["staff","Cuerpo técnico"],["roster-removal","Baja de plantilla"],["roster-update","Actualización de plantilla"]]),
+ LMB:types([["list-add","Alta de lista"],["list-remove","Baja de lista"],["activation","Activación"],["inactivation","Inactivación"],["trade","Traspaso o derechos"],["staff","Cuerpo técnico"],["rookie-academy","Academia de novatos"],["injured-list","Lista de lesionados"],["official-operation","Operación oficial"],["player-return","Anuncio del club · Regreso de jugador"]]),
+ MLB:types([["activation","Activación"],["reinstatement","Reincorporación"],["signing","Contratación"],["trade","Intercambio"],["free-agency","Agencia libre"],["contract-selection","Selección de contrato"],["recall","Llamado al equipo"],["outright","Asignación definitiva"],["minor-assignment","Asignación a ligas menores"],["assignment","Asignación"],["injured-list","Lista de lesionados"],["roster-update","Movimiento de plantilla"],["roster-removal","Baja de plantilla"],["release","Liberación registrada"],["dfa","Designación para asignación"],["transfer","Transferencia"],["status-change","Cambio de estatus"],["acquisition","Adquisición"],["incorporation","Incorporación"],["promotion","Ascenso"],["suspension","Suspensión"],["non-tender","Sin oferta de contrato"],["paternity","Permiso de paternidad"],["bereavement","Permiso por duelo"],["invitation","Invitación"]])
+};
+export function classifyMovementCard(row:CardData):MovementType[]{
+ const catalog=movementCatalog[row.league], ids=new Set<string>();
+ const add=(id:string)=>{if(catalog.some(x=>x.id===id))ids.add(id);};
+ const original=norm(row.label);
+ if(row.transfer){add("trade");}
+ else if(row.staff){add("staff");}
+ else if(row.league==="MLB"){
+  const exact=catalog.find(x=>norm(x.label)===original);add(exact?.id??"roster-update");
+ }else{
+  const raw=row.description.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  const playerText=raw.replace(/\b(?:no (?:puede[n]?|podra[n]?) ser|podra[n]? ser|podria[n]? ser)\s+(?:des|in)?activad[oa]s?\b/g,"")
+   .replace(/\bno\s+(?:constituye|implica|supone|es|equivale a)\s+(?:un[ao]?\s+)?(?:alta|baja|activacion|contratacion)[^.;]*/g,"");
+  const staffPeople=(row.people??[]).filter(x=>x.group==="Cuerpo técnico");
+  const playerPeople=(row.people??[]).filter(x=>x.group==="Jugadores");
+  const mixedStaff=row.officialRegister===true&&(staffPeople.length>0||original.startsWith("movimientos mixtos")||/\b(?:alta|baja)\s+(?:del|de la|como|al)\s+(?:entrenador|coach|manager|trainer|batboy)\b/.test(raw));
+  const roster=playerText.replace(/\b(?:da(?:n|mos)? de (?:alta|baja)|(?:informa la )?(?:alta|baja))\s+(?:(?:como|del|de la|al|a la)\s+)(?:manager|coach|entrenador|trainer|batboy)\b[^.;]*/g,"")
+   .replace(/\bda(?:n|mos)? de (?:alta|baja)\s+[^.;]+?\s+como\s+(?:manager|coach|entrenador|trainer|batboy)\b[^.;]*/g,"");
+  const active=/\bactiv(?:a|an|amos|ando|acion(?:es)?|ar)\b|\b(?:y lo activa|toma su lugar en la plantilla de activos)\b/.test(roster);
+  const inactive=/\b(?:desactiv|inactiv)(?:a|an|amos|ando|acion(?:es)?|ar)\b/.test(roster);
+  const alta=/\b(?:da(?:n|mos)? de alta|alta de lista|registra en lista)\b/.test(roster);
+  const baja=/\b(?:da(?:n|mos)? de baja|dando de baja|baja de lista|baja de plantilla)\b/.test(roster);
+  if(mixedStaff)add("staff");
+  if(row.league==="LMB"){
+   if(original==="alta y activacion"){add("list-add");add("activation");}
+   else if(original==="bajas de lista")add("list-remove");
+   else if(/^activacion en (?:la )?plantilla$/.test(original))add("activation");
+   else if(/^desactivacion de plantilla$/.test(original))add("inactivation");
+   else if(original==="cesion de derechos")add("trade");
+   else {const exact=catalog.find(x=>norm(x.label)===original);if(exact)add(exact.id);}
+   if(alta)add("list-add");if(baja)add("list-remove");
+  }else{
+   if(original==="contratacion")add("signing");
+   if(original==="traspaso o derechos")add("trade");
+   if(original==="activacion"&&!mixedStaff)add("activation");
+   if(alta&&!mixedStaff)add("activation");
+   if(baja&&!mixedStaff)add("roster-removal");
+   if(original==="baja de plantilla"&&!inactive&&!mixedStaff)add("roster-removal");
+   if(original==="altas y bajas"&&!mixedStaff&&!baja){add("activation");add("inactivation");}
   }
-  const mixed=groups.size>1||staff.length>0&&groups.size>0;
-  if(mixed&&!row.partial&&groups.size>0&&[...groups.keys()].every(x=>["Activación","Inactivación","Alta de lista","Baja de lista"].includes(x))){
-   for(const [label,members] of groups){
-    const names=unique(members.map(x=>x.name)),verb=label==="Activación"?"activa a":label==="Inactivación"?"inactiva a":label==="Alta de lista"?"da de alta a":"da de baja a";
-    out.push({...row,key:row.key+"-"+label,label,title:shortNames(names),description:row.club+" "+verb+" "+listNames(names)+".",people:members});
-   }
-   for(const [i,person] of staff.entries()){
-    const action=person.action==="Baja"?"departure":person.action==="Interino"?"interim":"appointment";
-    const verb=action==="departure"?"da de baja a":action==="interim"?"designa de forma interina a":"incorpora a";
-    out.push({...row,key:row.key+"-staff-"+i,label:"Cuerpo técnico",title:person.name,description:row.club+" "+verb+" "+person.name+(person.role?" como "+person.role.toLowerCase():"")+".",people:[],staff:{name:person.name,role:staffRole(person.role),action,source:"register",official:row.officialRegister===true}});
-   }
-   continue;
-  }
-  let label=row.label;
-  if(row.league==="LMP"&&!row.partial&&groups.size===1&&!staff.length&&["Altas y bajas","Baja de plantilla","Activación"].includes(label))label=[...groups.keys()][0];
-  if(row.league==="LMB"&&label==="Bajas de lista")label="Baja de lista";
-  const names=unique(players.map(x=>x.name));
-  // Keep original list-card heading and full text; derive headings from complete, explicit names.
-  const title=row.league==="LMB"&&/^(?:Alta|Baja) de lista$/.test(label)?row.title:(!row.partial&&!mixed&&names.length?shortNames(names):row.title);
-  out.push({...row,label,title});
+  if(active||playerPeople.some(x=>x.action==="Activación")&&row.league==="LMP")add("activation");
+  if(inactive||playerPeople.some(x=>x.action==="Inactivación"))add("inactivation");
+  if(playerPeople.some(x=>x.action==="Baja")&&!mixedStaff)add(row.league==="LMB"?"list-remove":"roster-removal");
+  if(!ids.size)add(row.league==="LMB"?"official-operation":"roster-update");
  }
- return dedupeStaffCards(out);
+ return catalog.filter(x=>ids.has(x.id));
+}
+export function projectMovementCards(rows:CardData[]):CardData[]{
+ return dedupeStaffCards(rows).map(row=>{
+  const categories=classifyMovementCard(row);
+  const badges=categories.map(x=>x.id==="staff"&&row.label==="Cuerpo técnico · Nombramiento oficial"?row.label:x.label);
+  return {...row,typeIds:categories.map(x=>x.id),badges:badges.length?badges:[row.label]};
+ });
+}
+// Exact match only. The original text is reconstructed without edits.
+export function movementTextParts(description:string,names:readonly string[]):{text:string;bold:boolean}[]{
+ const candidates=unique(names.map(x=>x.trim())).filter(x=>x.length>1&&description.includes(x)).sort((a,b)=>b.length-a.length);
+ if(!candidates.length)return [{text:description,bold:false}];
+ const escaped=candidates.map(x=>x.replace(/[.*+?^{}$()|[\]\\]/g,"\\$&"));
+ const re=new RegExp("(?<![\\p{L}\\p{N}])(?:"+escaped.join("|")+")(?![\\p{L}\\p{N}])","gu");
+ const parts:{text:string;bold:boolean}[]=[];let last=0;
+ for(const m of description.matchAll(re)){const start=m.index!;if(start>last)parts.push({text:description.slice(last,start),bold:false});parts.push({text:m[0],bold:true});last=start+m[0].length;}
+ if(last<description.length)parts.push({text:description.slice(last),bold:false});
+ return parts;
+}
+export function movementNames(row:CardData):string[]{
+ const names=[row.player??"",row.staff?.name??"",...(row.people??[]).map(x=>x.name)];
+ if(row.title&&/^[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*(?:\s+[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*){1,5}$/u.test(row.title)&&!/\b(?:Club|Equipo|Liga|Temporada|Plantilla|Roster|Derechos|Lista|Alta|Baja)\b/.test(row.title))names.push(row.title);
+ return unique(names);
+}
+export function movementDescription(row:CardData):string{
+ if(row.description.trim())return row.description;
+ const names=movementNames(row);
+ return row.club+" · "+(row.badges??[row.label]).join(" / ")+(names.length?": "+listNames(names):"")+".";
 }
