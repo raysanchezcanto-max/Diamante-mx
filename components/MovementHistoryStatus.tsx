@@ -11,7 +11,7 @@ export default function MovementHistoryStatus({league}:{league:"LMP"|"LMB"|"MLB"
  return <aside className="clubDirectoryNotice" aria-label={"Historial acumulativo "+league} style={{margin:"12px 0",textAlign:"left"}}>
   <strong>Historial acumulativo · {league}</strong>
   <p>{count} registros archivados · {teams} equipos con archivo</p>
-  <p>Última captura guardada: {date??"Sin fecha registrada"}. {league==="LMP"?"Captura diaria configurada; primera ejecución por verificar.":"Captura periódica pendiente."}</p>
+  <p>Última captura guardada: {date??"Sin fecha registrada"}. {"Captura diaria configurada; primera ejecución por verificar."}</p>
   <small>Los registros visibles pueden incluir movimientos recientes todavía no archivados. La fecha de captura no equivale a la fecha de una transacción.</small>
  </aside>;
 }
