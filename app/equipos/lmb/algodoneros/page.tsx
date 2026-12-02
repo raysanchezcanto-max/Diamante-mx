@@ -1,3 +1,5 @@
+import MovementHistoryFilters from "@/components/MovementHistoryFilters";
+import { movementFilterGroups } from "@/lib/movementHistoryFilters";
 import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 
@@ -180,8 +182,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                 ? " Fuente LMB conectada · consulta automática con caché de 30 minutos."
                 : " Archivo de respaldo: no se pudo verificar la fuente oficial recientemente."}
             </p>
-            <div className="clubMovementsTimeline">
-              {(movementResult?.movements ?? movements).map((event, index) => (
+            <MovementHistoryFilters items={(movementResult?.movements ?? movements).map((event, index) => ({date:event.date,label:event.type,search:[event.title,event.description,"otherClub" in event?event.otherClub:""].filter(Boolean).join(" "),groups:movementFilterGroups("LMB",event.type,"sourceKind" in event && event.sourceKind==="official-appointment"),card:
                 <article className="clubMovementItem" key={event.url + event.title + index}>
                   <div className="clubMovementDate">
                     <span>{new Intl.DateTimeFormat("es-MX", {
@@ -208,8 +209,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                     </div>
                   </div>
                 </article>
-              ))}
-            </div>
+              }))}/>
             <p className="clubSmallNote">
               Se combinan los movimientos archivados con publicaciones recientes de LMB,
               sin duplicar los comunicados. Esta página verifica nuevas publicaciones al

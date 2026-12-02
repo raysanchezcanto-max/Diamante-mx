@@ -1,3 +1,5 @@
+import MovementHistoryFilters from "@/components/MovementHistoryFilters";
+import { movementFilterGroups } from "@/lib/movementHistoryFilters";
 import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -358,8 +360,7 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
           ? "Movimientos oficiales MLB recientes y archivo histórico disponible, presentados en español. Cuando la fuente no permite identificar un detalle con seguridad, se muestra una descripción general."
           : "La fuente reciente no estuvo disponible en esta consulta; se muestra el archivo si existe."}
           {" "}{COPY.movements.note}</p>
-        {transactions?.items.length ? <div className="clubMovementsTimeline">
-          {transactions.items.map(item => {const transfer=mlbTransferPresentation(item.label,item.description);return <article className="clubMovementItem" key={item.key}>
+        {transactions?.items.length ? <MovementHistoryFilters items={transactions.items.map(item => {const transfer=mlbTransferPresentation(item.label,item.description);const label=item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label;return {date:item.date,label,search:[item.player,item.description,item.tradeCounterpart,transfer?.otherClub].filter(Boolean).join(" "),groups:movementFilterGroups("MLB",label,false,item.player),card:<article className="clubMovementItem" key={item.key}>
             <div className="clubMovementDate">
               <span>{dateLabel(item.date + "T12:00:00Z")}</span>
               <span className="clubMovementType">{item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label}</span>
@@ -383,8 +384,7 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
                   rel="noopener noreferrer">Consultar fuente oficial MLB ↗</a>
               </div>
             </div>
-          </article>})}
-        </div> : <div className="clubDirectoryNotice">
+          </article>}})}/> : <div className="clubDirectoryNotice">
           <h3>{COPY.movements.noneTitle}</h3>
           <p>Una consulta vacía no demuestra que no hayan existido movimientos.</p>
           <a href={official + "/roster/transactions"} target="_blank" rel="noopener noreferrer">

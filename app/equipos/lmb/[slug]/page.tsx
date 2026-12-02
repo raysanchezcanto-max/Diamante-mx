@@ -1,3 +1,5 @@
+import MovementHistoryFilters from "@/components/MovementHistoryFilters";
+import { movementFilterGroups } from "@/lib/movementHistoryFilters";
 import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 import type { Metadata } from "next";
@@ -338,8 +340,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
               {" "}Las altas de academia, bajas y cesiones de derechos no implican necesariamente cambios de la plantilla activa.
             </p>
             {movements?.movements.length?(
-              <div className="clubMovementsTimeline">
-                {movements.movements.map((item,i)=>(
+              <MovementHistoryFilters items={movements.movements.map((item,i)=>({date:item.date,label:item.type,search:[item.title,item.description,item.otherClub].filter(Boolean).join(" "),groups:movementFilterGroups("LMB",item.type,item.sourceKind==="official-appointment"),card:
                   <article className="clubMovementItem" key={item.url+item.description+i}>
                     <div className="clubMovementDate"><span>{formatDate(item.date)}</span><span className="clubMovementType">{item.type}</span></div>
                     <div className="clubMovementBody">
@@ -355,8 +356,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
                         <a href={item.url} target="_blank" rel="noopener noreferrer">Consultar comunicado LMB ↗</a>{verifiedTransferNewsForMovement(club.slug,item)&&<a href={verifiedTransferNewsForMovement(club.slug,item)!} target="_blank" rel="noopener noreferrer">Noticia relacionada ↗</a>}</div>
                     </div>
                   </article>
-                ))}
-              </div>
+                }))}/>
             ):<div className="clubDirectoryNotice"><h3>{COPY.movements.noneTitle}</h3>
               <p>Esto no significa que no hayan existido operaciones. El historial publicado por LMB puede ser parcial.</p>
               <a href="https://lmb.com.mx/movimientos" target="_blank" rel="noopener noreferrer">Ver movimientos LMB ↗</a></div>}
