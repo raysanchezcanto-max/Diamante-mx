@@ -107,14 +107,25 @@ export type MlbClubTransaction = {
 export type MlbClubTransactions = {
   sourceStatus: "connected" | "unavailable"; items: MlbClubTransaction[];
 };
-export async function getMlbClubTransactions(club: MlbClub): Promise<MlbClubTransactions> {
+function isArchivedMlbTransaction(value: unknown): value is MlbClubTransaction {
+  if (!value || typeof value !== "object") return false;
+  const r = value as Record<string, unknown>;
+  return typeof r.key === "string" && typeof r.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(r.date) && typeof r.label === "string" &&
+    typeof r.description === "string" && (r.player === null || typeof r.player === "string") &&
+    typeof r.isConfirmedSigning === "boolean" && typeof r.isConfirmedWaiverClaim === "boolean" &&
+    typeof r.isConfirmedRelease === "boolean" &&
+    (r.tradeDirection === null || r.tradeDirection === "received" || r.tradeDirection === "sent") &&
+    (r.tradeCounterpart === null || typeof r.tradeCounterpart === "string");
+}
+export async function getMlbClubTransactions(club: MlbClub, captureOnly = false): Promise<MlbClubTransactions> {
   const end = new Date(), start = new Date(end);
   start.setUTCDate(start.getUTCDate() - 90);
   const data = await getJson("/transactions?teamId=" + club.id +
     "&startDate=" + mxDate(start) + "&endDate=" + mxDate(end), 1800);
-  const archived:Readonly<Record<string,readonly MlbClubTransaction[]>>=savedMlb.clubs;
-  const saved=archived[String(club.id)]??[];
-  if (!Array.isArray(data?.transactions)) return { sourceStatus: "unavailable", items: [...saved] };
+  const archived:Readonly<Record<string,readonly unknown[]>>=savedMlb.clubs;
+  const saved=(archived[String(club.id)]??[]).filter(isArchivedMlbTransaction);
+  if (!Array.isArray(data?.transactions)) return { sourceStatus: "unavailable", items: captureOnly ? [] : [...saved] };
   const items = data.transactions.flatMap((row: any, index: number) => {
     const date = String(row?.effectiveDate ?? row?.date ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return [];
@@ -159,6 +170,7 @@ export async function getMlbClubTransactions(club: MlbClub): Promise<MlbClubTran
   }
   const distinct = [...unique.values()];
   distinct.sort((a: MlbClubTransaction, b: MlbClubTransaction) => b.date.localeCompare(a.date));
+  if (captureOnly) return { sourceStatus: "connected", items: distinct };
   return { sourceStatus: "connected", items: mergeMovementHistory(distinct.slice(0, 25),saved,item=>historyKey(item,item.player?item.label+"|"+item.player:item.label+"|"+item.key)) };
 }
 

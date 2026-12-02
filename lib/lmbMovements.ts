@@ -26,6 +26,20 @@ export type ClubMovement = {
   exchange?: boolean;
 };
 
+function isArchivedLmbMovement(value: unknown): value is ClubMovement {
+  if (!value || typeof value !== "object") return false;
+  const r = value as Record<string, unknown>;
+  return typeof r.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+    typeof r.type === "string" && typeof r.title === "string" &&
+    typeof r.description === "string" && typeof r.url === "string" &&
+    /^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-/.test(r.url) &&
+    (r.automatic === undefined || typeof r.automatic === "boolean") &&
+    (r.direction === undefined || r.direction === "in" || r.direction === "out") &&
+    (r.otherClub === undefined || typeof r.otherClub === "string") &&
+    (r.exchange === undefined || typeof r.exchange === "boolean") &&
+    r.sourceKind === undefined && r.staffKind === undefined;
+}
+
 export type MovementResult = {
   movements: ClubMovement[];
   sourceStatus: "connected" | "fallback";
@@ -354,8 +368,8 @@ export async function getLmbClubMovements(
     sourceKind:"official-player-announcement" as const,
   }));
   const slug=LMB_CLUB_DIRECTORY.find(club=>config.profileUrl.replace(/\/$/,"")===BASE+"/equipos/"+club.slug)?.slug;
-  const archived:Readonly<Record<string,readonly ClubMovement[]>>=savedLmb.clubs;
-  const saved=slug?archived[slug]??[]:[];
+  const archived:Readonly<Record<string,readonly unknown[]>>=savedLmb.clubs;
+  const saved=(slug?archived[slug]??[]:[]).filter(isArchivedLmbMovement);
   const combined = mergeMovementHistory([...appointments, ...playerAnnouncements, ...fallback, ...articles.flat()],saved,item=>historyKey(item,item.url));
   const movements = combined.sort((a,b) => b.date.localeCompare(a.date) || Number(b.automatic) - Number(a.automatic));
   return {
