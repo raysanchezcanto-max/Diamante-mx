@@ -851,6 +851,34 @@ check(sixPeople.length===6 && sixPeople.filter(r=>r.action==="Activación").leng
 check(movementPeople("Cañeros de Los Mochis desactiva al lanzador zurdo Aljandro Carrillo, activando en su lugar al lanzador derecho Francisco Pazos.",{league:"LMP"}).some(r=>r.name==="Francisco Pazos"&&r.action==="Activación"),"Gerund replacement is captured");
 check(movementPeople("El club informa la activación de Francisco Pazos, Yahir Gámez y Víctor Manuel García.",{league:"LMP"}).length===3,"Explicit bare name list is captured without invented roles");
 check(movementPeople("El club informa la activación de Francisco Pazos y otros jugadores.",{league:"LMP"}).length===0,"Ambiguous list remains unparsed");
+const {hasUnparsedRosterClauses}=require("../lib/movementPeople.ts");
+const naranjerosCases=[
+ ["Naranjeros de Hermosillo informa la activación de los lanzadores Rolando Mora y Orlando González. Desactivando a Saúl Soto y Enrique Castillo.",["Rolando Mora","Orlando González"],["Saúl Soto","Enrique Castillo"]],
+ ["Naranjeros de Hermosillo informa la desactivación del lanzador zurdo Ángel Camacho y el lanzador derecho Orlando González, activando en su lugar a los lanzadores derechos Ángel Hernández y Saúl Soto.",["Ángel Hernández","Saúl Soto"],["Ángel Camacho","Orlando González"]],
+ ["Naranjeros de Hermosillo informa la desactivación de Saúl Soto y Omar Muñoz, activando en su lugar a Enrique Castillo y Ángel Camacho.",["Enrique Castillo","Ángel Camacho"],["Saúl Soto","Omar Muñoz"]],
+ ["Naranjeros de Hermosillo desactiva a Ángel Hernández, Cristhofer Lozoya y Miguel Guzmán, activando al lanzador derecho Saúl Soto, al lanzador derecho Omar Muñoz y al jugador de cuadro Milán Tolentino.",["Saúl Soto","Omar Muñoz","Milán Tolentino"],["Ángel Hernández","Cristhofer Lozoya","Miguel Guzmán"]],
+ ["Naranjeros de Hermosillo activa a Augusto Mendieta y Cristhofer Lozoya, desactivando a Rolando Mora y Eduardo Vera.",["Augusto Mendieta","Cristhofer Lozoya"],["Rolando Mora","Eduardo Vera"]],
+ ["Naranjeros de Hermosillo desactiva a Rolando Mora y Ángel Hernández, activando en su lugar a Cristhofer Lozoya y Ángel Camacho.",["Cristhofer Lozoya","Ángel Camacho"],["Rolando Mora","Ángel Hernández"]],
+ ["Naranjeros de Hermosillo desactiva a Ángel Camacho para activar en su lugar a Augusto Mendieta.",["Augusto Mendieta"],["Ángel Camacho"]],
+ ["Naranjeros de Hermosillo inactiva a Orlando González y Jimmy Burnette, para de igual forma activar a Rolando Mora y Matt Foster.",["Rolando Mora","Matt Foster"],["Orlando González","Jimmy Burnette"]],
+ ["Naranjeros de Hermosillo inactiva de su plantilla a Augusto Mendieta, activando en su lugar a Joel Ibarra.",["Joel Ibarra"],["Augusto Mendieta"]],
+ ["Naranjeros de Hermosillo informa la desactivación de Saúl Soto, activando en su lugar a Enrique Castillo.",["Enrique Castillo"],["Saúl Soto"]],
+ ["Naranjeros de Hermosillo informa la desactivación de Raúl Barrón, Rolando Mora y Ángel Hernández. Activando en su lugar a Saúl Soto, Augusto Mendieta y Omar Muñoz.",["Saúl Soto","Augusto Mendieta","Omar Muñoz"],["Raúl Barrón","Rolando Mora","Ángel Hernández"]],
+ ["Naranjeros de Hermosillo informa la desactivación de Cristhofer Lozoya, Colten Brewer y Jorge Ramírez. Activando en su lugar Rolando Mora, Willie Calhoun y Agustín Acosta.",["Rolando Mora","Willie Calhoun","Agustín Acosta"],["Cristhofer Lozoya","Colten Brewer","Jorge Ramírez"]]
+];
+for(const [description,active,inactive] of naranjerosCases){
+ const rows=movementPeople(description,{league:"LMP"});
+ check(rows.length===active.length+inactive.length&&active.every(name=>rows.some(r=>r.name===name&&r.action==="Activación"))&&inactive.every(name=>rows.some(r=>r.name===name&&r.action==="Inactivación")),"Complete Naranjeros roster clause: "+description);
+ check(!hasUnparsedRosterClauses(description,{league:"LMP"}),"No unparsed Naranjeros clause: "+description);
+}
+check(hasUnparsedRosterClauses("El club activa a Juan Pérez y otros jugadores.",{league:"LMP"}),"Ambiguous list must preserve complete text");
+check(movementPeople("Trade",{league:"MLB",player:"A.J. Puk",label:"Contratación"})[0]?.name==="A.J. Puk","MLB structured name retains initials");
+for(const path of ["app/equipos/mlb/[id]/page.tsx","app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodoneros/page.tsx","components/LmpMovementTimeline.tsx"]){
+ const source=read(path);
+ check(!source.includes("<MovementHistoryStatus")&&source.includes("<MovementHistoryFilters items=")&&source.includes("<MovementPeopleDetails"),"Compact shared movement page: "+path);
+}
+check(read("components/MovementPeopleDetails.tsx").includes("desglose parcial")&&!read("components/MovementPeopleDetails.tsx").includes("<MovementGeminiDetails"),"Single movement presentation with visible partial source");
+
 const {archivedLmpMovements,mergeLmpRosterHistory}=require("../lib/archivedLmpMovements.ts");
 const savedCaneros=archivedLmpMovements("caneros");
 const savedMixed=savedCaneros.filter(r=>r.date==="2025-12-18"&&r.description.includes("Yahir Gámez")&&r.description.includes("Félix Fermín"));

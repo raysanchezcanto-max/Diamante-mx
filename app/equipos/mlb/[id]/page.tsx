@@ -1,6 +1,5 @@
 import MovementHistoryFilters from "@/components/MovementHistoryFilters";
 import { movementFilterGroups } from "@/lib/movementHistoryFilters";
-import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStandings } from "@/lib/mlb";
@@ -355,11 +354,7 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
           <a href={official + "/roster/transactions"} target="_blank" rel="noopener noreferrer">
             Consultar movimientos MLB ↗</a>
         </div>
-        <MovementHistoryStatus league="MLB"/>
-            <p className="clubSmallNote">{transactions?.sourceStatus === "connected"
-          ? "Movimientos oficiales MLB recientes y archivo histórico disponible, presentados en español. Cuando la fuente no permite identificar un detalle con seguridad, se muestra una descripción general."
-          : "La fuente reciente no estuvo disponible en esta consulta; se muestra el archivo si existe."}
-          {" "}{COPY.movements.note}</p>
+        {transactions?.sourceStatus==="unavailable"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
         {transactions?.items.length ? <MovementHistoryFilters items={transactions.items.map(item => {const transfer=mlbTransferPresentation(item.label,item.description);const label=item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label;return {date:item.date,label,search:[item.player,item.description,item.tradeCounterpart,transfer?.otherClub].filter(Boolean).join(" "),groups:movementFilterGroups("MLB",label,false,item.player),card:<article className="clubMovementItem" key={item.key}>
             <div className="clubMovementDate">
               <span>{dateLabel(item.date + "T12:00:00Z")}</span>
@@ -367,8 +362,8 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
             </div>
             <div className="clubMovementBody">
               {logo && <img src={logo} alt="" width={53} height={53}/>}
-              <div>{movementPlayerTitle(item.player,item.description||"")&&<h3>{movementPlayerTitle(item.player,item.description||"")}</h3>}
-                <MovementPeopleDetails league="MLB" description={item.description || item.label} gemini={q?.estilo!=="original"} player={item.player} label={item.label} direction={item.tradeDirection}/>
+              <div style={{flex:1,minWidth:0}}>
+                <MovementPeopleDetails league="MLB" description={item.description || item.label} title={movementPlayerTitle(item.player,item.description||"")} gemini={q?.estilo!=="original"} player={item.player} label={label} direction={item.tradeDirection}/>
                 {item.tradeDirection ? <div className="clubMovementDirection">
                   <span>{item.tradeDirection === "received" ? "RECIBIDO EN INTERCAMBIO" : "CEDIDO EN INTERCAMBIO"}</span>
                   {item.tradeCounterpart && <>

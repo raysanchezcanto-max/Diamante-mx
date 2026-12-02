@@ -1,6 +1,5 @@
 import MovementHistoryFilters from "@/components/MovementHistoryFilters";
 import { movementFilterGroups } from "@/lib/movementHistoryFilters";
-import MovementHistoryStatus from "@/components/MovementHistoryStatus";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 
 import type { Metadata } from "next";
@@ -174,14 +173,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                 Ver equipo en LMB ↗
               </a>
             </div>
-            <MovementHistoryStatus league="LMB"/>
-            <p className="clubSmallNote">
-              Operaciones oficiales de Unión Laguna. Las altas de academia y las cesiones
-              de derechos no implican necesariamente movimientos del roster activo.
-              {movementResult?.sourceStatus === "connected"
-                ? " Fuente LMB conectada · consulta automática con caché de 30 minutos."
-                : " Archivo de respaldo: no se pudo verificar la fuente oficial recientemente."}
-            </p>
+            {movementResult?.sourceStatus!=="connected"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
             <MovementHistoryFilters items={(movementResult?.movements ?? movements).map((event, index) => ({date:event.date,label:event.type,search:[event.title,event.description,"otherClub" in event?event.otherClub:""].filter(Boolean).join(" "),groups:movementFilterGroups("LMB",event.type,"sourceKind" in event && event.sourceKind==="official-appointment"),card:
                 <article className="clubMovementItem" key={event.url + event.title + index}>
                   <div className="clubMovementDate">
@@ -193,9 +185,8 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                   </div>
                   <div className="clubMovementBody">
                     <img src={logo} alt="" width={53} height={53} />
-                    <div>
-                      <h3>{lmbMovementPlayerTitle(event.title)}</h3>
-                      <MovementPeopleDetails league="LMB" description={event.description} gemini={params?.estilo!=="original"} direction={"direction" in event && typeof event.direction==="string"?event.direction:undefined} staff={"sourceKind" in event && event.sourceKind==="official-appointment"}/>
+                    <div style={{flex:1,minWidth:0}}>
+                      <MovementPeopleDetails league="LMB" title={lmbMovementPlayerTitle(event.title)} description={event.description} gemini={params?.estilo!=="original"} direction={"direction" in event && typeof event.direction==="string"?event.direction:undefined} staff={"sourceKind" in event && event.sourceKind==="official-appointment"}/>
                       {"direction" in event && "otherClub" in event && event.direction && event.otherClub && (
                         <div className="clubMovementDirection" data-direction={event.direction}>
                           <span>{event.direction === "out" ? (params?.estilo!=="original"?"→ ":"")+"DERECHOS CEDIDOS A" : (params?.estilo!=="original"?"← ":"")+"DERECHOS RECIBIDOS DE"}</span>
@@ -210,12 +201,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
                   </div>
                 </article>
               }))}/>
-            <p className="clubSmallNote">
-              Se combinan los movimientos archivados con publicaciones recientes de LMB,
-              sin duplicar los comunicados. Esta página verifica nuevas publicaciones al
-              recibir visitas, aproximadamente cada 30 minutos; no son alertas instantáneas.
-              Los registros anteriores no garantizan el estado actual del roster.
-            </p>
+
           </section>
         ) : statisticsView ? (
           <ClubStatisticsProfile league="LMB" clubName={club.name} teamId={447}
