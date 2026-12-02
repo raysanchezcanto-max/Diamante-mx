@@ -10,13 +10,14 @@ const { MLB_MEXICO_VERIFIED_CONNECTIONS } = require("../lib/mlbMexicoVerifiedCon
 const { LMB_CLUB_DIRECTORY } = require("../lib/lmbClubs.ts");
 const { LMP_CLUB_DIRECTORY } = require("../lib/lmpClubDirectory.ts");
 const page = fs.readFileSync(path.join(__dirname, "../app/equipos/mlb/[id]/page.tsx"), "utf8");
+assert.ok(fs.readFileSync(path.join(__dirname, "../components/MovementHistoryFilters.tsx"), "utf8").includes('className="clubMovementsTimeline"'), "La línea de movimientos mantiene su estructura visual dentro del filtro");
 const historyUI = fs.readFileSync(path.join(__dirname, "../components/MlbClubEditorialHistory.tsx"), "utf8");
 let checks = 0;
 function check(value, description) { assert.ok(value, description); checks++; }
 
 for (const [view, marker] of [
   ["resumen", "clubContentGrid"], ["estadisticas", "ClubStatisticsProfile"],
-  ["plantilla", "clubRosterGrid"], ["movimientos", "clubMovementsTimeline"],
+  ["plantilla", "clubRosterGrid"], ["movimientos", "<MovementHistoryFilters items="],
   ["grandes-ligas", "MlbMexicanConnections"], ["historia", "MlbClubEditorialHistory"],
 ]) check(page.includes(`view === "${view}"`) && page.includes(marker), `Sección ${view} con fuente y estructura compartida`);
 

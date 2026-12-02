@@ -7,6 +7,7 @@ const path = require("node:path");
 const { getMlbClubVerifiedVideos } = require("../lib/mlbClubVideos.ts");
 const { MLB_MEXICO_VERIFIED_CONNECTIONS } = require("../lib/mlbMexicoVerifiedConnections.ts");
 const page = fs.readFileSync(path.join(__dirname, "../app/equipos/mlb/[id]/page.tsx"), "utf8");
+assert.ok(fs.readFileSync(path.join(__dirname, "../components/MovementHistoryFilters.tsx"), "utf8").includes('className="clubMovementsTimeline"'), "La línea de movimientos mantiene su estructura visual dentro del filtro");
 const css = fs.readFileSync(path.join(__dirname, "../app/globals.css"), "utf8");
 const mexicoCards = fs.readFileSync(path.join(__dirname, "../components/MlbMexicanConnections.tsx"), "utf8");
 const videoList = getMlbClubVerifiedVideos(144);
@@ -15,7 +16,7 @@ function check(yes, message) { assert.ok(yes, message); count++; }
 
 for (const [view, marker] of [
   ["resumen", "clubContentGrid"], ["estadisticas", "ClubStatisticsProfile"],
-  ["plantilla", "clubRosterGrid"], ["movimientos", "clubMovementsTimeline"],
+  ["plantilla", "clubRosterGrid"], ["movimientos", "<MovementHistoryFilters items="],
   ["grandes-ligas", "MlbMexicanConnections"], ["historia", "MlbClubEditorialHistory"],
 ]) {
   check(page.includes(`view === "${view}"`) && page.includes(marker), `${view}: datos y estructura`);
