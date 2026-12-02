@@ -764,7 +764,7 @@ check(mlbPage.includes('(view === "movimientos" || view === "resumen") ? getMlbC
 check(mlbPage.includes("findVerifiedMlbRelease(news.items[0], transactions.items)") &&
   mlbPage.includes("findVerifiedMlbRelease(story, transactions.items)") &&
   mlbPage.includes("LIBERACIÓN REGISTRADA · MLB") &&
-  mlbPage.includes('item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label') &&
+  mlbPage.includes('item.isConfirmedRelease?"LIBERACIÓN REGISTRADA":item.label') &&
   mlbPage.includes("La liberación está registrada; no se infiere"),
   "MLB release badge is evidence-gated in news while release differs from DFA in movements");
 check(mlbPage.includes("findVerifiedMlbTrade(news.items[0], transactions.items)") &&
@@ -773,10 +773,12 @@ check(mlbPage.includes("findVerifiedMlbTrade(news.items[0], transactions.items)"
   mlbPage.includes('featuredTrade.direction === "received" ? "RECIBIDO" : "CEDIDO"') &&
   mlbPage.includes('trade.direction === "received" ? "RECIBIDO" : "CEDIDO"'),
   "All MLB club cards label trades by verified received/sent direction");
-check(mlbPage.includes('item.tradeDirection === "received" ? "RECIBIDO EN INTERCAMBIO" : "CEDIDO EN INTERCAMBIO"') &&
-  mlbPage.includes('name={item.tradeCounterpart}') &&
-  mlbPage.includes('<strong>{item.tradeCounterpart}</strong>') &&
-  mlbPage.includes("item.tradeDirection ? <div"),
+const sharedMovementCard=read("components/ClubMovementCard.tsx");
+check(mlbPage.includes('direction:item.tradeDirection??undefined') &&
+  mlbPage.includes('otherClub:item.tradeCounterpart??transfer?.otherClub') &&
+  mlbPage.includes('item.tradeDirection==="received"?"RECIBIDO EN INTERCAMBIO":item.tradeDirection==="sent"?"CEDIDO EN INTERCAMBIO"') &&
+  sharedMovementCard.includes('name={transfer.otherClub}') &&
+  sharedMovementCard.includes('<strong>{transfer.otherClub}</strong>'),
   "MLB Movimientos uses StatsAPI from/to direction and counterpart instead of inferring it from translated prose");
 
 check(mlbPage.includes("RECLAMO DE WAIVERS REGISTRADO · MLB") &&
