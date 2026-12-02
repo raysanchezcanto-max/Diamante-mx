@@ -23,7 +23,7 @@ function rosterClauses(description:string):{rows:MovementPerson[];unparsed:boole
   let segment=description.slice(start,end).trim();
   // Staff appointments are classified separately; do not turn coaches into players.
   if(/^(?:como\s+|(?:nuevo\s+)?(?:m[aá]nager|manager|coach|entrenador|trainer|batboy)\b)/i.test(segment))continue;
-  segment=segment.split(/(?:[;!?]|\.\s+(?=(?:A partir|El club|En esta fecha|Con fecha|Por su parte)\b))/i)[0]
+  segment=segment.split(/(?:[;!?]|\.\s+(?=(?:A partir|El club|En esta fecha|Con fecha|Por su parte|En su lugar)\b))/i)[0]
    .replace(/\s+(?:quien(?:es)?\b|de su (?:reserva|plantilla)\b|de la (?:lista|reserva|plantilla)\b|del club\b|al club\b|a cambio\b|en la (?:lista|plantilla)\b|para la (?:lista|temporada)\b|por decisi[oó]n\b)[\s\S]*$/i,"")
    .replace(/(?:[,.;]\s*|\s+y\s*)+$/i,"").trim();
   const action=/\b(?:desactiv|inactiv)/i.test(marker[0])?"Inactivación":/\bde baja\b/i.test(marker[0])?"Baja":"Activación";
