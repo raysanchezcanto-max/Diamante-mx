@@ -112,3 +112,21 @@ assert.ok(movementNames(combined[0]).includes("Yadier Molina"));
 assert.equal(movementTextParts("Juan Pérez-López",["Juan Pérez"]).some(x=>x.bold),false);
 assert.deepEqual(classifyMovementCard({...source,label:"Altas y bajas",description:"Naranjeros inactiva a Juan Pérez, quien podrá ser activado a partir del día 3.",people:[]}).map(x=>x.id),["inactivation"]);
 assert.deepEqual(classifyMovementCard({...rights,description:"El club Acereros de Monclova cede de manera definitiva los derechos de Balbino Rafael Fuenmayor Piña al club Bravos de León, equipo que lo activa en la plantilla."}).map(x=>x.id),["activation","trade"]);
+
+// The same full-size statement precedes the existing player rows and counterpart in all leagues.
+const sharedCard=fs.readFileSync("components/ClubMovementCard.tsx","utf8");
+const peopleDetails=fs.readFileSync("components/MovementPeopleDetails.tsx","utf8");
+assert.ok(sharedCard.indexOf("cardStyles.statement")<sharedCard.indexOf("{transfer&&<MovementPeopleDetails"));
+assert.ok(sharedCard.indexOf("{transfer&&<MovementPeopleDetails")<sharedCard.indexOf("{transfer?.otherClub&&"));
+assert.ok(sharedCard.indexOf("{transfer?.otherClub&&")<sharedCard.indexOf("{item.links.map"));
+assert.ok(sharedCard.includes("explicitRows={transferRows} transferView"));
+assert.ok(peopleDetails.includes("{!transferView&&(partial?"));
+assert.ok(peopleDetails.includes("if(transferView&&!rows.length)return null"));
+assert.ok(sharedCard.includes("...transferRows.map(row=>row.name)"));
+const rightsText="Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán.";
+assert.equal(movementTextParts(rightsText,rightsExample.rows.map(x=>x.name)).filter(x=>x.bold).length,3);
+assert.equal(movementTextParts(rightsText,rightsExample.rows.map(x=>x.name)).map(x=>x.text).join(""),rightsText);
+assert.equal(movementPeople("Tampa Bay Rays registró un intercambio relacionado con Christian Koss (campocorto).",{league:"MLB",player:"Christian Koss",label:"Intercambio",direction:"received"})[0].action,"Recibido en intercambio");
+assert.equal(movementPeople("Tampa Bay Rays registró un intercambio relacionado con Nick Fortes (receptor).",{league:"MLB",player:"Nick Fortes",label:"Intercambio",direction:"sent"})[0].action,"Cedido en intercambio");
+assert.ok(movementDescription({...rights,description:"",title:null,people:rightsExample.rows}).includes("Miguel Guzmán"));
+console.log("Shared trade statement order, full text and structured player rows: OK");
