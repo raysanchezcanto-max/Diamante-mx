@@ -31,16 +31,62 @@ export function explicitLmpStaff(text:string):{rows:PersonRow[];hasStaff:boolean
  if(staffOperations>0){hasStaff=true;if(rows.length<staffOperations)complete=false;}
  return {rows,hasStaff,complete:complete&&(!hasStaff||rows.length>0)};
 }
-export function explicitLmpRights(text:string):{rows:PersonRow[];otherClub:string;direction:"in"|"out";exchange:boolean}|null{
- const outgoing=text.match(/\b(?:cede[n]?|cedi[oó]|informa la cesión de)\s+(?:los\s+)?derechos(?:\s+definitivos)?\s+(?:del|de)\s+(.+?)\s+(?:al club(?: de beisbol)?|a los|a las|a)\s+(.+?)(?=,\s*(?:recibiendo|a cambio)|[.]?$)/i);
- const loan=text.match(/\botorga\s+en\s+pr[eé]stamo(?:,\s*exclusivamente para la Temporada \d{4}-\d{2},)?\s+al\s+(.+?)\s+(?:al club|a los|a las|a)\s+(.+?)(?=[.]?$)/i);
+export function explicitLmpRights(text:string,viewingClub?:string):{rows:PersonRow[];otherClub:string;direction:"in"|"out";exchange:boolean}|null{
+ const outgoing=text.match(/\b(?:cede[n]?|cedi[oó]|informa la cesión de)\s+(?:los\s+)?derechos(?:\s+definitivos)?\s+(?:del|de)\s+(.+?)\s+(?:al club(?: de b[eé]isbol)?|a los|a las|a)\s+(.+?)(?=,?\s*recibiendo\b|,\s*a cambio|[.]?$)/i);
+ const loan=text.match(/\botorga\s+en\s+pr[eé]stamo(?:,?\s*(?:exclusiv[oa](?:mente)?\s+)?para las? temporadas? \d{4}-\d{2}(?: y \d{4}-\d{2})?,?)?\s+a(?:l)?\s+(.+?)\s+(?:al club(?: de b[eé]isbol)?|a los|a las|a)\s+(.+?)(?=,?\s*recibiendo\b|[.]?$)/i);
+ const draft=text.match(/\bcede[n]?\s+(el derecho de seleccionar .+?)\s+(?:al club|a los|a las|a)\s+(.+?)(?=,?\s*recibiendo\b|[.]?$)/i);
  const incoming=text.match(/\brecibe[n]?\s+los derechos(?:\s+definitivos)?\s+(?:del|de)\s+(.+?)\s+en calidad de préstamo.*?cedido por\s+(?:los\s+|las\s+)?(.+?)(?=[.]?$)/i);
- const m=outgoing??loan??incoming;if(!m)return null;
- const otherClub=m[2].trim().replace(/[.]$/,"");
- if(!/\b(?:Yaquis|Naranjeros|Cañeros|Charros|Tomateros|Águilas|Mayos|Venados|Algodoneros|Jaguares)\b/i.test(otherClub))return null;
- const direction=outgoing||loan?"out":"in";
+ const m=outgoing??loan??draft??incoming;if(!m)return null;
+ const otherClub=canonicalLmpClub(m[2].trim().replace(/[.]$/,""));
+ if(!otherClub)return null;
+ const direction=outgoing||loan||draft?"out":"in";
  const rows:PersonRow[]=rosterNames(m[1]).map(name=>({name,role:"",action:direction==="out"?"Derechos cedidos":"Derechos recibidos",group:"Jugadores"}));
- const received=outgoing?text.slice(outgoing.index!+outgoing[0].length).match(/,\s*recibiendo a cambio\s+(?:los derechos de\s+|al\s+|a la\s+|a\s+)?(.+?)(?=[.]?$)/i):null;
+ const received=direction==="out"?text.slice(m.index!+m[0].length).match(/,?\s*recibiendo (?:a|en) cambio\s+(?:por el mismo periodo\s+)?(?:los derechos de\s+|al\s+|a la\s+|a\s+)?(.+?)(?=[.]?$)/i):null;
  if(received&&!/^el derecho\b/i.test(received[1]))for(const name of rosterNames(received[1]))rows.push({name,role:"",action:"Derechos recibidos",group:"Jugadores"});
- return {rows,otherClub,direction,exchange:rows.some(x=>x.action==="Derechos cedidos")&&rows.some(x=>x.action==="Derechos recibidos")};
+ const exchange=rows.some(x=>x.action==="Derechos cedidos")&&rows.some(x=>x.action==="Derechos recibidos");
+ const sourceClub=canonicalLmpClub(text.slice(0,m.index!).trim().replace(/\s+informa la$/i,""));
+ const viewer=viewingClub?canonicalLmpClub(viewingClub):null;
+ if(viewer&&viewer===otherClub&&sourceClub&&sourceClub!==viewer)return {rows:rows.map(x=>({...x,action:x.action==="Derechos cedidos"?"Derechos recibidos":"Derechos cedidos"})),otherClub:sourceClub,direction:direction==="out"?"in":"out",exchange};
+ if(viewer&&sourceClub!==viewer)return null;
+ return {rows,otherClub,direction,exchange};
+}
+
+// Normalization is applied only to a temporary string for presentation parsing.
+// The official description, dates and archive are kept unchanged.
+export function prepareLmpRosterText(text:string):string{
+ return text
+  .replace(/\b(?:desactivando|inactivando)\s+para\s+(?:hacer la activaci[oó]n|realizar la activaci[oó]n|hacerlas efectivas|su alta)\s+a\b/gi,"inactivando a")
+  .replace(/\b(?:desactivaci[oó]n|inactivaci[oó]n)\s+de la plantilla\s+a\b/gi,"inactivación de")
+  .replace(/\ben su plantilla\b/gi,"")
+  .replace(/\bpara en su lugar activar\b/gi,"para activar en su lugar")
+  .replace(/,\s*en su lugar\s+(?=activ(?:a|an|ando)\b)/gi,", ")
+  .replace(/,\s*e\s+(?=inactiv(?:a|an|ando)\b)/gi,", ")
+  .replace(/\s+e\s+(?=[A-ZÁÉÍÓÚÜÑ])/gu," y ")
+  .replace(/,\s*así como\s+(?=al?\s)/gi," y ")
+  .replace(/\s+y\s+a\s+(?=[A-ZÁÉÍÓÚÜÑ])/gu," y ")
+  .replace(/\b(?:lanzador|lanzadores)\s+novato[s]?\b/gi,m=>/^lanzadores/i.test(m)?"lanzadores":"lanzador")
+  .replace(/\bdiestros\b/gi,"derechos").replace(/\bdiestro\b/gi,"derecho")
+  .replace(/,\s*(?:lanzador(?: derecho| zurdo| novato)?|receptor|jardinero|jugador de cuadro)(?=\s*[,.;]|\s*$)/gi,"")
+  .replace(/\s*\((?:C|IF|OF|P|PD|PZ|D\/D|Z\/Z|Z\/D|D\/Z)\)\s*/g," ")
+  .replace(/\s+#\d+\b/g,"")
+  .replace(/\bpara el segundo juego del día\b/gi,"")
+  .replace(/\bdando de (alta|baja)\b/gi,"da de $1")
+  .replace(/\binforma la baja de\s+(?=[A-ZÁÉÍÓÚÜÑ])/gu,"da de baja a ")
+  .replace(/\bademás de activar\b/gi,"para activar")
+  .replace(/(?:^|[.;]\s*)Retroactivo a la fecha \d{1,2} de [a-záéíóú]+\s*,\s*/gi,". ")
+  .replace(/\s+/g," ").replace(/\s+([,.;])/g,"$1").trim();
+}
+const LMP_NAMES=[
+ ["Águilas de Mexicali","Águilas"],
+ ["Naranjeros de Hermosillo","Naranjeros"],
+ ["Yaquis de Obregón","Yaquis de Cd. Obregón","Yaquis de Ciudad Obregón","Yaquis"],
+ ["Cañeros de Los Mochis","Cañeros"],["Tomateros de Culiacán","Tomateros"],
+ ["Venados de Mazatlán","Venados"],["Jaguares de Nayarit","Jaguares"],
+ ["Charros de Jalisco","Charros"],["Mayos de Navojoa","Mayos"],
+ ["Algodoneros de Guasave","Algodoneros"]
+];
+const clubKey=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\./g,"").replace(/\s+/g," ").trim().replace(/^(?:el\s+)?(?:club(?: de beisbol)?|equipo)\s+/,"").replace(/^(?:los|las)\s+/,"");
+export function canonicalLmpClub(name:string):string|null{
+ const key=clubKey(name);
+ return LMP_NAMES.find(aliases=>aliases.some(alias=>clubKey(alias)===key))?.[0]??null;
 }

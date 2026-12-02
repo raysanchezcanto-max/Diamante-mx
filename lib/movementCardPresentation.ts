@@ -67,7 +67,7 @@ export function projectMovementCards(rows:CardData[]):CardData[]{
   const groups=new Map<string,PersonRow[]>();
   for(const person of players){
    let label=person.action;
-   if(label==="Baja")label=row.league==="LMB"?"Baja de lista":"Inactivación";
+   if(label==="Baja")label="Baja de lista";
    if(row.league==="LMB"&&label==="Inactivación"&&/^baja de lista/i.test(row.label))label="Baja de lista";
    if(row.league==="LMB"&&label==="Activación"&&/^alta de lista/i.test(row.label))label="Alta de lista";
    if(!groups.has(label))groups.set(label,[]);

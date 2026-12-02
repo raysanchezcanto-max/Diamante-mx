@@ -64,10 +64,27 @@ console.log("Shared card projection and staff deduplication: OK");
 
 const {explicitLmpRights,explicitLmpStaff}=require("../lib/lmpMovementCardDetails.ts");
 const rightsExample=explicitLmpRights("Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán.");
-assert.equal(rightsExample.otherClub,"Yaquis de Cd. Obregón");
+assert.equal(rightsExample.otherClub,"Yaquis de Obregón");
 assert.deepEqual(rightsExample.rows.map(x=>[x.name,x.action]),[["José Cardona","Derechos cedidos"],["Víctor Mendoza","Derechos recibidos"],["Miguel Guzmán","Derechos recibidos"]]);
 assert.equal(rightsExample.exchange,true);
 const staffExample=explicitLmpStaff("Águilas de Mexicali da de alta a Gil Velázquez #4 como manager del equipo.");
 assert.equal(staffExample.rows[0].name,"Gil Velázquez");
 assert.equal(explicitLmpStaff("El club da de baja como manager al Sr. Félix Fermín y ocupa su lugar de manera interina, el Sr. Chris Coste.").rows.length,2);
 assert.equal(explicitLmpStaff("El club activa al lanzador derecho Juan Pérez por decisión del manager.").hasStaff,false);
+
+const {prepareLmpRosterText}=require("../lib/lmpMovementCardDetails.ts");
+const {hasUnparsedRosterClauses}=require("../lib/movementPeople.ts");
+const variantCases=[
+ ["Yaquis de Obregón activa al receptor Nestor Ríos, e inactiva al lanzador Jesús Broca.",2],
+ ["Cañeros de Los Mochis informa la activación de Brander Guevara e Irving Cota. Desactivando a Yahír Gámez y Víctor Manuel García.",4],
+ ["Tomateros de Culiacán activa en su plantilla al receptor Ildelfonso Ruíz, desactivando a Kevin Robledo.",2],
+ ["Charros de Jalisco informa la activación del lanzador novato Irving Vázquez, desactivando a Axel Muñoz.",2],
+ ["Venados de Mazatlán informa la activación de Hendrick Briones para el segundo juego del día, desactivando a Ernesto Borges.",2],
+ ["Algodoneros de Guasave desactiva al lanzador diestro Kevin Abel, en su lugar activa al lanzador derecho Ross Carver.",2],
+ ["Mayos de Navojoa activa al lanzador derecho Elian Leyva #53, inactivando al lanzador derecho Oscar Soria #58.",2]
+];
+for(const [raw,count] of variantCases){const prepared=prepareLmpRosterText(raw);assert.equal(movementPeople(prepared,{league:"LMP"}).length,count,raw);assert.equal(hasUnparsedRosterClauses(prepared,{league:"LMP"}),false,raw);}
+const reverseLoan=explicitLmpRights("Águilas de Mexicali otorga en préstamo para la Temporada 2024-25 a Gilberto Vizcarra (C) a Mayos de Navojoa.","Mayos de Navojoa");
+assert.equal(reverseLoan.otherClub,"Águilas de Mexicali");
+assert.equal(reverseLoan.rows[0].action,"Derechos recibidos");
+assert.equal(reverseLoan.direction,"in");
