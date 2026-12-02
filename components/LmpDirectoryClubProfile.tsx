@@ -129,7 +129,7 @@ export default function LmpDirectoryClubProfile({club,view,roster,news,record,fi
 
    {view==="movimientos"&&<section className={"clubMovementsContent"+(gemini?" clubMovementsContent--gemini":"")}>
     <div className="clubSectionTitle"><div><span className="clubKicker">{COPY.movements.kicker("LMP")}</span><h2>{COPY.movements.title(club.name)}</h2></div><a href={"https://www.lmp.mx/rosters/"+club.slug} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>
-    <LmpMovementTimeline movements={movements} logo={logo} sourceUrl={"https://www.lmp.mx/rosters/"+club.slug} gemini={gemini}/>
+    <LmpMovementTimeline clubName={club.name} movements={movements} logo={logo} sourceUrl={"https://www.lmp.mx/rosters/"+club.slug} gemini={gemini}/>
    </section>}
 
    {view==="grandes-ligas"&&<section className="clubBigLeagues clubDirectoryMlb">

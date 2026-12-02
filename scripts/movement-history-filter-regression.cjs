@@ -30,8 +30,34 @@ assert.deepEqual(movementFilterGroups("LMB","Traspaso o derechos"),["players"]);
 assert.deepEqual(movementFilterGroups("LMP","Actualización de plantilla"),["unknown"]);
 for(const path of ["app/equipos/mlb/[id]/page.tsx","app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodoneros/page.tsx","components/LmpMovementTimeline.tsx"]){
  const source=fs.readFileSync(path,"utf8");
- assert.ok(source.includes("<MovementHistoryFilters items="),path);
- assert.ok(source.includes("className=\"clubMovementItem\""),path);
+ assert.ok(source.includes("<ClubMovementTimeline"),path);
+ assert.ok(fs.readFileSync("components/ClubMovementTimeline.tsx","utf8").includes("<MovementHistoryFilters items="),path);
+ assert.ok(fs.readFileSync("components/ClubMovementCard.tsx","utf8").includes("className=\"clubMovementItem\""),path);
 }
 for(const path of ["components/LmpDirectoryClubProfile.tsx","app/equipos/lmp/algodoneros/page.tsx"])assert.ok(fs.readFileSync(path,"utf8").includes("<LmpMovementTimeline "),path);
 console.log("Movement history filters: regression checks passed");
+
+const {projectMovementCards,dedupeStaffCards,sameStaffName}=require("../lib/movementCardPresentation.ts");
+const {movementPeople}=require("../lib/movementPeople.ts");
+const raw="Naranjeros de Hermosillo informa la activación de Francisco Lugo y Zac Grotz. Desactivando a Elvin Carrillo y Nick Margevicius.";
+const source={key:"1",league:"LMP",club:"Naranjeros de Hermosillo",date:"2026-11-29",label:"Altas y bajas",description:raw,people:movementPeople(raw,{league:"LMP"}),links:[{url:"https://www.lmp.mx/rosters/naranjeros",text:"Consultar registro oficial LMP"}]};
+const split=projectMovementCards([source]);
+assert.equal(split.length,2);
+assert.equal(split.find(x=>x.label==="Inactivación").description,"Naranjeros de Hermosillo inactiva a Elvin Carrillo y Nick Margevicius.");
+assert.equal(split.find(x=>x.label==="Activación").title,"Francisco Lugo y Zac Grotz");
+assert.equal(source.description,raw);
+assert.equal(projectMovementCards([{...source,partial:true}]).length,1);
+const base={...source,key:"2",league:"LMB",club:"Leones de Yucatán",date:"2026-11-23",label:"Cuerpo técnico · Nombramiento oficial",title:"Yadier Molina",description:"Leones anunció a Yadier Molina como nuevo mánager.",people:[],staff:{name:"Yadier Molina",role:"manager",action:"appointment",official:true,source:"announcement"},links:[{url:"https://lmb.com.mx/noticias/anuncio",text:"Consultar anuncio oficial LMB"}]};
+const register={...base,key:"3",date:"2026-11-24",label:"Cuerpo técnico",title:"Yadier Benjamín Matta Molina",description:"Da de alta al manager Yadier Benjamín Matta Molina.",staff:{...base.staff,name:"Yadier Benjamín Matta Molina",source:"register"},links:[{url:"https://lmb.com.mx/noticias/registro",text:"Consultar comunicado LMB"}]};
+const combined=dedupeStaffCards([base,register]);assert.equal(combined.length,1);assert.equal(combined[0].date,"2026-11-23");assert.equal(combined[0].title,"Yadier Benjamín Matta Molina");assert.equal(combined[0].registrationDate,"2026-11-24");assert.equal(combined[0].links.length,2);assert.equal(combined[0].description,base.description);
+assert.equal(dedupeStaffCards([base,{...register,date:"2026-12-02"}]).length,2);
+assert.equal(dedupeStaffCards([base,{...register,staff:{...register.staff,action:"departure"}}]).length,2);
+assert.equal(dedupeStaffCards([base,{...register,staff:{...register.staff,role:"coach de bateo"}}]).length,2);
+assert.equal(dedupeStaffCards([base,{...register,staff:{...register.staff,official:false}}]).length,1);
+assert.equal(sameStaffName("José Molina","Yadier Molina"),false);
+assert.equal(sameStaffName("Yadier Molina","Yadier Benjamín Matta Molina"),true);
+const baja={...source,league:"LMB",label:"Baja de lista",title:"Cameron Scott Gann",description:"Da de baja a Cameron Scott Gann (D/D, P, Texas, EUA) de su lista de jugadores no nacidos en México.",people:[]};
+assert.equal(projectMovementCards([baja])[0].description,baja.description);assert.equal(projectMovementCards([baja])[0].title,baja.title);
+const rights={...baja,label:"Traspaso o derechos",transfer:{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"}};
+assert.deepEqual(projectMovementCards([rights])[0],rights);
+console.log("Shared card projection and staff deduplication: OK");

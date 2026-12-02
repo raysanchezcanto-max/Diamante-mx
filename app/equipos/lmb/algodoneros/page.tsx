@@ -1,5 +1,5 @@
-import MovementHistoryFilters from "@/components/MovementHistoryFilters";
-import { movementFilterGroups } from "@/lib/movementHistoryFilters";
+import ClubMovementTimeline from "@/components/ClubMovementTimeline";
+import {lmbMovementCards} from "@/lib/lmbMovementCards";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 
 import type { Metadata } from "next";
@@ -12,9 +12,6 @@ import OfficialStaffHistorySection from "@/components/OfficialStaffHistorySectio
 import OfficialPlayerAnnouncementSection from "@/components/OfficialPlayerAnnouncementSection";
 import { verifiedStaffNewsForClub } from "@/lib/verifiedStaffNewsCrosslink";
 import { verifiedLmbPlayerNewsForClub } from "@/lib/verifiedLmbPlayerAnnouncements";
-import MovementPeopleDetails from "@/components/MovementPeopleDetails";
-import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
-import { lmbMovementPlayerTitle } from "@/lib/lmbMovementPresentation";
 import { getAlgodonerosNews, getAlgodonerosRoster, getLmbClubVideos } from "@/lib/lmbClubContent";
 import ClubStatisticsProfile from "@/components/ClubStatisticsProfile";
 import { getClubSeasonStandings, getLatestClubSeasonStatistics, mexicoSeasonYear } from "@/lib/clubStatistics";
@@ -174,33 +171,7 @@ export default async function AlgodonerosProfile({searchParams}: PageProps) {
               </a>
             </div>
             {movementResult?.sourceStatus!=="connected"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
-            <MovementHistoryFilters items={(movementResult?.movements ?? movements).map((event, index) => ({date:event.date,label:event.type,search:[event.title,event.description,"otherClub" in event?event.otherClub:""].filter(Boolean).join(" "),groups:movementFilterGroups("LMB",event.type,"sourceKind" in event && event.sourceKind==="official-appointment"),card:
-                <article className="clubMovementItem" key={event.url + event.title + index}>
-                  <div className="clubMovementDate">
-                    <span>{new Intl.DateTimeFormat("es-MX", {
-                      day: "numeric", month: "long", year: "numeric",
-                      timeZone: "UTC",
-                    }).format(new Date(event.date + "T12:00:00Z"))}</span>
-                    <span className="clubMovementType">{event.type}</span>
-                  </div>
-                  <div className="clubMovementBody">
-                    <img src={logo} alt="" width={53} height={53} />
-                    <div style={{flex:1,minWidth:0}}>
-                      <MovementPeopleDetails league="LMB" title={lmbMovementPlayerTitle(event.title)} description={event.description} gemini={params?.estilo!=="original"} direction={"direction" in event && typeof event.direction==="string"?event.direction:undefined} staff={"sourceKind" in event && event.sourceKind==="official-appointment"}/>
-                      {"direction" in event && "otherClub" in event && event.direction && event.otherClub && (
-                        <div className="clubMovementDirection" data-direction={event.direction}>
-                          <span>{event.direction === "out" ? (params?.estilo!=="original"?"→ ":"")+"DERECHOS CEDIDOS A" : (params?.estilo!=="original"?"← ":"")+"DERECHOS RECIBIDOS DE"}</span>
-                          {params?.estilo!=="original"&&<MovementCounterpartLogo league="LMB" name={event.otherClub}/>}
-                          <strong>{event.otherClub}</strong>
-                        </div>
-                      )}
-                      <a href={event.url} target="_blank" rel="noopener noreferrer">
-                        Consultar comunicado de LMB ↗
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              }))}/>
+            <ClubMovementTimeline items={lmbMovementCards(movementResult?.movements ?? movements.map(item=>({...item,direction:"direction" in item?item.direction:undefined})),club.name,"algodoneros")} logo={logo} gemini={params?.estilo!=="original"}/>
 
           </section>
         ) : statisticsView ? (

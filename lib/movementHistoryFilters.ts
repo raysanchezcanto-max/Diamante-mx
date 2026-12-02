@@ -14,7 +14,7 @@ export function movementFilterGroups(league:"MLB"|"LMB"|"LMP",label:string,staff
  if(category.startsWith("cuerpo tecnico"))return ["staff"];
  if(player?.trim())return ["players"];
  // Use only existing displayed classifications, never infer a person or a transaction.
- if(/^(?:altas y bajas|activacion|alta de lista|alta y activacion|baja de lista|baja de plantilla|desactivacion de plantilla|lista de lesionados|academia de novatos|traspaso o derechos|contratacion|intercambio|agencia libre|seleccion de contrato|llamado al equipo|asignacion definitiva|liberacion registrada|incorporacion|anuncio del club regreso de jugador)(?:$| )/.test(category))return ["players"];
+ if(/^(?:altas y bajas|activacion|inactivacion|alta de lista|alta y activacion|baja de lista|baja de plantilla|desactivacion de plantilla|lista de lesionados|academia de novatos|traspaso o derechos|contratacion|intercambio|agencia libre|seleccion de contrato|llamado al equipo|asignacion definitiva|liberacion registrada|incorporacion|anuncio del club regreso de jugador)(?:$| )/.test(category))return ["players"];
  return ["unknown"];
 }
 export function filterMovementRows<T extends MovementFilterItem>(items:readonly T[],filter:MovementFilter):T[] {

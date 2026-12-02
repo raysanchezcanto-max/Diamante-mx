@@ -675,7 +675,7 @@ check(previewLmpMovements([{...jaguaresStaff[0],sourceKind:"official-appointment
   sourceUrl:"https://fake-lmp.example/nuevo-manager",person:"Erik Rodríguez",staffKind:"replacement"}]).length===0,
   "A fake LMP site cannot insert a manager into the official movement preview");
 check(read("lib/lmpClubDirectoryData.ts").includes('verifiedPersonnelEventsForClub("LMP",slug)') &&
-  read("components/LmpMovementTimeline.tsx").includes("staffEventLabel(item.staffKind!)") &&
+  read("components/LmpMovementTimeline.tsx").includes("staffEventLabel(event.kind)") &&
   read("components/LmpMovementTimeline.tsx").includes("Consultar anuncio oficial LMP"),
   "LMP staff events are separate from roster API and link the individual official article");
 
@@ -875,7 +875,7 @@ check(hasUnparsedRosterClauses("El club activa a Juan Pérez y otros jugadores."
 check(movementPeople("Trade",{league:"MLB",player:"A.J. Puk",label:"Contratación"})[0]?.name==="A.J. Puk","MLB structured name retains initials");
 for(const path of ["app/equipos/mlb/[id]/page.tsx","app/equipos/lmb/[slug]/page.tsx","app/equipos/lmb/algodoneros/page.tsx","components/LmpMovementTimeline.tsx"]){
  const source=read(path);
- check(!source.includes("<MovementHistoryStatus")&&source.includes("<MovementHistoryFilters items=")&&source.includes("<MovementPeopleDetails"),"Compact shared movement page: "+path);
+ check(!source.includes("<MovementHistoryStatus")&&source.includes("<ClubMovementTimeline")&&read("components/ClubMovementTimeline.tsx").includes("<MovementHistoryFilters items=")&&read("components/ClubMovementCard.tsx").includes("<MovementPeopleDetails"),"Compact shared movement page: "+path);
 }
 check(read("components/MovementPeopleDetails.tsx").includes("desglose parcial")&&!read("components/MovementPeopleDetails.tsx").includes("<MovementGeminiDetails"),"Single movement presentation with visible partial source");
 

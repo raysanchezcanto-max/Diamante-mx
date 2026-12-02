@@ -16,7 +16,7 @@ function check(yes, message) { assert.ok(yes, message); count++; }
 
 for (const [view, marker] of [
   ["resumen", "clubContentGrid"], ["estadisticas", "ClubStatisticsProfile"],
-  ["plantilla", "clubRosterGrid"], ["movimientos", "<MovementHistoryFilters items="],
+  ["plantilla", "clubRosterGrid"], ["movimientos", "<ClubMovementTimeline"],
   ["grandes-ligas", "MlbMexicanConnections"], ["historia", "MlbClubEditorialHistory"],
 ]) {
   check(page.includes(`view === "${view}"`) && page.includes(marker), `${view}: datos y estructura`);

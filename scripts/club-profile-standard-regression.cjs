@@ -138,9 +138,9 @@ for(const [description,type,title] of samples){
  const actual=describeLmpMovement(description);
  assert(actual.type===type&&actual.title===title,"LMP movement title/category regression: "+description);n++;
 }
-assert(movementComponent.includes("<MovementHistoryFilters items=")&&read("components/MovementHistoryFilters.tsx").includes('className="clubMovementsTimeline"'),"Shared LMP movement timeline must retain its layout inside the filter component");n++;
+assert(movementComponent.includes("<ClubMovementTimeline")&&read("components/ClubMovementTimeline.tsx").includes("<MovementHistoryFilters items=")&&read("components/MovementHistoryFilters.tsx").includes('className="clubMovementsTimeline"'),"Shared LMP movement timeline must retain its layout inside the filter component");n++;
 for(const label of ["clubMovementItem","clubMovementDate","clubMovementBody","describeLmpMovement"]){
- assert(movementComponent.includes(label),"Shared LMP movement design missing "+label);n++;
+ assert((movementComponent+read("components/ClubMovementCard.tsx")).includes(label),"Shared LMP movement design missing "+label);n++;
 }
 assert(read("components/LmpDirectoryClubProfile.tsx").includes("<LmpMovementTimeline"),"The nine directory profiles must use the shared timeline");n++;
 assert(movementComponent.includes("const title=(transfer?lmpTransferTitle(item.description):null)||presentation.title"),"LMP transfer headings must fall back to a verified player title");n++;

@@ -212,7 +212,7 @@ export default async function AlgodonerosLmpProfile({searchParams}:Props){
 
       {view==="movimientos"&&<section className={"clubMovementsContent"+(query.estilo!=="original"?" clubMovementsContent--gemini":"")}>
         <div className="clubSectionTitle"><div><span className="clubKicker">{COPY.movements.kicker("LMP")}</span><h2>{COPY.movements.title(name)}</h2></div><a href="https://www.lmp.mx/rosters/algodoneros" target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>
-        <LmpMovementTimeline movements={movements} logo={logo} sourceUrl="https://www.lmp.mx/rosters/algodoneros" gemini={query.estilo!=="original"}/>
+        <LmpMovementTimeline clubName={name} movements={movements} logo={logo} sourceUrl="https://www.lmp.mx/rosters/algodoneros" gemini={query.estilo!=="original"}/>
       </section>}
 
       {view==="grandes-ligas"&&<section className="clubBigLeagues clubDirectoryMlb" aria-labelledby="lmpGuasaveMlbTitle">

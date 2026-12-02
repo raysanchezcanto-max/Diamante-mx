@@ -17,7 +17,7 @@ function check(value, description) { assert.ok(value, description); checks++; }
 
 for (const [view, marker] of [
   ["resumen", "clubContentGrid"], ["estadisticas", "ClubStatisticsProfile"],
-  ["plantilla", "clubRosterGrid"], ["movimientos", "<MovementHistoryFilters items="],
+  ["plantilla", "clubRosterGrid"], ["movimientos", "<ClubMovementTimeline"],
   ["grandes-ligas", "MlbMexicanConnections"], ["historia", "MlbClubEditorialHistory"],
 ]) check(page.includes(`view === "${view}"`) && page.includes(marker), `Sección ${view} con fuente y estructura compartida`);
 

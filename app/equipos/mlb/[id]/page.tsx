@@ -1,5 +1,4 @@
-import MovementHistoryFilters from "@/components/MovementHistoryFilters";
-import { movementFilterGroups } from "@/lib/movementHistoryFilters";
+import ClubMovementTimeline from "@/components/ClubMovementTimeline";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStandings } from "@/lib/mlb";
@@ -20,8 +19,6 @@ import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 import { getMlbClubVerifiedVideos } from "@/lib/mlbClubVideos";
 import { mlbTransferPresentation } from "@/lib/movementTransferPresentation";
 import { findVerifiedMlbSigning, findVerifiedMlbWaiverClaim, findVerifiedMlbTrade, findVerifiedMlbRelease } from "@/lib/mlbNewsMovements";
-import MovementPeopleDetails from "@/components/MovementPeopleDetails";
-import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
 
 export const revalidate = 1800;
 type PageProps = {
@@ -355,31 +352,11 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
             Consultar movimientos MLB ↗</a>
         </div>
         {transactions?.sourceStatus==="unavailable"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
-        {transactions?.items.length ? <MovementHistoryFilters items={transactions.items.map(item => {const transfer=mlbTransferPresentation(item.label,item.description);const label=item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label;return {date:item.date,label,search:[item.player,item.description,item.tradeCounterpart,transfer?.otherClub].filter(Boolean).join(" "),groups:movementFilterGroups("MLB",label,false,item.player),card:<article className="clubMovementItem" key={item.key}>
-            <div className="clubMovementDate">
-              <span>{dateLabel(item.date + "T12:00:00Z")}</span>
-              <span className="clubMovementType">{item.isConfirmedRelease ? "LIBERACIÓN REGISTRADA" : item.label}</span>
-            </div>
-            <div className="clubMovementBody">
-              {logo && <img src={logo} alt="" width={53} height={53}/>}
-              <div style={{flex:1,minWidth:0}}>
-                <MovementPeopleDetails league="MLB" description={item.description || item.label} title={movementPlayerTitle(item.player,item.description||"")} gemini={q?.estilo!=="original"} player={item.player} label={label} direction={item.tradeDirection}/>
-                {item.tradeDirection ? <div className="clubMovementDirection">
-                  <span>{item.tradeDirection === "received" ? "RECIBIDO EN INTERCAMBIO" : "CEDIDO EN INTERCAMBIO"}</span>
-                  {item.tradeCounterpart && <>
-                    {q?.estilo !== "original" && <MovementCounterpartLogo league="MLB" name={item.tradeCounterpart}/>}
-                    <strong>{item.tradeCounterpart}</strong>
-                  </>}
-                </div> : transfer && <div className="clubMovementDirection">
-                  <span>{transfer.label}</span>
-                  {q?.estilo !== "original" && <MovementCounterpartLogo league="MLB" name={transfer.otherClub}/>}
-                  <strong>{transfer.otherClub}</strong>
-                </div>}
-                <a href={official + "/roster/transactions"} target="_blank"
-                  rel="noopener noreferrer">Consultar fuente oficial MLB ↗</a>
-              </div>
-            </div>
-          </article>}})}/> : <div className="clubDirectoryNotice">
+        {transactions?.items.length ? <ClubMovementTimeline logo={logo} gemini={q?.estilo!=="original"} items={transactions.items.map(item=>{
+ const transfer=mlbTransferPresentation(item.label,item.description);
+ const rights=item.tradeDirection||transfer||/^(Intercambio|Traspaso)$/i.test(item.label)?{direction:item.tradeDirection??undefined,otherClub:item.tradeCounterpart??transfer?.otherClub,heading:item.tradeDirection==="received"?"RECIBIDO EN INTERCAMBIO":item.tradeDirection==="sent"?"CEDIDO EN INTERCAMBIO":transfer?.label??""}:undefined;
+ return {key:item.key,league:"MLB",club:club.name,date:item.date,label:item.isConfirmedRelease?"LIBERACIÓN REGISTRADA":item.label,title:movementPlayerTitle(item.player,item.description||""),description:item.description||item.label,player:item.player,transfer:rights,links:[{url:official+"/roster/transactions",text:"Consultar registro oficial MLB"}]};
+ })}/> : <div className="clubDirectoryNotice">
           <h3>{COPY.movements.noneTitle}</h3>
           <p>Una consulta vacía no demuestra que no hayan existido movimientos.</p>
           <a href={official + "/roster/transactions"} target="_blank" rel="noopener noreferrer">

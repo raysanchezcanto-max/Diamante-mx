@@ -1,5 +1,5 @@
-import MovementHistoryFilters from "@/components/MovementHistoryFilters";
-import { movementFilterGroups } from "@/lib/movementHistoryFilters";
+import ClubMovementTimeline from "@/components/ClubMovementTimeline";
+import {lmbMovementCards} from "@/lib/lmbMovementCards";
 import { CLUB_PROFILE_COPY as COPY } from "@/lib/clubProfileCopy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -16,9 +16,6 @@ import OfficialPlayerAnnouncementSection from "@/components/OfficialPlayerAnnoun
 import { verifiedStaffNewsForClub } from "@/lib/verifiedStaffNewsCrosslink";
 import { verifiedLmbPlayerNewsForClub } from "@/lib/verifiedLmbPlayerAnnouncements";
 import { verifiedTransferNewsForClub, verifiedTransferNewsForMovement } from "@/lib/verifiedLmbTransferNews";
-import MovementPeopleDetails from "@/components/MovementPeopleDetails";
-import MovementCounterpartLogo from "@/components/MovementCounterpartLogo";
-import { lmbMovementPlayerTitle } from "@/lib/lmbMovementPresentation";
 import LmbToMlbClubProfile from "@/components/LmbToMlbClubProfile";
 import { lmbClubChampionships } from "@/lib/lmbClubHistory";
 import LmbClubEditorialHistory from "@/components/LmbClubEditorialHistory";
@@ -333,23 +330,7 @@ export default async function LmbClubProfile({params,searchParams}:PageProps){
             </div>
             {movements?.sourceStatus==="fallback"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
             {movements?.movements.length?(
-              <MovementHistoryFilters items={movements.movements.map((item,i)=>({date:item.date,label:item.type,search:[item.title,item.description,item.otherClub].filter(Boolean).join(" "),groups:movementFilterGroups("LMB",item.type,item.sourceKind==="official-appointment"),card:
-                  <article className="clubMovementItem" key={item.url+item.description+i}>
-                    <div className="clubMovementDate"><span>{formatDate(item.date)}</span><span className="clubMovementType">{item.type}</span></div>
-                    <div className="clubMovementBody">
-                      {logo&&<img src={logo} alt="" width={53} height={53}/>}
-                      <div style={{flex:1,minWidth:0}}><MovementPeopleDetails league="LMB" title={lmbMovementPlayerTitle(item.title)} description={item.description} gemini={q?.estilo!=="original"} direction={item.exchange?undefined:item.direction} staff={item.sourceKind==="official-appointment"}/>
-                        {item.direction && item.otherClub && (
-                          <div className="clubMovementDirection" data-direction={item.exchange?undefined:item.direction}>
-                            <span>{item.exchange?"INTERCAMBIO DE DERECHOS CON":item.direction === "out" ? (q?.estilo!=="original"?"→ ":"")+"DERECHOS CEDIDOS A" : (q?.estilo!=="original"?"← ":"")+"DERECHOS RECIBIDOS DE"}</span>
-                            {q?.estilo!=="original"&&<MovementCounterpartLogo league="LMB" name={item.otherClub}/>}
-                            <strong>{item.otherClub}</strong>
-                          </div>
-                        )}
-                        <a href={item.url} target="_blank" rel="noopener noreferrer">Consultar comunicado LMB ↗</a>{verifiedTransferNewsForMovement(club.slug,item)&&<a href={verifiedTransferNewsForMovement(club.slug,item)!} target="_blank" rel="noopener noreferrer">Noticia relacionada ↗</a>}</div>
-                    </div>
-                  </article>
-                }))}/>
+              <ClubMovementTimeline items={lmbMovementCards(movements.movements,club.name,club.slug)} logo={logo} gemini={q?.estilo!=="original"}/>
             ):<div className="clubDirectoryNotice"><h3>{COPY.movements.noneTitle}</h3>
               <p>Esto no significa que no hayan existido operaciones. El historial publicado por LMB puede ser parcial.</p>
               <a href="https://lmb.com.mx/movimientos" target="_blank" rel="noopener noreferrer">Ver movimientos LMB ↗</a></div>}
