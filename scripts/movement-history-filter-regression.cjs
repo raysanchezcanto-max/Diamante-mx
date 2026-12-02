@@ -60,7 +60,7 @@ assert.equal(sameStaffName("José Molina","Yadier Molina"),false);
 assert.equal(sameStaffName("Yadier Molina","Yadier Benjamín Matta Molina"),true);
 const baja={...source,league:"LMB",label:"Baja de lista",title:"Cameron Scott Gann",description:"Da de baja a Cameron Scott Gann (D/D, P, Texas, EUA) de su lista de jugadores no nacidos en México.",people:[]};
 assert.equal(projectMovementCards([baja])[0].description,baja.description);assert.equal(projectMovementCards([baja])[0].title,baja.title);
-const rights={...baja,label:"Traspaso o derechos",transfer:{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"}};
+const rights={...baja,label:"Traspaso o derechos",description:"El club Acereros de Monclova cede de manera definitiva los derechos de Andretty Cordero Medina al club Leones de Yucatán.",transfer:{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"}};
 assert.deepEqual(projectMovementCards([rights])[0].transfer,rights.transfer);
 assert.deepEqual(projectMovementCards([rights])[0].typeIds,["trade"]);
 console.log("Shared card projection and staff deduplication: OK");
