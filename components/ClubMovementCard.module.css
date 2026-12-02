@@ -1,9 +1,9 @@
 .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;max-width:100%}
 .badges :global(.clubMovementType){text-transform:none;white-space:normal}
 .statement{min-width:0;width:100%;max-width:88ch}
-.statement p,.statement:global(.movementPeopleDetails) p{font-size:15px;line-height:1.75;max-width:none;white-space:pre-wrap;overflow-wrap:anywhere;color:#c6d5cb}
+:global(.clubMovementBody) .statement:global(.movementPeopleDetails) > p{font-size:15px;line-height:1.75;max-width:none;white-space:pre-wrap;overflow-wrap:anywhere;color:#c6d5cb}
 .statement strong{color:#f3f6ee;font-weight:750}
 .source{gap:5px}
 .source::before,.source::after{content:none!important;display:none!important}
 .arrow{font-family:Arial,sans-serif;font-variant-emoji:text;color:inherit;line-height:1}
-@media(max-width:600px){.badges{justify-content:flex-start}.statement p,.statement:global(.movementPeopleDetails) p{font-size:15px}}
+@media(max-width:600px){.badges{justify-content:flex-start}:global(.clubMovementBody) .statement:global(.movementPeopleDetails) > p{font-size:15px}}

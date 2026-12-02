@@ -2,7 +2,7 @@
 export type League="MLB"|"LMB"|"LMP";
 export type PersonRow={name:string;role:string;action:string;group:"Jugadores"|"Cuerpo técnico"};
 export type StaffIdentity={name:string;role:string;action:string;source:"announcement"|"register";official:boolean};
-export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string;typeIds?:string[];badges?:string[]};
+export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string;typeIds?:string[];badges?:string[];nameAliases?:string[]};
 const norm=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const words=(s:string)=>norm(s).split(" ").filter(Boolean);
 const unique=(xs:string[])=>[...new Set(xs.filter(Boolean))];
@@ -55,7 +55,7 @@ export function dedupeStaffCards(rows:CardData[]):CardData[]{
   const chosen=announcement??first;
   const name=g.map(x=>x.staff!.name).sort((a,b)=>words(b).length-words(a).length||b.length-a.length)[0];
   const links=g.flatMap(x=>x.links).filter((link,i,all)=>all.findIndex(other=>other.url===link.url)===i);
-  out.push({...chosen,key:first.key,date:first.date,title:name,staff:{...chosen.staff!,name},links,registrationDate:announcement&&register?register.date:undefined});
+  out.push({...chosen,key:first.key,date:first.date,title:name,staff:{...chosen.staff!,name},nameAliases:unique(g.map(x=>x.staff!.name)),links,registrationDate:announcement&&register?register.date:undefined});
  }
  return out.sort((a,b)=>b.date.localeCompare(a.date));
 }
@@ -72,7 +72,17 @@ export function classifyMovementCard(row:CardData):MovementType[]{
  const catalog=movementCatalog[row.league], ids=new Set<string>();
  const add=(id:string)=>{if(catalog.some(x=>x.id===id))ids.add(id);};
  const original=norm(row.label);
- if(row.transfer){add("trade");}
+ if(row.transfer){
+  add("trade");
+  // A single rights bulletin may also explicitly activate a player.
+  if(row.league!=="MLB"){
+   const raw=norm(row.description);
+   if(/\b(?:lo activa|los activa|la activa|las activa|activa a|activa al|activando a|activando al)\b/.test(raw))add("activation");
+   if(/\b(?:lo desactiva|lo inactiva|desactiva a|desactiva al|inactiva a|inactiva al|desactivando a|inactivando a)\b/.test(raw))add("inactivation");
+   if(/\bda(?:n|mos)? de alta\b/.test(raw))add(row.league==="LMB"?"list-add":"activation");
+   if(/\bda(?:n|mos)? de baja\b/.test(raw))add(row.league==="LMB"?"list-remove":"roster-removal");
+  }
+ }
  else if(row.staff){add("staff");}
  else if(row.league==="MLB"){
   const exact=catalog.find(x=>norm(x.label)===original);add(exact?.id??"roster-update");
@@ -105,7 +115,6 @@ export function classifyMovementCard(row:CardData):MovementType[]{
    if(alta&&!mixedStaff)add("activation");
    if(baja&&!mixedStaff)add("roster-removal");
    if(original==="baja de plantilla"&&!inactive&&!mixedStaff)add("roster-removal");
-   if(original==="altas y bajas"&&!mixedStaff&&!baja){add("activation");add("inactivation");}
   }
   if(active||playerPeople.some(x=>x.action==="Activación")&&row.league==="LMP")add("activation");
   if(inactive||playerPeople.some(x=>x.action==="Inactivación"))add("inactivation");
@@ -126,14 +135,14 @@ export function movementTextParts(description:string,names:readonly string[]):{t
  const candidates=unique(names.map(x=>x.trim())).filter(x=>x.length>1&&description.includes(x)).sort((a,b)=>b.length-a.length);
  if(!candidates.length)return [{text:description,bold:false}];
  const escaped=candidates.map(x=>x.replace(/[.*+?^{}$()|[\]\\]/g,"\\$&"));
- const re=new RegExp("(?<![\\p{L}\\p{N}])(?:"+escaped.join("|")+")(?![\\p{L}\\p{N}])","gu");
+ const re=new RegExp("(?<![\\p{L}\\p{N}'’\\-])(?:"+escaped.join("|")+")(?![\\p{L}\\p{N}'’\\-])","gu");
  const parts:{text:string;bold:boolean}[]=[];let last=0;
  for(const m of description.matchAll(re)){const start=m.index!;if(start>last)parts.push({text:description.slice(last,start),bold:false});parts.push({text:m[0],bold:true});last=start+m[0].length;}
  if(last<description.length)parts.push({text:description.slice(last),bold:false});
  return parts;
 }
 export function movementNames(row:CardData):string[]{
- const names=[row.player??"",row.staff?.name??"",...(row.people??[]).map(x=>x.name)];
+ const names=[row.player??"",row.staff?.name??"",...(row.nameAliases??[]),...(row.people??[]).map(x=>x.name)];
  if(row.title&&/^[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*(?:\s+[A-ZÁÉÍÓÚÜÑ][\p{L}.'’\-]*){1,5}$/u.test(row.title)&&!/\b(?:Club|Equipo|Liga|Temporada|Plantilla|Roster|Derechos|Lista|Alta|Baja)\b/.test(row.title))names.push(row.title);
  return unique(names);
 }

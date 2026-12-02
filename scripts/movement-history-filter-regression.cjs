@@ -106,3 +106,9 @@ assert.equal(movementTextParts("Juan Pérez",["Juan Perez"]).some(x=>x.bold),fal
 assert.ok(movementDescription({...source,description:""}).includes("Francisco Lugo"));
 assert.equal(new Set(movementCatalog.MLB.map(x=>x.id)).size,movementCatalog.MLB.length);
 console.log("Fixed league catalogs, unmodified multi-type notices and exact highlighting: OK");
+
+const {movementNames}=require("../lib/movementCardPresentation.ts");
+assert.ok(movementNames(combined[0]).includes("Yadier Molina"));
+assert.equal(movementTextParts("Juan Pérez-López",["Juan Pérez"]).some(x=>x.bold),false);
+assert.deepEqual(classifyMovementCard({...source,label:"Altas y bajas",description:"Naranjeros inactiva a Juan Pérez, quien podrá ser activado a partir del día 3.",people:[]}).map(x=>x.id),["inactivation"]);
+assert.deepEqual(classifyMovementCard({...rights,description:"El club Acereros de Monclova cede de manera definitiva los derechos de Balbino Rafael Fuenmayor Piña al club Bravos de León, equipo que lo activa en la plantilla."}).map(x=>x.id),["activation","trade"]);
