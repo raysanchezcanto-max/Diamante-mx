@@ -138,7 +138,8 @@ for(const [description,type,title] of samples){
  const actual=describeLmpMovement(description);
  assert(actual.type===type&&actual.title===title,"LMP movement title/category regression: "+description);n++;
 }
-for(const label of ["clubMovementsTimeline","clubMovementItem","clubMovementDate","clubMovementBody","describeLmpMovement"]){
+assert(movementComponent.includes("<MovementHistoryFilters items=")&&read("components/MovementHistoryFilters.tsx").includes('className="clubMovementsTimeline"'),"Shared LMP movement timeline must retain its layout inside the filter component");n++;
+for(const label of ["clubMovementItem","clubMovementDate","clubMovementBody","describeLmpMovement"]){
  assert(movementComponent.includes(label),"Shared LMP movement design missing "+label);n++;
 }
 assert(read("components/LmpDirectoryClubProfile.tsx").includes("<LmpMovementTimeline"),"The nine directory profiles must use the shared timeline");n++;
