@@ -193,3 +193,54 @@ export function recoverLmbLoanRecall(
   };
 }
 
+/** A bulletin containing one explicit loan and one explicit definitive transfer.
+ * Both clauses must resolve independently to the same counterpart and direction.
+ * A malformed archived counterpart is recoverable only when it is the exact
+ * greedy-capture fragment of this statement, never an unrelated valid club.
+ */
+export function recoverLmbMixedLoanRights(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const statement=item.description.trim();
+  const clauses=statement.split(/\.\s+(?=(?:(?:Asimismo|Además),\s+)?El club\s)/iu);
+  if(clauses.length!==2)return undefined;
+  const clean={type:item.type,url:item.url};
+  const parts=clauses.map(description=>{
+    const record={...clean,description};
+    const loan=recoverLmbSeasonLoan(record,slug,resolveClub);
+    if(loan)return {kind:"loan" as const,...loan};
+    // Definitive parser accepts explicit positions; exclude activation suffix
+    // in this bounded two-operation format to avoid merging additional actions.
+    if(/,\s+equipo que lo activa en la plantilla/i.test(description))return undefined;
+    const rights=recoverLmbDefinitiveRights(record,slug,resolveClub);
+    return rights?{kind:"rights" as const,...rights}:undefined;
+  });
+  const [first,second]=parts;
+  if(!first||!second||first.kind===second.kind||
+    first.transfer.direction!==second.transfer.direction||
+    resolveClub(first.transfer.otherClub)?.slug!==resolveClub(second.transfer.otherClub)?.slug)return undefined;
+  const direction=first.transfer.direction;
+  const otherClub=first.transfer.otherClub;
+  if(item.direction&&item.direction!==direction)return undefined;
+  if(item.otherClub){
+    const stored=resolveClub(item.otherClub);
+    if(stored){
+      if(stored.slug!==resolveClub(otherClub)?.slug)return undefined;
+    }else{
+      // Known parser artifact: from the initial "El club" to the subject
+      // immediately preceding "cede de manera definitiva los derechos de".
+      const artifact=statement.match(/^(?:(?:Asimismo|Además),\s+)?El club\s+(.+?)\s+cede de manera definitiva los derechos de\s/iu)?.[1];
+      if(first.kind!=="loan"||second.kind!=="rights"||!artifact||
+        item.otherClub.trim()!==artifact.trim())return undefined;
+    }
+  }
+  const rows=[...first.rows,...second.rows];
+  if(rows.length!==2||new Set(rows.map(row=>row.name.normalize("NFC").toLowerCase())).size!==2)return undefined;
+  return {transfer:{direction,otherClub,heading:direction==="in"?"MOVIMIENTOS RECIBIDOS DE":"MOVIMIENTOS CEDIDOS A"},rows};
+}
+
