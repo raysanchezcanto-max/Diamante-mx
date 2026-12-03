@@ -275,7 +275,7 @@ export function recoverLmbStaffRights(
 
 /** Match full transaction words, never "procedente"/"procedencia". */
 export function hasLmbTransferSignal(text:string):boolean {
-  return /\b(?:ced(?:e|en|er|er[aá]n?|i[oó]|ieron|ido|ida|idos|idas|iendo)|cesi[oó]n|derechos|pr[eé]stamos?)\b/i.test(text);
+  return /(?<![\p{L}\p{M}\p{N}_])(?:ced(?:e|en|er|er[aá]n?|i[oó]|ieron|ido|ida|idos|idas|iendo)|cesi[oó]n|derechos|pr[eé]stamos?)(?![\p{L}\p{M}\p{N}_])/iu.test(text);
 }
 
 /** Correct only the proven historical false-positive pattern in presentation.
