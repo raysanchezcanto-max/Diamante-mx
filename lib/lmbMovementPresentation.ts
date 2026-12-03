@@ -244,3 +244,32 @@ export function recoverLmbMixedLoanRights(
   return {transfer:{direction,otherClub,heading:direction==="in"?"MOVIMIENTOS RECIBIDOS DE":"MOVIMIENTOS CEDIDOS A"},rows};
 }
 
+/** Explicit definitive rights over a member of the coaching staff.
+ * This is a transfer, not an appointment or a player roster transaction.
+ */
+export function recoverLmbStaffRights(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos|Cuerpo técnico)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const match=item.description.trim().match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+cede de manera definitiva los derechos (?:del|de la)\s+(entrenador(?:a)?|coach|m[aá]nager)\s+([^,;().]+?)\s+al club\s+([^,.;()]+?)\.?$/iu);
+  if(!match)return undefined;
+  const [,fromText,role,nameText,toText]=match;
+  const from=resolveClub(fromText.trim()),to=resolveClub(toText.trim());
+  if(!from||!to||from.slug===to.slug||(slug!==from.slug&&slug!==to.slug))return undefined;
+  const direction=slug===from.slug?"out" as const:"in" as const;
+  const otherClub=direction==="out"?toText.trim():fromText.trim();
+  if(item.direction&&item.direction!==direction)return undefined;
+  if(item.otherClub&&resolveClub(item.otherClub)?.slug!==(direction==="out"?to.slug:from.slug))return undefined;
+  const name=nameText.trim();
+  if(!/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)||
+    /\b(?:Club|Equipo|Liga|Entrenador|Coach|Manager|Mánager|Derechos|Jugadores|Otros)\b/iu.test(name)||resolveClub(name))return undefined;
+  return {
+    transfer:{direction,otherClub,heading:direction==="out"?"DERECHOS CEDIDOS A":"DERECHOS RECIBIDOS DE"},
+    rows:[{name,role:role.toLowerCase(),action:direction==="out"?"Derechos cedidos":"Derechos recibidos",group:"Cuerpo técnico" as const}],
+  };
+}
+

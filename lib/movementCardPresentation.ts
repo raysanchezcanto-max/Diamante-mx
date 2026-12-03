@@ -74,6 +74,8 @@ export function classifyMovementCard(row:CardData):MovementType[]{
  const original=norm(row.label);
  if(row.transfer){
   add("trade");
+  // A verified LMB staff rights row is both a transfer and a coaching-staff operation.
+  if(row.league==="LMB"&&original==="cuerpo tecnico"&&row.transferRows?.some(person=>person.group==="Cuerpo técnico"))add("staff");
   // A single rights bulletin may also explicitly activate a player.
   if(row.league!=="MLB"){
    const raw=norm(row.description);
