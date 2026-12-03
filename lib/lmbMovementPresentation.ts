@@ -162,3 +162,34 @@ export function recoverLmbSeasonLoan(
   };
 }
 
+/** Explicit recall of a loaned player. Movement direction is the player's return,
+ * not a permanent transfer of rights. Require both named clubs and full clause.
+ */
+export function recoverLmbLoanRecall(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const match=item.description.trim().match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+hace válido el rellamado de\s+([1-9]\d{0,2})\s+horas por el jugador\s+([^,;()]+?)\s*(?:#\d+\s*)?\(([^()]+)\)\s+que estaba (?:en )?préstamo con el club\s+([^,.;()]+?)\.?$/iu);
+  if(!match)return undefined;
+  const [,returnText,,nameText,details,loanText]=match;
+  const returning=resolveClub(returnText.trim()),loan=resolveClub(loanText.trim());
+  if(!returning||!loan||returning.slug===loan.slug||(slug!==returning.slug&&slug!==loan.slug))return undefined;
+  const direction=slug===returning.slug?"in" as const:"out" as const;
+  const otherClub=direction==="in"?loanText.trim():returnText.trim();
+  if(item.direction&&item.direction!==direction)return undefined;
+  if(item.otherClub&&resolveClub(item.otherClub)?.slug!==(direction==="in"?loan.slug:returning.slug))return undefined;
+  const name=nameText.trim().replace(/\s+#\d+$/u,"");
+  const role=details.split(",")[1]?.trim()??"";
+  if(!/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)||
+    /\b(?:Club|Equipo|Liga|Entrenador|Coach|Manager|Mánager|Derechos|Jugadores|Otros)\b/iu.test(name)||
+    resolveClub(name)||!/^(?:P|C|IF|OF|OF-IF|IF-OF|jugador de cuadro|jardinero|receptor|lanzador(?: derecho| zurdo)?)$/i.test(role))return undefined;
+  return {
+    transfer:{direction,otherClub,heading:direction==="out"?"RELLAMADO POR":"RELLAMADO DESDE"},
+    rows:[{name,role,action:direction==="out"?"Cedido de vuelta por rellamado":"Recibido por rellamado",group:"Jugadores" as const}],
+  };
+}
+
