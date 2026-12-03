@@ -48,3 +48,57 @@ export function recoverLmbDefinitiveRights(
   };
 }
 
+/** Display-only recovery for explicit lists of two or more people in a definitive rights bulletin.
+ * The receiver-first format has no positions: leave them blank. For the sender-first
+ * format, every individual must have a recognized playing position in parentheses.
+ * Existing metadata must agree with the explicit origin/destination, and exchanges are excluded.
+ */
+export function recoverLmbMultipleRights(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const raw=item.description.trim();
+  const receiver=raw.match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+recibe los derechos de manera definitiva de\s+([^();.]+?)\s+procedentes del club\s+([^,.;()]+?)\.?$/iu);
+  const sender=receiver?null:raw.match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+cede (?:los derechos )?de manera definitiva los derechos de\s+(.+?)\s+al club\s+([^,.;()]+?)\.?$/iu);
+  if(!receiver&&!sender)return undefined;
+  const fromText=(receiver?receiver[3]:sender![1]).trim(),toText=(receiver?receiver[1]:sender![3]).trim();
+  const from=resolveClub(fromText),to=resolveClub(toText);
+  if(!from||!to||from.slug===to.slug||(slug!==from.slug&&slug!==to.slug))return undefined;
+  const direction=slug===from.slug?"out" as const:"in" as const;
+  const otherClub=direction==="out"?toText:fromText;
+  if(item.direction&&item.direction!==direction)return undefined;
+  if(item.otherClub&&resolveClub(item.otherClub)?.slug!==(direction==="out"?to.slug:from.slug))return undefined;
+  const list=(receiver?receiver[2]:sender![2]).trim();
+  const names:{name:string;role:string}[]=[];
+  const validName=(name:string)=>/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name);
+  if(receiver){
+    // No roles or team names are inferred from the receiver-first list.
+    for(const name of list.split(/\s*,\s*|\s+y\s+/u).map(x=>x.trim())){
+      if(!validName(name))return undefined;
+      names.push({name,role:""});
+    }
+  }else{
+    // Consume every entry including its parenthetical metadata. Commas inside details are not separators.
+    const segments=[...list.matchAll(/(?:^|,\s*(?:y\s+)?|\s+y\s+)([^,;()]+?)\s*(?:#\d+\s*)?\(([^()]+)\)/gu)];
+    let offset=0;
+    for(const m of segments){
+      if(m.index!==offset)return undefined;
+      offset=m.index!+m[0].length;
+      const name=m[1].trim().replace(/\s+#\d+$/u,"");
+      const role=m[2].split(",")[1]?.trim()??"";
+      if(!validName(name)||!/^(?:P|C|IF|OF|OF-IF|IF-OF|jugador de cuadro|jardinero|receptor|lanzador(?: derecho| zurdo)?)$/i.test(role))return undefined;
+      names.push({name,role});
+    }
+    if(offset!==list.length)return undefined;
+  }
+  if(names.length<2||new Set(names.map(x=>x.name)).size!==names.length)return undefined;
+  return {
+    transfer:{direction,otherClub,heading:direction==="out"?"DERECHOS CEDIDOS A":"DERECHOS RECIBIDOS DE"},
+    rows:names.map(person=>({...person,action:direction==="out"?"Derechos cedidos":"Derechos recibidos",group:"Jugadores" as const})),
+  };
+}
+

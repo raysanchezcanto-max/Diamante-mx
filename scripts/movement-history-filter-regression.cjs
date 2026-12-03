@@ -160,3 +160,37 @@ console.log("Shared trade statement order, full text and structured player rows:
  assert.ok(lmbAdapter.includes("recoverLmbDefinitiveRights(item,slug,findLmbClubByName)"));
  assert.ok(lmbAdapter.includes("transferRows:recovered?.rows"));
  console.log("LMB definitive rights metadata recovery: OK");
+ 
+// Multiple definitive rights: real, immutable archived bulletin fixtures.
+const {recoverLmbMultipleRights}=require("../lib/lmbMovementPresentation.ts");
+const twoRights={"type":"Traspaso o derechos","date":"2025-10-10","description":"El club Rieleros de Aguascalientes recibe los derechos de manera definitiva de Víctor Arano y Fernando Villalobos procedentes del club Diablos Rojos del México.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-10-de-octubre-de-2025"};
+const pirateRights={"type":"Traspaso o derechos","date":"2026-11-20","description":"Asimismo, el club Piratas de Campeche cede de manera definitiva los derechos de Andrew Patrick Stevenson (Z/Z, jardinero, Louisiana, EUA) y Joseph Bryan Record (D/D, P, California, EUA) al club Algodoneros de Unión Laguna.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-20-de-noviembre-de-2026","direction":"out","otherClub":"Algodoneros de Unión Laguna"};
+const threeRights={"type":"Traspaso o derechos","date":"2026-10-06","description":"Asimismo, el club Caliente de Durango cede de manera definitiva los derechos de Aaron Lee Brooks (D/D, P, California, EUA), James Ryan Nelson (D/D, jugador de cuadro, Florida, EUA) y Manuel Alejandro Urías (D/D, receptor, Los Mochis, Sinaloa) al club Leones de Yucatán.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-6-de-octubre-de-2026","direction":"in","otherClub":"Caliente de Durango"};
+const multi=(item,slug)=>recoverLmbMultipleRights(item,slug,findLmbClubByName);
+const diabloResult=multi(twoRights,"diablos-rojos");
+assert.deepEqual(diabloResult.transfer,{direction:"out",otherClub:"Rieleros de Aguascalientes",heading:"DERECHOS CEDIDOS A"});
+assert.deepEqual(diabloResult.rows,[{name:"Víctor Arano",role:"",action:"Derechos cedidos",group:"Jugadores"},{name:"Fernando Villalobos",role:"",action:"Derechos cedidos",group:"Jugadores"}]);
+assert.deepEqual(multi(twoRights,"rieleros").rows.map(x=>x.action),["Derechos recibidos","Derechos recibidos"]);
+assert.equal(multi(twoRights,"leones"),undefined);
+assert.equal(multi({...twoRights,direction:"in"},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,otherClub:"Bravos de León"},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,exchange:true},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,url:"https://example.com/boletin"},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,description:twoRights.description.replace("Fernando Villalobos","otros jugadores")},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,description:twoRights.description.replace("Fernando Villalobos","Víctor Arano")},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,description:twoRights.description.replace("recibe los derechos","no recibe los derechos")},"diablos-rojos"),undefined);
+assert.equal(multi({...twoRights,description:twoRights.description.replace("Fernando Villalobos","el entrenador Fernando Villalobos")},"diablos-rojos"),undefined);
+assert.equal(multi(balbino,"bravos"),undefined);
+assert.deepEqual(multi(pirateRights,"piratas").rows.map(x=>[x.name,x.role,x.action]),[["Andrew Patrick Stevenson","jardinero","Derechos cedidos"],["Joseph Bryan Record","P","Derechos cedidos"]]);
+assert.equal(multi(pirateRights,"algodoneros"),undefined); // structured direction belongs to Piratas
+assert.deepEqual(multi({...pirateRights,direction:"in",otherClub:"Piratas de Campeche"},"algodoneros").rows.map(x=>x.action),["Derechos recibidos","Derechos recibidos"]);
+assert.equal(multi({...pirateRights,description:pirateRights.description.replace("(D/D, P, California, EUA)","(entrenador)")},"piratas"),undefined);
+assert.equal(multi({...pirateRights,description:pirateRights.description.replace(" y Joseph"," y otros jugadores y Joseph")},"piratas"),undefined);
+assert.deepEqual(multi(threeRights,"leones").rows.map(x=>x.name),["Aaron Lee Brooks","James Ryan Nelson","Manuel Alejandro Urías"]);
+const multiCard={...rights,description:twoRights.description,transfer:diabloResult.transfer,people:diabloResult.rows,transferRows:diabloResult.rows};
+assert.equal(projectMovementCards([multiCard]).length,1);
+assert.deepEqual(projectMovementCards([multiCard])[0].typeIds,["trade"]);
+assert.equal(movementTextParts(twoRights.description,diabloResult.rows.map(x=>x.name)).filter(x=>x.bold).length,2);
+assert.equal(movementDescription(multiCard),twoRights.description);
+assert.ok(lmbAdapter.includes("recoverLmbMultipleRights(item,slug,findLmbClubByName)"));
+console.log("LMB multiple definitive rights recovery: OK");
