@@ -2,7 +2,7 @@ import type {ClubMovement} from "./lmbMovements";
 import type {CardData} from "./movementCardPresentation";
 import {staffRole,staffAction,verifiedStaffAction} from "./movementCardPresentation";
 import {movementPeople,hasUnparsedRosterClauses} from "./movementPeople";
-import {lmbMovementPlayerTitle,recoverLmbDefinitiveRights,recoverLmbMultipleRights,recoverLmbAbbreviatedRights,recoverLmbSeasonLoan,recoverLmbLoanRecall,recoverLmbMixedLoanRights,recoverLmbStaffRights,recoverLmbInjuredListLabel} from "./lmbMovementPresentation";
+import {lmbMovementPlayerTitle,recoverLmbDefinitiveRights,recoverLmbMultipleRights,recoverLmbAbbreviatedRights,recoverLmbSeasonLoan,recoverLmbLoanRecall,recoverLmbMixedLoanRights,recoverLmbStaffRights,recoverLmbInjuredListLabel,recoverLmbRemainingRights} from "./lmbMovementPresentation";
 import {findLmbClubByName,getLmbClub} from "./lmbClubs";
 import {verifiedPersonnelEventsForClub} from "./verifiedPersonnelEvents";
 import {verifiedTransferNewsForMovement} from "./verifiedLmbTransferNews";
@@ -14,7 +14,7 @@ export function lmbMovementCards(items:readonly ClubMovement[],club:string,slug:
   const register=/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-/.test(item.url);
   const isStaff=Boolean(announcement)||item.sourceKind==="official-appointment"||/^Cuerpo técnico/i.test(item.type);
   const staffTransfer=recoverLmbStaffRights(item,slug,findLmbClubByName);
-  const recovered=staffTransfer??(!isStaff?(recoverLmbDefinitiveRights(item,slug,findLmbClubByName)??recoverLmbMultipleRights(item,slug,findLmbClubByName)??recoverLmbAbbreviatedRights(item,slug,findLmbClubByName,getLmbClub)??recoverLmbSeasonLoan(item,slug,findLmbClubByName)??recoverLmbLoanRecall(item,slug,findLmbClubByName)??recoverLmbMixedLoanRights(item,slug,findLmbClubByName)):undefined);
+  const recovered=staffTransfer??(!isStaff?(recoverLmbDefinitiveRights(item,slug,findLmbClubByName)??recoverLmbMultipleRights(item,slug,findLmbClubByName)??recoverLmbAbbreviatedRights(item,slug,findLmbClubByName,getLmbClub)??recoverLmbSeasonLoan(item,slug,findLmbClubByName)??recoverLmbLoanRecall(item,slug,findLmbClubByName)??recoverLmbMixedLoanRights(item,slug,findLmbClubByName)??(!movementPeople(description,{league:"LMB",direction:item.exchange?undefined:item.direction}).length?recoverLmbRemainingRights(item,slug,findLmbClubByName):undefined)):undefined);
   const direction=recovered?.transfer.direction??(item.exchange?undefined:item.direction);
   const correctedListLabel=recoverLmbInjuredListLabel(item);
   const transfer=correctedListLabel?undefined:recovered?.transfer??(item.direction||/traspaso o derechos|cesi[oó]n de derechos/i.test(item.type)?{direction,otherClub:item.otherClub,heading:item.exchange?"INTERCAMBIO DE DERECHOS CON":direction==="out"?"DERECHOS CEDIDOS A":direction==="in"?"DERECHOS RECIBIDOS DE":"",exchange:item.exchange}:undefined);

@@ -29,3 +29,10 @@ export function filterMovementRows<T extends MovementFilterItem>(items:readonly 
  // Preserve order within a date; never mutate source arrays or drop duplicates by ID.
  return matches.sort((a,b)=>filter.order==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
 }
+
+/** Explicit LMB coaching-staff rights are not a mixed player/staff bulletin. */
+export function movementCardFilterGroups(item:{league:"MLB"|"LMB"|"LMP";label:string;typeIds?:string[];staff?:unknown;player?:string|null;transferRows?:readonly {group:string}[]}):MovementGroup[]{
+ if(item.league==="LMB"&&item.typeIds?.includes("trade")&&item.typeIds.includes("staff")&&item.transferRows?.length&&item.transferRows.every(row=>row.group==="Cuerpo técnico"))return ["staff"];
+ if(item.typeIds?.includes("staff")&&item.typeIds.length>1)return ["players","staff"];
+ return movementFilterGroups(item.league,item.label,Boolean(item.staff)||item.typeIds?.includes("staff"),item.player);
+}

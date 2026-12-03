@@ -264,7 +264,7 @@ assert.equal(loan({...loanFirst,description:loanFirst.description.replace("recep
 assert.equal(loan({...loanFirst,description:loanFirst.description+" El club Dorados de Chihuahua cede derechos de otro jugador."},"algodoneros"),undefined);
 assert.equal(loan(balbino,"bravos"),undefined);
 assert.ok(lmbAdapter.includes("recoverLmbSeasonLoan(item,slug,findLmbClubByName)"));
-assert.ok(peopleDetails.includes("Derechos cedidos|Cedido")&&peopleDetails.includes("Derechos recibidos|Recibido"));
+assert.ok(peopleDetails.includes("Derechos cedidos|Derechos de preferencia cedidos|Cedido")&&peopleDetails.includes("Derechos recibidos|Derechos de preferencia recibidos|Recibido"));
 console.log("LMB explicit season loans: OK");
  
 // A loan recall returns a player without implying a permanent rights transfer.
@@ -391,3 +391,48 @@ assert.ok(lmbAdapter.includes("recoverLmbInjuredListLabel(item)"));
 assert.ok(lmbAdapter.includes("correctedListLabel?undefined:recovered?.transfer"));
 assert.ok(fs.readFileSync("lib/lmbMovements.ts","utf8").includes('if (hasLmbTransferSignal(text)) return "Traspaso o derechos";'));
 console.log("LMB injured-list false-positive prevention: OK");
+ 
+// Complete the six remaining structured LMB cards without inventing reciprocal records.
+const {recoverLmbRemainingRights}=require("../lib/lmbMovementPresentation.ts");
+const remainingRightsFixtures=[{"slug":"algodoneros","rows":[["Julián André Escobedo","Derechos cedidos"]],"item":{"type":"Cesión de derechos","date":"2026-10-07","description":"Algodoneros cedió definitivamente los derechos del jardinero Julián André Escobedo a Leones de Yucatán.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-7-de-octubre-de-2026","direction":"out","otherClub":"Leones de Yucatán"}},{"slug":"tecos","rows":[["Édgar José de Jesús Navarro Espósito","Derechos recibidos"]],"item":{"type":"Traspaso o derechos","date":"2026-11-19","description":"Asimismo, el club Dorados de Chihuahua cede de manera definitiva los derechos de Édgar José de Jesús Navarro Espósito (D/D, P, Ciudad Bolívar, Venezuela) al club Tecos de los Dos Laredos.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-noviembre-de-2026","direction":"in","otherClub":"Dorados de Chihuahua"}},{"slug":"dorados","rows":[["Édgar José de Jesús Navarro Espósito","Derechos cedidos"]],"item":{"type":"Traspaso o derechos","date":"2026-11-19","description":"Asimismo, el club Dorados de Chihuahua cede de manera definitiva los derechos de Édgar José de Jesús Navarro Espósito (D/D, P, Ciudad Bolívar, Venezuela) al club Tecos de los Dos Laredos.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-19-de-noviembre-de-2026","direction":"out","otherClub":"Tecos de los Dos Laredos"}},{"slug":"piratas","rows":[["Luis David Perdomo","Derechos de preferencia cedidos"]],"item":{"type":"Traspaso o derechos","date":"2026-07-01","description":"El club Piratas de Campeche cede de manera definitiva los derechos de preferencia de Luis David Perdomo (D/D, P, Santo Domingo, República Dominicana) al club Toros de Tijuana.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-1-de-julio-de-2026","direction":"out","otherClub":"Toros de Tijuana"}},{"slug":"caliente","rows":[["Nicholas Billy Williams","Derechos cedidos"],["Arturo Omar Rodríguez Macías","Derechos recibidos"]],"item":{"type":"Traspaso o derechos","date":"2026-11-10","description":"El club Caliente de Durango cede de manera definitiva los derechos de Nicholas Billy Williams (Z/Z, jardinero, Texas, EUA) al club Conspiradores de Querétaro. Asimismo, el club Conspiradores de Querétaro cede de manera definitiva los derechos de Arturo Omar Rodríguez Macías (D/D, receptor, Monterrey, Nuevo León) al club Caliente de Durango.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-10-de-noviembre-de-2026","otherClub":"Conspiradores de Querétaro","exchange":true}},{"slug":"dorados","rows":[["Erick Vicente Valenzuela Cozari","Derechos recibidos"],["Alan Oziel Flores García","Derechos cedidos"]],"item":{"type":"Traspaso o derechos","date":"2026-09-17","description":"El club Tigres de Quintana Roo cede de manera definitiva los derechos de Erick Vicente Valenzuela Cozari (D/D, P, Los Mochis, Sinaloa) al club Dorados de Chihuahua. Asimismo, el club Dorados de Chihuahua cede de manera definitiva los derechos de Alan Oziel Flores García (D/A, jugador de cuadro, Guadalajara, Jalisco) al club Tigres de Quintana Roo.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-17-de-septiembre-de-2026","otherClub":"Tigres de Quintana Roo","exchange":true}}];
+const remaining=(item,slug)=>recoverLmbRemainingRights(item,slug,findLmbClubByName);
+for(const {item,slug,rows} of remainingRightsFixtures){
+ const result=remaining(item,slug);
+ assert.ok(result,slug+" "+item.description);
+ assert.deepEqual(result.rows.map(x=>[x.name,x.action]),rows);
+ assert.equal(result.transfer.otherClub,item.otherClub);
+ assert.equal(result.transfer.direction,item.direction);
+ assert.equal(Boolean(result.transfer.exchange),Boolean(item.exchange));
+ assert.ok(result.rows.every(x=>x.group==="Jugadores"&&x.role));
+ assert.equal(remaining({...item,otherClub:"Bravos de León"},slug),undefined);
+ assert.equal(remaining({...item,otherClub:undefined},slug),undefined);
+ assert.equal(remaining({...item,url:"https://example.com/boletin"},slug),undefined);
+ assert.equal(remaining({...item,sourceKind:"official-appointment"},slug),undefined);
+ assert.equal(remaining({...item,description:item.description+" El club informa otra operación."},slug),undefined);
+ const projected=projectMovementCards([{...rights,description:item.description,transfer:result.transfer,people:result.rows,transferRows:result.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["trade"]);
+ assert.equal(movementDescription(projected[0]),item.description);
+ assert.equal(movementTextParts(item.description,result.rows.map(x=>x.name)).filter(x=>x.bold).length,rows.length);
+}
+const exchangeFixture=remainingRightsFixtures[4];
+assert.equal(remaining({...exchangeFixture.item,exchange:false},exchangeFixture.slug),undefined);
+assert.equal(remaining({...exchangeFixture.item,direction:"out"},exchangeFixture.slug),undefined);
+assert.equal(remaining({...exchangeFixture.item,description:exchangeFixture.item.description.replace("Asimismo, el club Conspiradores de Querétaro","Asimismo, el club Bravos de León")},exchangeFixture.slug),undefined);
+assert.equal(remaining({...exchangeFixture.item,description:exchangeFixture.item.description.replace("Arturo Omar Rodríguez Macías","Nicholas Billy Williams")},exchangeFixture.slug),undefined);
+assert.equal(remaining({...remainingRightsFixtures[1].item,direction:"out"},"tecos"),undefined);
+assert.equal(remaining({...remainingRightsFixtures[0].item,description:remainingRightsFixtures[0].item.description.replace("cedió","no cedió")},"algodoneros"),undefined);
+assert.equal(remaining({...remainingRightsFixtures[3].item,description:remainingRightsFixtures[3].item.description.replace("(D/D, P,","(D/D, entrenador,")},"piratas"),undefined);
+assert.equal(remaining(staffRightsFixture,"conspiradores"),undefined);
+assert.ok(lmbAdapter.includes("recoverLmbRemainingRights(item,slug,findLmbClubByName)"));
+const {movementCardFilterGroups}=require("../lib/movementHistoryFilters.ts");
+assert.deepEqual(movementCardFilterGroups(staffRightsProjected[0]),["staff"]);
+assert.deepEqual(movementCardFilterGroups({...staffRightsProjected[0],transferRows:[...staffRightsResult.rows,{name:"Juan Pérez",group:"Jugadores"}]}),["players","staff"]);
+assert.deepEqual(movementCardFilterGroups({league:"LMP",label:"Movimientos mixtos",typeIds:["staff","activation"]}),["players","staff"]);
+assert.deepEqual(movementCardFilterGroups({league:"LMB",label:"Traspaso o derechos",typeIds:["trade"]}),["players"]);
+const staffFilterRow={...staffRightsProjected[0],search:"José Ángel Chávez",groups:movementCardFilterGroups(staffRightsProjected[0])};
+assert.equal(filterMovementRows([staffFilterRow],{...defaultMovementFilter,group:"players"}).length,0);
+assert.equal(filterMovementRows([staffFilterRow],{...defaultMovementFilter,group:"staff",label:"trade"}).length,1);
+assert.equal(filterMovementRows([staffFilterRow],{...defaultMovementFilter,group:"staff",label:"staff"}).length,1);
+assert.ok(fs.readFileSync("components/ClubMovementTimeline.tsx","utf8").includes("groups:movementCardFilterGroups(item)"));
+console.log("LMB remaining rights and staff group filter: OK");

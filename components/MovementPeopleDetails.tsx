@@ -9,7 +9,7 @@ export default function MovementPeopleDetails({description,title,explicitRows,tr
  return <div className={"movementPeopleDetails "+styles.content}>
  {!rows.length?<>{title&&title.trim()!==description.trim()&&<h3>{title}</h3>}<p>{description}</p></>:<>
  {(["Jugadores","Cuerpo técnico"] as const).map(group=>{
-  const rank=(action:string)=>/^(Baja|Inactivación|Derechos cedidos|Cedido|LIBERACIÓN REGISTRADA)/.test(action)?0:/^(Activación|Derechos recibidos|Recibido)/.test(action)?1:2;
+  const rank=(action:string)=>/^(Baja|Inactivación|Derechos cedidos|Derechos de preferencia cedidos|Cedido|LIBERACIÓN REGISTRADA)/.test(action)?0:/^(Activación|Derechos recibidos|Derechos de preferencia recibidos|Recibido)/.test(action)?1:2;
   const members=rows.filter(row=>row.group===group).sort((a,b)=>rank(a.action)-rank(b.action)||a.action.localeCompare(b.action,"es"));return members.length?<section key={group} aria-label={group} className={styles.group}>
   <div className={styles.heading}>{group}</div>
   {members.map(row=><div key={row.name+row.action} className={styles.row} data-movement-person={row.name} data-movement-action={row.action}>

@@ -298,3 +298,52 @@ export function recoverLmbInjuredListLabel(item:{
   return "Lista de lesionados";
 }
 
+/** Close explicit structured rights variants that still lack player rows.
+ * Every clause must name a valid player, position and both clubs.
+ * Preference rights and reciprocal directions must retain their individual meaning.
+ */
+export function recoverLmbRemainingRights(
+  item:{type:string;description:string;url:string;direction?:"in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.sourceKind||!item.otherClub||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const archived=resolveClub(item.otherClub);
+  if(!archived||archived.slug===slug)return undefined;
+  const validName=(name:string)=>/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)&&
+    !/\b(?:Club|Equipo|Liga|Entrenador|Coach|Manager|Mánager|Derechos|Jugadores|Otros)\b/iu.test(name)&&!resolveClub(name);
+  const validRole=(role:string)=>/^(?:P|C|IF|OF|OF-IF|IF-OF|jugador de cuadro|jardinero|receptor|lanzador(?: derecho| zurdo)?)$/i.test(role);
+  const parse=(clause:string)=>{
+    const full=clause.match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+cede de manera definitiva los derechos (de preferencia de|de)\s+([^,;()]+?)\s*(?:#\d+\s*)?\(([^()]+)\)\s+al club\s+([^,.;()]+?)\.?$/iu);
+    const short=full?null:clause.match(/^([^,.;()]+?)\s+cedió definitivamente los derechos del\s+(jardinero|receptor|jugador de cuadro|lanzador(?: derecho| zurdo)?)\s+([^,;().]+?)\s+a\s+([^,.;()]+?)\.?$/iu);
+    if(!full&&!short)return undefined;
+    const fromText=(full?full[1]:short![1]).trim(),toText=(full?full[5]:short![4]).trim();
+    const from=resolveClub(fromText),to=resolveClub(toText);
+    if(!from||!to||from.slug===to.slug||(slug!==from.slug&&slug!==to.slug))return undefined;
+    const direction=slug===from.slug?"out" as const:"in" as const;
+    if(archived.slug!==(direction==="out"?to.slug:from.slug))return undefined;
+    const name=(full?full[3]:short![3]).trim().replace(/\s+#\d+$/u,"");
+    const role=full?(full[4].split(",")[1]?.trim()??""):short![2];
+    if(!validName(name)||!validRole(role))return undefined;
+    const preference=Boolean(full&&/^de preferencia de$/i.test(full[2]));
+    const action=preference?(direction==="out"?"Derechos de preferencia cedidos":"Derechos de preferencia recibidos"):(direction==="out"?"Derechos cedidos":"Derechos recibidos");
+    return {direction,otherClub:direction==="out"?toText:fromText,preference,short:Boolean(short),row:{name,role,action,group:"Jugadores" as const}};
+  };
+  const clauses=item.description.trim().split(/\.\s+(?=(?:(?:Asimismo|Además),\s+)?El club\s)/iu);
+  const first=parse(clauses[0]);
+  if(!first)return undefined;
+  if(item.exchange){
+    if(item.direction||clauses.length!==2||first.preference||first.short)return undefined;
+    const second=parse(clauses[1]);
+    if(!second||second.preference||second.short||first.direction===second.direction||
+      first.row.name.normalize("NFC").toLowerCase()===second.row.name.normalize("NFC").toLowerCase())return undefined;
+    return {transfer:{direction:undefined,otherClub:item.otherClub,heading:"INTERCAMBIO DE DERECHOS CON",exchange:true},rows:[first.row,second.row]};
+  }
+  if(clauses.length!==1||!item.direction||item.direction!==first.direction)return undefined;
+  return {transfer:{direction:first.direction,otherClub:item.otherClub,heading:first.preference?
+    (first.direction==="out"?"DERECHOS DE PREFERENCIA CEDIDOS A":"DERECHOS DE PREFERENCIA RECIBIDOS DE"):
+    (first.direction==="out"?"DERECHOS CEDIDOS A":"DERECHOS RECIBIDOS DE")},rows:[first.row]};
+}
+
