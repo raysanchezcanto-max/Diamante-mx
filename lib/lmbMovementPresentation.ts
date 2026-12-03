@@ -335,7 +335,9 @@ export function recoverLmbRemainingRights(
   const first=parse(clauses[0]);
   if(!first)return undefined;
   if(item.exchange){
-    if(item.direction||clauses.length!==2||first.preference||first.short)return undefined;
+    // The live parser records the first clause direction even for an exchange.
+    // Validate that hint, then discard it as a card-wide direction.
+    if((item.direction&&item.direction!==first.direction)||clauses.length!==2||first.preference||first.short)return undefined;
     const second=parse(clauses[1]);
     if(!second||second.preference||second.short||first.direction===second.direction||
       first.row.name.normalize("NFC").toLowerCase()===second.row.name.normalize("NFC").toLowerCase())return undefined;

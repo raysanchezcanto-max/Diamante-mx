@@ -417,7 +417,15 @@ for(const {item,slug,rows} of remainingRightsFixtures){
 }
 const exchangeFixture=remainingRightsFixtures[4];
 assert.equal(remaining({...exchangeFixture.item,exchange:false},exchangeFixture.slug),undefined);
-assert.equal(remaining({...exchangeFixture.item,direction:"out"},exchangeFixture.slug),undefined);
+assert.equal(remaining({...exchangeFixture.item,direction:"in"},exchangeFixture.slug),undefined);
+for(const fixture of remainingRightsFixtures.filter(x=>x.item.exchange)){
+ const firstDirection=fixture.rows[0][1]==="Derechos cedidos"?"out":"in";
+ const liveResult=remaining({...fixture.item,direction:firstDirection},fixture.slug);
+ assert.deepEqual(liveResult.rows.map(x=>[x.name,x.action]),fixture.rows);
+ assert.equal(liveResult.transfer.direction,undefined);
+ assert.equal(liveResult.transfer.exchange,true);
+ assert.equal(remaining({...fixture.item,direction:firstDirection==="out"?"in":"out"},fixture.slug),undefined);
+}
 assert.equal(remaining({...exchangeFixture.item,description:exchangeFixture.item.description.replace("Asimismo, el club Conspiradores de Querétaro","Asimismo, el club Bravos de León")},exchangeFixture.slug),undefined);
 assert.equal(remaining({...exchangeFixture.item,description:exchangeFixture.item.description.replace("Arturo Omar Rodríguez Macías","Nicholas Billy Williams")},exchangeFixture.slug),undefined);
 assert.equal(remaining({...remainingRightsFixtures[1].item,direction:"out"},"tecos"),undefined);
