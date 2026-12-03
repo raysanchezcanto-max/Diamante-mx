@@ -134,9 +134,8 @@ console.log("Shared trade statement order, full text and structured player rows:
  // Recover only an explicit single-player definitive transfer with missing metadata.
  const {recoverLmbDefinitiveRights}=require("../lib/lmbMovementPresentation.ts");
  const {findLmbClubByName}=require("../lib/lmbClubs.ts");
- const lmbArchive=require("../data/lmb-movement-archive.json");
- const balbino=lmbArchive.clubs.bravos.find(x=>x.description.includes("Balbino Rafael Fuenmayor Piña"));
- assert.ok(balbino);assert.equal(balbino.direction,undefined);
+ // Freeze the real 03/jul/2026 bulletin as captured before enrichment; archive refreshes must not break the fixture.
+ const balbino={type:"Traspaso o derechos",date:"2026-07-03",title:"Balbino Rafael Fuenmayor Piña",description:"El club Acereros de Monclova cede de manera definitiva los derechos de Balbino Rafael Fuenmayor Piña #39 (D/D, jugador de cuadro, Valencia, Venezuela) al club Bravos de León, equipo que lo activa en la plantilla.",url:"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-julio-de-2026"};
  const recover=(item=balbino,slug="bravos")=>recoverLmbDefinitiveRights(item,slug,findLmbClubByName);
  const incoming=recover();
  assert.deepEqual(incoming.transfer,{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"});
