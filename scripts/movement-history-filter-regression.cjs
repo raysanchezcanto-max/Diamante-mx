@@ -444,3 +444,38 @@ assert.equal(filterMovementRows([staffFilterRow],{...defaultMovementFilter,group
 assert.equal(filterMovementRows([staffFilterRow],{...defaultMovementFilter,group:"staff",label:"staff"}).length,1);
 assert.ok(fs.readFileSync("components/ClubMovementTimeline.tsx","utf8").includes("groups:movementCardFilterGroups(item)"));
 console.log("LMB remaining rights and staff group filter: OK");
+ 
+// LMP explicit loans are distinct from definitive rights; preserve both perspectives.
+const {explicitLmpLoan}=require("../lib/lmpMovementCardDetails.ts");
+const lmpLoanFixtures=[{"slug":"aguilas","club":"Águilas de Mexicali","name":"Luis Santos","other":"Jaguares de Nayarit","dir":"out","description":"Águilas de Mexicali otorga en préstamo para las temporadas 2025-26 y 2026-27 a Luis Santos (IF) al club Jaguares de Nayarit."},{"slug":"naranjeros","club":"Naranjeros de Hermosillo","name":"Jorge Rodríguez","other":"Cañeros de Los Mochis","dir":"out","description":"Naranjeros de Hermosillo otorga en préstamo, exclusivamente para la Temporada 2026-27, al lanzador zurdo Jorge Rodríguez a Cañeros de Los Mochis."},{"slug":"yaquis","club":"Yaquis de Obregón","name":"Miguel Guzmán","other":"Venados de Mazatlán","dir":null,"description":"Yaquis de Cd. Obregón otorga en préstamo, exclusivo para la Temporada 2025-26 a Miguel Guzmán (OF) al club de beisbol Venados de Mazatlán, recibiendo a cambio por el mismo periodo a Alonso Gaitán (OF)."},{"slug":"caneros","club":"Cañeros de Los Mochis","name":"Juan Gamez","other":"Naranjeros de Hermosillo","dir":"out","description":"Cañeros de Los Mochis otorga en préstamo, exclusivamente para la Temporada 2026-27, al lanzador derecho Juan Gamez a Naranjeros de Hermosillo."},{"slug":"mayos","club":"Mayos de Navojoa","name":"Gilberto Vizcarra","other":"Águilas de Mexicali","dir":"in","description":"Águilas de Mexicali otorga en préstamo para la Temporada 2024-25 a Gilberto Vizcarra (C) a Mayos de Navojoa."},{"slug":"algodoneros","club":"Algodoneros de Guasave","name":"Nestor Anguamea","other":"Jaguares de Nayarit","dir":"in","description":"Algodoneros de Guasave recibe los derechos del jugador Nestor Anguamea en calidad de préstamo por la temporada 2026-2027, cedido por los Jaguares de Nayarit."}];
+for(const fixture of lmpLoanFixtures){
+ const loanResult=explicitLmpLoan(fixture.description,fixture.club);
+ assert.ok(loanResult,fixture.slug);
+ assert.equal(loanResult.otherClub,fixture.other);
+ assert.equal(loanResult.direction,fixture.dir??undefined);
+ assert.equal(loanResult.exchange,fixture.dir===null);
+ assert.equal(loanResult.rows[0].name,fixture.name);
+ assert.equal(loanResult.rows[0].action,fixture.dir==="in"?"Recibido en préstamo":"Cedido en préstamo");
+ assert.equal(loanResult.rows.length,fixture.dir===null?2:1);
+ const reverse=explicitLmpLoan(fixture.description,fixture.other);
+ assert.ok(reverse);
+ assert.equal(reverse.otherClub,fixture.club);
+ assert.equal(reverse.rows[0].action,fixture.dir==="in"?"Cedido en préstamo":"Recibido en préstamo");
+ assert.equal(explicitLmpLoan(fixture.description,"Tigres de Quintana Roo"),null);
+ assert.equal(explicitLmpLoan(fixture.description,"Tomateros de Culiacán"),null);
+ assert.equal(explicitLmpLoan(fixture.description+" Además, se anuncia otra operación.",""+fixture.club),null);
+ const projected=projectMovementCards([{...rights,league:"LMP",description:fixture.description,transfer:loanResult,people:loanResult.rows,transferRows:loanResult.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["trade"]);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+}
+const lmpReciprocalLoan=explicitLmpLoan(lmpLoanFixtures[2].description,lmpLoanFixtures[2].club);
+assert.deepEqual(lmpReciprocalLoan.rows.map(x=>[x.name,x.action]),[["Miguel Guzmán","Cedido en préstamo"],["Alonso Gaitán","Recibido en préstamo"]]);
+assert.equal(lmpReciprocalLoan.heading,"INTERCAMBIO EN PRÉSTAMO CON");
+assert.equal(explicitLmpLoan(lmpLoanFixtures[0].description.replace("otorga","no otorga"),lmpLoanFixtures[0].club),null);
+assert.equal(explicitLmpLoan(lmpLoanFixtures[0].description.replace("Luis Santos","Luis Santos y Juan Pérez"),lmpLoanFixtures[0].club),null);
+assert.equal(explicitLmpLoan(lmpLoanFixtures[2].description.replace("Alonso Gaitán","Miguel Guzmán"),lmpLoanFixtures[2].club),null);
+assert.equal(explicitLmpLoan("Charros de Jalisco y Jaguares de Nayarit informan el intercambio en vía préstamo de Antonio Alemao Hernández y Omar Sainz.","Charros de Jalisco"),null);
+assert.equal(explicitLmpLoan("Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán.","Naranjeros de Hermosillo"),null);
+assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpLoan(item.description,clubName)"));
+console.log("LMP explicit temporary loans: OK");

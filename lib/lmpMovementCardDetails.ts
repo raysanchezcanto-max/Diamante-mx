@@ -90,3 +90,38 @@ export function canonicalLmpClub(name:string):string|null{
  const key=clubKey(name);
  return LMP_NAMES.find(aliases=>aliases.some(alias=>clubKey(alias)===key))?.[0]??null;
 }
+
+/** Explicit season loans. Keep the actual temporary operation distinct from
+ * definitive rights, require both clubs and never infer a missing player direction.
+ */
+export function explicitLmpLoan(text:string,viewingClub:string):{rows:PersonRow[];otherClub:string;direction?:"in"|"out";exchange:boolean;heading:string}|null{
+ const viewer=canonicalLmpClub(viewingClub);
+ if(!viewer)return null;
+ const statement=text.trim();
+ const outgoing=statement.match(/^(.+?)\s+otorga\s+en\s+préstamo,?\s+(?:exclusiv[oa](?:mente)?\s+)?para las? temporadas?\s+(\d{4}-(?:\d{4}|\d{2})(?:\s+y\s+\d{4}-(?:\d{4}|\d{2}))?),?\s+a(?:l)?\s+(.+?)\s+(?:al club(?: de b[eé]isbol)?|a los|a las|a)\s+([^,;]+?)(?:,\s*recibiendo a cambio por el mismo periodo a\s+([^,;]+?))?\.?$/iu);
+ const incoming=outgoing?null:statement.match(/^(.+?)\s+recibe los derechos del jugador\s+(.+?)\s+en calidad de préstamo por la temporada\s+(\d{4}-(?:\d{4}|\d{2})),\s+cedido por\s+(?:los\s+|las\s+)?([^,;]+?)\.?$/iu);
+ if(!outgoing&&!incoming)return null;
+ const from=canonicalLmpClub(outgoing?outgoing[1]:incoming![4]);
+ const to=canonicalLmpClub(outgoing?outgoing[4]:incoming![1]);
+ if(!from||!to||from===to||(viewer!==from&&viewer!==to))return null;
+ const parse=(raw:string)=>{
+  const s=raw.trim();
+  const role=s.match(ROLE)?.[0].trim()??s.match(/\s+\((C|IF|OF|P|PD|PZ)\)$/i)?.[1]??"";
+  const name=explicitName(s);
+  if(!name||canonicalLmpClub(name)||/\b(?:entrenador|coach|mánager|manager|draft|derechos|selección|otros)\b/i.test(s))return null;
+  // A single explicit name with at most one supported position.
+  const clean=s.replace(ROLE,"").replace(/\s+\((?:C|IF|OF|P|PD|PZ)\)$/i,"").trim();
+  if(clean!==name||/\s+y\s+/i.test(name))return null;
+  return {name,role};
+ };
+ const first=parse(outgoing?outgoing[3]:incoming![2]);
+ if(!first)return null;
+ const second=outgoing?.[5]?parse(outgoing[5]):null;
+ if(outgoing?.[5]&&(!second||first.name.toLocaleLowerCase("es")===second.name.toLocaleLowerCase("es")))return null;
+ const direction=viewer===from?"out":"in";
+ const action=(dir:"out"|"in")=>dir==="out"?"Cedido en préstamo":"Recibido en préstamo";
+ const rows:PersonRow[]=[{...first,action:action(direction),group:"Jugadores"}];
+ if(second)rows.push({...second,action:action(direction==="out"?"in":"out"),group:"Jugadores"});
+ return {rows,otherClub:viewer===from?to:from,direction:second?undefined:direction,exchange:Boolean(second),heading:second?"INTERCAMBIO EN PRÉSTAMO CON":direction==="out"?"CEDIDO EN PRÉSTAMO A":"RECIBIDO EN PRÉSTAMO DE"};
+}
+
