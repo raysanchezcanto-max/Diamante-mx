@@ -230,3 +230,39 @@ assert.equal(movementTextParts(shortRights.description,shortResult.rows.map(x=>x
 assert.equal(movementDescription(shortCard),shortRights.description);
 assert.ok(lmbAdapter.includes("recoverLmbAbbreviatedRights(item,slug,findLmbClubByName,getLmbClub)"));
 console.log("LMB abbreviated definitive rights recovery: OK");
+ 
+// Explicit season loans: keep direction and distinguish them from definitive rights.
+const {recoverLmbSeasonLoan}=require("../lib/lmbMovementPresentation.ts");
+const seasonLoans=[{"slug":"algodoneros","name":"Kevin Robledo López","direction":"out","other":"Dorados de Chihuahua","reverse":"dorados","item":{"type":"Traspaso o derechos","date":"2026-11-09","description":"Además, el club Algodoneros de Unión Laguna asigna en préstamo por la temporada 2027 a Kevin Robledo López (D/D, receptor, Chihuahua, Chihuahua) al club Dorados de Chihuahua.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-9-de-noviembre-de-2026"}},{"slug":"leones","name":"Juan Bernabé Uriarte Soto","direction":"in","other":"Caliente de Durango","reverse":"caliente","item":{"type":"Traspaso o derechos","date":"2026-10-13","description":"El club Caliente de Durango coloca a préstamo por la temporada 2027 a Juan Bernabé Uriarte Soto (D/D, receptor, Los Mochis, Sinaloa) con el club Leones de Yucatán.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-13-de-octubre-de-2026"}},{"slug":"dorados","name":"Joel Alonso Flores Balderrama","direction":"in","other":"Bravos de León","reverse":"bravos","item":{"type":"Traspaso o derechos","date":"2026-04-14","description":"El club Bravos de León asigna en préstamo por la temporada 2026 a Joel Alonso Flores Balderrama (D/D, jugador de cuadro, Delicias, Chihuahua) al club Dorados de Chihuahua.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-14-de-abril-de-2026"}},{"slug":"conspiradores","name":"Christopher Escárrega","direction":"out","other":"Caliente de Durango","reverse":"caliente","item":{"type":"Traspaso o derechos","date":"2026-07-17","description":"El club Conspiradores de Querétaro asigna en préstamo por la temporada 2026 a Christopher Escárrega (D/A, receptor, Uriangato, Guanajuato) al club Caliente de Durango, con autorización del club Sultanes de Monterrey.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-17-de-julio-de-2026"}}];
+const loan=(item,slug)=>recoverLmbSeasonLoan(item,slug,findLmbClubByName);
+for(const fixture of seasonLoans){
+ const {item,slug,name,direction,other,reverse}=fixture;
+ const result=loan(item,slug);
+ assert.equal(result.transfer.direction,direction);
+ assert.equal(result.transfer.otherClub,other);
+ assert.equal(result.transfer.heading,direction==="out"?"CEDIDO EN PRÉSTAMO A":"RECIBIDO EN PRÉSTAMO DE");
+ assert.equal(result.rows.length,1);
+ assert.equal(result.rows[0].name,name);
+ assert.equal(result.rows[0].action,direction==="out"?"Cedido en préstamo":"Recibido en préstamo");
+ assert.equal(loan(item,reverse).transfer.direction,direction==="out"?"in":"out");
+ assert.equal(loan({...item,direction:direction==="out"?"in":"out"},slug),undefined);
+ assert.equal(loan({...item,otherClub:"Diablos Rojos del México"},slug),undefined);
+ assert.equal(loan({...item,exchange:true},slug),undefined);
+ assert.equal(loan({...item,sourceKind:"official-appointment"},slug),undefined);
+ assert.equal(loan({...item,url:"https://example.com/boletin"},slug),undefined);
+ const projected=projectMovementCards([{...rights,description:item.description,transfer:result.transfer,people:result.rows,transferRows:result.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["trade"]);
+ assert.equal(movementDescription(projected[0]),item.description);
+}
+const loanAuth=seasonLoans[3];
+assert.equal(loan(loanAuth.item,"sultanes"),undefined);
+assert.equal(loan({...loanAuth.item,description:loanAuth.item.description.replace("Sultanes de Monterrey","Club desconocido")},"conspiradores"),undefined);
+const loanFirst=seasonLoans[0].item;
+assert.equal(loan({...loanFirst,description:loanFirst.description.replace("asigna en préstamo","no asigna en préstamo")},"algodoneros"),undefined);
+assert.equal(loan({...loanFirst,description:loanFirst.description.replace("receptor","entrenador")},"algodoneros"),undefined);
+assert.equal(loan({...loanFirst,description:loanFirst.description+" El club Dorados de Chihuahua cede derechos de otro jugador."},"algodoneros"),undefined);
+assert.equal(loan(balbino,"bravos"),undefined);
+assert.ok(lmbAdapter.includes("recoverLmbSeasonLoan(item,slug,findLmbClubByName)"));
+assert.ok(peopleDetails.includes("Derechos cedidos|Cedido")&&peopleDetails.includes("Derechos recibidos|Recibido"));
+console.log("LMB explicit season loans: OK");

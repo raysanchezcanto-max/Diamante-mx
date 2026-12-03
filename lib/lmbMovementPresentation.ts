@@ -130,3 +130,35 @@ export function recoverLmbAbbreviatedRights(
   };
 }
 
+/** Explicit single-player season loan; the authorizing club is not a counterparty.
+ * Preserve the broad trade filter, but use loan-specific row and counterpart labels.
+ */
+export function recoverLmbSeasonLoan(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+) {
+  if(item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const match=item.description.trim().match(/^(?:(?:Asimismo|Además),\s+)?El club\s+([^,.;()]+?)\s+(?:asigna en|coloca a)\s+préstamo por la temporada\s+(\d{4})\s+a\s+([^,;()]+?)\s*(?:#\d+\s*)?\(([^()]+)\)\s+(?:al|con el) club\s+([^,.;()]+?)(?:,\s+con autorización del club\s+([^,.;()]+?))?\.?$/iu);
+  if(!match)return undefined;
+  const [,fromText,,nameText,details,toText,authorization]=match;
+  const from=resolveClub(fromText.trim()),to=resolveClub(toText.trim());
+  if(!from||!to||from.slug===to.slug||(slug!==from.slug&&slug!==to.slug))return undefined;
+  if(authorization&&!resolveClub(authorization.trim()))return undefined;
+  const direction=slug===from.slug?"out" as const:"in" as const;
+  const otherClub=direction==="out"?toText.trim():fromText.trim();
+  if(item.direction&&item.direction!==direction)return undefined;
+  if(item.otherClub&&resolveClub(item.otherClub)?.slug!==(direction==="out"?to.slug:from.slug))return undefined;
+  const name=nameText.trim().replace(/\s+#\d+$/u,"");
+  const role=details.split(",")[1]?.trim()??"";
+  if(!/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)||
+    /\b(?:Club|Equipo|Liga|Entrenador|Coach|Manager|Mánager|Derechos|Jugadores|Otros)\b/iu.test(name)||
+    resolveClub(name)||!/^(?:P|C|IF|OF|OF-IF|IF-OF|jugador de cuadro|jardinero|receptor|lanzador(?: derecho| zurdo)?)$/i.test(role))return undefined;
+  return {
+    transfer:{direction,otherClub,heading:direction==="out"?"CEDIDO EN PRÉSTAMO A":"RECIBIDO EN PRÉSTAMO DE"},
+    rows:[{name,role,action:direction==="out"?"Cedido en préstamo":"Recibido en préstamo",group:"Jugadores" as const}],
+  };
+}
+
