@@ -2,8 +2,8 @@ import type {ClubMovement} from "./lmbMovements";
 import type {CardData} from "./movementCardPresentation";
 import {staffRole,staffAction,verifiedStaffAction} from "./movementCardPresentation";
 import {movementPeople,hasUnparsedRosterClauses} from "./movementPeople";
-import {lmbMovementPlayerTitle,recoverLmbDefinitiveRights,recoverLmbMultipleRights} from "./lmbMovementPresentation";
-import {findLmbClubByName} from "./lmbClubs";
+import {lmbMovementPlayerTitle,recoverLmbDefinitiveRights,recoverLmbMultipleRights,recoverLmbAbbreviatedRights} from "./lmbMovementPresentation";
+import {findLmbClubByName,getLmbClub} from "./lmbClubs";
 import {verifiedPersonnelEventsForClub} from "./verifiedPersonnelEvents";
 import {verifiedTransferNewsForMovement} from "./verifiedLmbTransferNews";
 export function lmbMovementCards(items:readonly ClubMovement[],club:string,slug:string):CardData[]{
@@ -13,7 +13,7 @@ export function lmbMovementCards(items:readonly ClubMovement[],club:string,slug:
   const announcement=item.sourceKind==="official-appointment"?verified.find(e=>e.url===item.url&&e.person===title):undefined;
   const register=/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-/.test(item.url);
   const isStaff=Boolean(announcement)||item.sourceKind==="official-appointment"||/^Cuerpo técnico/i.test(item.type);
-  const recovered=!isStaff?(recoverLmbDefinitiveRights(item,slug,findLmbClubByName)??recoverLmbMultipleRights(item,slug,findLmbClubByName)):undefined;
+  const recovered=!isStaff?(recoverLmbDefinitiveRights(item,slug,findLmbClubByName)??recoverLmbMultipleRights(item,slug,findLmbClubByName)??recoverLmbAbbreviatedRights(item,slug,findLmbClubByName,getLmbClub)):undefined;
   const direction=recovered?.transfer.direction??(item.exchange?undefined:item.direction);
   const transfer=recovered?.transfer??(item.direction||/traspaso o derechos|cesi[oó]n de derechos/i.test(item.type)?{direction,otherClub:item.otherClub,heading:item.exchange?"INTERCAMBIO DE DERECHOS CON":direction==="out"?"DERECHOS CEDIDOS A":direction==="in"?"DERECHOS RECIBIDOS DE":"",exchange:item.exchange}:undefined);
   const links=[{url:item.url,text:announcement?"Consultar anuncio oficial LMB":"Consultar comunicado LMB"}];

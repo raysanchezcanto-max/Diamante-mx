@@ -102,3 +102,31 @@ export function recoverLmbMultipleRights(
   };
 }
 
+/** A shortened bulletin may omit the sender. Only recover rows when the archived
+ * outgoing direction and destination already agree with the exact stated destination.
+ * This is a display projection, not a new transfer or reciprocal archive record.
+ */
+export function recoverLmbAbbreviatedRights(
+  item:{type:string;description:string;url:string;direction?: "in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string},
+  slug:string,
+  resolveClub:(name:string)=>{slug:string}|undefined,
+  resolveSlug:(slug:string)=>{slug:string}|undefined,
+) {
+  if(item.direction!=="out"||!item.otherClub||item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url))return undefined;
+  const match=item.description.trim().match(/^Se cedieron definitivamente a\s+([^,.;()]+?)\s+los derechos de\s+([^();.]+?)\.?$/iu);
+  if(!match)return undefined;
+  const destination=resolveClub(match[1].trim()),archived=resolveClub(item.otherClub);
+  if(!resolveSlug(slug)||!destination||!archived||destination.slug!==archived.slug||destination.slug===slug)return undefined;
+  const names=match[2].split(/\s*,\s*|\s+y\s+/u).map(x=>x.trim());
+  if(names.length<2||new Set(names.map(x=>x.normalize("NFC").toLowerCase())).size!==names.length||
+    names.some(name=>!/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)||
+      /\b(?:Club|Equipo|Liga|Entrenador|Coach|Manager|Mánager|Derechos|Jugadores|Otros)\b/iu.test(name)||
+      Boolean(resolveClub(name))))return undefined;
+  return {
+    transfer:{direction:"out" as const,otherClub:item.otherClub,heading:"DERECHOS CEDIDOS A"},
+    rows:names.map(name=>({name,role:"",action:"Derechos cedidos",group:"Jugadores" as const})),
+  };
+}
+
