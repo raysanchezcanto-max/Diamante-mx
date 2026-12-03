@@ -529,3 +529,37 @@ assert.equal(verifiedLmpLoanExchange(activatedLoanFixture.description,activatedL
 assert.equal(verifiedLmpLoanExchange(activatedLoanFixture.description.replace(", respectivamente",""),activatedLoanFixture.date,activatedLoanFixture.from),null);
 assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("const verifiedLoan=!staff?verifiedLmpLoanExchange"));
 console.log("LMP reciprocal loan with explicit activation: OK");
+ 
+// Player-for-pick exchanges: the draft selection is not a person.
+const {explicitLmpDraftExchange}=require("../lib/lmpMovementCardDetails.ts");
+const lmpDraftFixtures=[{"date":"2026-07-01","description":"Naranjeros de Hermosillo ceden los derechos de Gabriel Gutiérrez (C) a Yaquis de Cd. Obregón, recibiendo a cambio el derecho de seleccionar en la tercera ronda del DRAFT 2026 de jugadores nacionales que había otorgado Naranjeros de Hermosillo en el boletín 17/2026.","club":"Naranjeros de Hermosillo","other":"Yaquis de Obregón","name":"Gabriel Gutiérrez","round":"Tercera ronda · Draft 2026","dir":"in"},{"date":"2026-06-30","description":"Naranjeros de Hermosillo ceden el derecho de seleccionar en la tercera ronda del DRAFT 2026 de jugadores nacionales a Yaquis de Cd. Obregón, recibiendo a cambio al receptor Gabriel Gutiérrez.","club":"Naranjeros de Hermosillo","other":"Yaquis de Obregón","name":"Gabriel Gutiérrez","round":"Tercera ronda · Draft 2026","dir":"out"},{"date":"2026-11-25","description":"Venados de Mazatlan informa la cesión de los derechos definitivos del lanzador Demetrio Gutierrez al club de Béisbol Algodoneros de Guasave recibiendo en cambio la primera ronda del draft 2027.","club":"Venados de Mazatlán","other":"Algodoneros de Guasave","name":"Demetrio Gutierrez","round":"Primera ronda · Draft 2027","dir":"in"}];
+for(const fixture of lmpDraftFixtures){
+ const result=explicitLmpDraftExchange(fixture.description,fixture.club);
+ assert.ok(result,fixture.date);
+ assert.equal(result.exchange,true);
+ assert.equal(result.direction,undefined);
+ assert.equal(result.otherClub,fixture.other);
+ assert.deepEqual(result.rows.map(p=>[p.name,p.action]),[[fixture.name,fixture.dir==="out"?"Derechos recibidos":"Derechos cedidos"]]);
+ assert.equal(result.draftSelection.label,fixture.round);
+ assert.equal(result.draftSelection.direction,fixture.dir);
+ assert.equal(result.draftSelection.detail,fixture.club==="Naranjeros de Hermosillo"?"Jugadores nacionales":undefined);
+ const reverse=explicitLmpDraftExchange(fixture.description,fixture.other);
+ assert.equal(reverse.otherClub,fixture.club);
+ assert.equal(reverse.draftSelection.direction,fixture.dir==="out"?"in":"out");
+ assert.equal(reverse.rows[0].action,fixture.dir==="out"?"Derechos cedidos":"Derechos recibidos");
+ assert.equal(explicitLmpDraftExchange(fixture.description,"Tomateros de Culiacán"),null);
+ assert.equal(explicitLmpDraftExchange(fixture.description+" Además, otra operación.",fixture.club),null);
+ const projected=projectMovementCards([{...rights,league:"LMP",description:fixture.description,transfer:result,people:result.rows,transferRows:result.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["trade"]);
+ assert.equal(projected[0].transfer.draftSelection.label,fixture.round);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+ assert.equal(projected[0].people.length,1);
+}
+assert.equal(explicitLmpDraftExchange(lmpDraftFixtures[0].description.replace("que había otorgado Naranjeros de Hermosillo","que había otorgado Charros de Jalisco"),"Naranjeros de Hermosillo"),null);
+assert.equal(explicitLmpDraftExchange(lmpDraftFixtures[2].description.replace("informa la cesión","no informa la cesión"),"Venados de Mazatlán"),null);
+assert.equal(explicitLmpDraftExchange(lmpDraftFixtures[2].description.replace("Demetrio Gutierrez","Demetrio Gutierrez y Juan Pérez"),"Venados de Mazatlán"),null);
+assert.equal(explicitLmpDraftExchange(lmpLoanFixtures[0].description,lmpLoanFixtures[0].club),null);
+assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpDraftExchange(item.description,clubName)"));
+assert.ok(fs.readFileSync("components/MovementPeopleDetails.tsx","utf8").includes("data-movement-draft-selection={draftSelection.label}"));
+console.log("LMP player-for-draft-selection exchanges: OK");

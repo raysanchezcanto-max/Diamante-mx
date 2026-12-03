@@ -2,7 +2,7 @@
 export type League="MLB"|"LMB"|"LMP";
 export type PersonRow={name:string;role:string;action:string;group:"Jugadores"|"Cuerpo técnico"};
 export type StaffIdentity={name:string;role:string;action:string;source:"announcement"|"register";official:boolean};
-export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean};staff?:StaffIdentity;registrationDate?:string;typeIds?:string[];badges?:string[];nameAliases?:string[]};
+export type CardData={key:string;league:League;club:string;date:string;label:string;title?:string|null;description:string;player?:string|null;people?:PersonRow[];partial?:boolean;officialRegister?:boolean;transferRows?:PersonRow[];links:{url:string;text:string}[];transfer?:{direction?:"in"|"out"|"received"|"sent";otherClub?:string|null;heading:string;exchange?:boolean;draftSelection?:{label:string;detail?:string;direction:"in"|"out"}};staff?:StaffIdentity;registrationDate?:string;typeIds?:string[];badges?:string[];nameAliases?:string[]};
 const norm=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const words=(s:string)=>norm(s).split(" ").filter(Boolean);
 const unique=(xs:string[])=>[...new Set(xs.filter(Boolean))];

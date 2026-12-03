@@ -184,3 +184,34 @@ export function verifiedLmpLoanExchange(text:string,date:string,viewingClub:stri
   {name:match.received,role:match.receivedRole,action:forward?"Recibido en préstamo":"Cedido en préstamo",group:"Jugadores"}
  ],otherClub:forward?match.to:match.from,exchange:true,heading:"INTERCAMBIO EN PRÉSTAMO CON",sources:match.sources};
 }
+
+/** Explicit exchange of one player and one draft selection.
+ * A selection is a non-person asset, never a player row. No whole-card direction.
+ */
+export function explicitLmpDraftExchange(text:string,viewingClub:string):{rows:PersonRow[];otherClub:string;direction?: "in"|"out";exchange:true;heading:string;draftSelection:{label:string;detail?:string;direction:"in"|"out"}}|null{
+ const viewer=canonicalLmpClub(viewingClub);
+ if(!viewer)return null;
+ const raw=text.trim();
+ const pickOut=raw.match(/^(.+?)\s+cede[n]?\s+el derecho de seleccionar en la (primera|segunda|tercera|cuarta|quinta|sexta|séptima|octava|novena|décima) ronda del draft (\d{4})( de jugadores nacionales)?\s+a\s+([^,;]+?),\s*recibiendo a cambio al\s+([^,;]+?)\.?$/iu);
+ const playerOut=pickOut?null:raw.match(/^(.+?)\s+(?:cede[n]?\s+los derechos(?: definitivos)?|informa la cesión de los derechos(?: definitivos)?)\s+(?:del|de)\s+([^,;]+?)\s+(?:al club(?: de b[eé]isbol)?|a)\s+([^,;]+?)(?:,\s*|\s+)recibiendo (?:a|en) cambio (?:el derecho de seleccionar en la |la )(primera|segunda|tercera|cuarta|quinta|sexta|séptima|octava|novena|décima) ronda del draft (\d{4})( de jugadores nacionales)?(?: que había otorgado ([^,;.]+?) en el boletín \d+\/\d{4})?\.?$/iu);
+ if(!pickOut&&!playerOut)return null;
+ const from=canonicalLmpClub(pickOut?pickOut[1]:playerOut![1]),to=canonicalLmpClub(pickOut?pickOut[5]:playerOut![3]);
+ if(!from||!to||from===to||(viewer!==from&&viewer!==to))return null;
+ if(playerOut?.[7]&&canonicalLmpClub(playerOut[7])!==from)return null;
+ const player=(pickOut?pickOut[6]:playerOut![2]).trim();
+ const role=player.match(ROLE)?.[0].trim()??player.match(/\s+\((C|IF|OF|P|PD|PZ)\)$/i)?.[1]??"";
+ const name=explicitName(player);
+ if(!name||canonicalLmpClub(name)||/\b(?:entrenador|coach|mánager|manager|draft|derechos|selección|otros)\b/i.test(player)||/\s+y\s+/i.test(name))return null;
+ if(player.replace(ROLE,"").replace(/\s+\((?:C|IF|OF|P|PD|PZ)\)$/i,"").trim()!==name)return null;
+ const round=(pickOut?pickOut[2]:playerOut![4]).toLowerCase();
+ const year=pickOut?pickOut[3]:playerOut![5];
+ const national=Boolean(pickOut?pickOut[4]:playerOut![6]);
+ const forward=viewer===from;
+ const draftDirection=(Boolean(pickOut)===forward)?"out":"in";
+ return {
+  rows:[{name,role,action:draftDirection==="out"?"Derechos recibidos":"Derechos cedidos",group:"Jugadores"}],
+  otherClub:forward?to:from,exchange:true,heading:"INTERCAMBIO DE DERECHOS Y SELECCIÓN CON",
+  draftSelection:{label:round.charAt(0).toUpperCase()+round.slice(1)+" ronda · Draft "+year,detail:national?"Jugadores nacionales":undefined,direction:draftDirection}
+ };
+}
+

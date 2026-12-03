@@ -1,7 +1,7 @@
 import {movementPeople,hasUnparsedRosterClauses} from "@/lib/movementPeople";
 import styles from "./MovementPeopleDetails.module.css";
-type Props=Parameters<typeof movementPeople>[1]&{description:string;gemini?:boolean;title?:string|null;explicitRows?:ReturnType<typeof movementPeople>;transferView?:boolean};
-export default function MovementPeopleDetails({description,title,explicitRows,transferView=false,...options}:Props){
+type Props=Parameters<typeof movementPeople>[1]&{description:string;gemini?:boolean;title?:string|null;explicitRows?:ReturnType<typeof movementPeople>;transferView?:boolean;draftSelection?:{label:string;detail?:string;direction:"in"|"out"}};
+export default function MovementPeopleDetails({description,title,explicitRows,transferView=false,draftSelection,...options}:Props){
  const rows=explicitRows??movementPeople(description,options);
  const partial=!transferView&&hasUnparsedRosterClauses(description,options);
  // The shared card owns the visible statement for transfers; do not repeat it here.
@@ -17,6 +17,13 @@ export default function MovementPeopleDetails({description,title,explicitRows,tr
    <small className={styles.action} data-tone={rank(row.action)===0?"out":rank(row.action)===1?"in":"neutral"}>{row.action}</small>
   </div>)}</section>:null;
  })}
+ {transferView&&draftSelection&&<section aria-label="Selección del Draft" className={styles.group}>
+  <div className={styles.heading}>Selección del Draft</div>
+  <div className={styles.row} data-movement-draft-selection={draftSelection.label}>
+   <span className={styles.person}><strong>{draftSelection.label}</strong>{draftSelection.detail&&<small>{draftSelection.detail}</small>}</span>
+   <small className={styles.action} data-tone={draftSelection.direction}>{draftSelection.direction==="out"?"Selección cedida":"Selección recibida"}</small>
+  </div>
+ </section>}
  {!transferView&&(partial?<div className={styles.original}><small>Comunicado completo · desglose parcial</small><p>{description}</p></div>:<details className={styles.original}><summary>Ver comunicado completo</summary><p>{description}</p></details>)}
  </>}
  </div>;
