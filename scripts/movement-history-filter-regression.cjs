@@ -130,3 +130,34 @@ assert.equal(movementPeople("Tampa Bay Rays registró un intercambio relacionado
 assert.equal(movementPeople("Tampa Bay Rays registró un intercambio relacionado con Nick Fortes (receptor).",{league:"MLB",player:"Nick Fortes",label:"Intercambio",direction:"sent"})[0].action,"Cedido en intercambio");
 assert.ok(movementDescription({...rights,description:"",title:null,people:rightsExample.rows}).includes("Miguel Guzmán"));
 console.log("Shared trade statement order, full text and structured player rows: OK");
+
+ // Recover only an explicit single-player definitive transfer with missing metadata.
+ const {recoverLmbDefinitiveRights}=require("../lib/lmbMovementPresentation.ts");
+ const {findLmbClubByName}=require("../lib/lmbClubs.ts");
+ const lmbArchive=require("../data/lmb-movement-archive.json");
+ const balbino=lmbArchive.clubs.bravos.find(x=>x.description.includes("Balbino Rafael Fuenmayor Piña"));
+ assert.ok(balbino);assert.equal(balbino.direction,undefined);
+ const recover=(item=balbino,slug="bravos")=>recoverLmbDefinitiveRights(item,slug,findLmbClubByName);
+ const incoming=recover();
+ assert.deepEqual(incoming.transfer,{direction:"in",otherClub:"Acereros de Monclova",heading:"DERECHOS RECIBIDOS DE"});
+ assert.deepEqual(incoming.rows,[{name:"Balbino Rafael Fuenmayor Piña",role:"jugador de cuadro",action:"Derechos recibidos",group:"Jugadores"}]);
+ assert.equal(recover(balbino,"acereros").rows[0].action,"Derechos cedidos");
+ assert.equal(recover(balbino,"leones"),undefined);
+ assert.equal(recover({...balbino,direction:"out"}),undefined);
+ assert.equal(recover({...balbino,otherClub:"Leones de Yucatán"}),undefined);
+ assert.equal(recover({...balbino,exchange:true}),undefined);
+ assert.equal(recover({...balbino,url:"https://example.com/boletin"}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description.replace("Acereros de Monclova","Club desconocido")}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description.replace("Balbino Rafael Fuenmayor Piña","José Ángel Chávez y Juan Pérez")}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description.replace("jugador de cuadro","entrenador")}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description.replace("cede de manera definitiva los derechos de","asigna en préstamo a")}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description.replace("cede de manera definitiva","no cede de manera definitiva")}),undefined);
+ assert.equal(recover({...balbino,description:balbino.description+" El club Bravos de León cede los derechos de otro jugador."}),undefined);
+ const enriched={...rights,description:balbino.description,transfer:incoming.transfer,people:incoming.rows,transferRows:incoming.rows};
+ assert.deepEqual(projectMovementCards([enriched])[0].typeIds,["activation","trade"]);
+ assert.equal(movementDescription(enriched),balbino.description);
+ assert.equal(movementTextParts(balbino.description,incoming.rows.map(x=>x.name)).map(x=>x.text).join(""),balbino.description);
+ const lmbAdapter=fs.readFileSync("lib/lmbMovementCards.ts","utf8");
+ assert.ok(lmbAdapter.includes("recoverLmbDefinitiveRights(item,slug,findLmbClubByName)"));
+ assert.ok(lmbAdapter.includes("transferRows:recovered?.rows"));
+ console.log("LMB definitive rights metadata recovery: OK");
