@@ -363,3 +363,31 @@ assert.equal(movementTextParts(staffRightsFixture.description,["José Ángel Ch�
 assert.ok(lmbAdapter.includes("recoverLmbStaffRights(item,slug,findLmbClubByName)"));
 assert.ok(lmbAdapter.includes('staff:isStaff&&!staffTransfer?'));
 console.log("LMB explicit coaching staff rights: OK");
+ 
+// Prevent incidental "procedente" from becoming a trade, without modifying archives.
+const {hasLmbTransferSignal,recoverLmbInjuredListLabel}=require("../lib/lmbMovementPresentation.ts");
+const injuredFalsePositives=[{"slug":"sultanes","name":"Richard Agustín Rodríguez","ids":["injured-list"],"item":{"type":"Traspaso o derechos","date":"2026-07-16","title":"Richard Agustín Rodríguez","description":"Coloca a Richard Agustín Rodríguez (D/D, P, Santiago, República Dominicana) en su lista de jugadores no nacidos en México, procedente de su lista de lesionados de 15 días.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-16-de-julio-de-2026"}},{"slug":"bravos","name":"Francisco Alberto Pérez","ids":["activation","injured-list"],"item":{"type":"Traspaso o derechos","date":"2026-05-23","title":"Francisco Alberto Pérez","description":"Coloca a Francisco Alberto Pérez #64 (Z/S, P, Loma de Cabrera, Venezuela) en su lista de jugadores no nacidos en México (procedente de su lista de jugadores lesionados de 15 días) y lo activa en la plantilla.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-23-de-mayo-de-2026"}},{"slug":"conspiradores","name":"Stephen Gonsálvez","ids":["injured-list"],"item":{"type":"Traspaso o derechos","date":"2026-07-17","title":"Stephen Gonsálvez","description":"Coloca a Stephen Gonsálvez (Z/Z, P, California) en su lista de jugadores no nacidos en México, procedente de su lista de lesionados de 15 días.","url":"https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-17-de-julio-de-2026"}}];
+for(const {item,name,ids} of injuredFalsePositives){
+ assert.equal(hasLmbTransferSignal(item.description),false);
+ const corrected=recoverLmbInjuredListLabel(item);
+ assert.equal(corrected,"Lista de lesionados");
+ const projected=projectMovementCards([{...rights,transfer:undefined,transferRows:undefined,label:corrected,description:item.description,title:name,people:movementPeople(item.description,{league:"LMB"})}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,ids);
+ assert.equal(movementDescription(projected[0]),item.description);
+ assert.equal(recoverLmbInjuredListLabel({...item,direction:"in"}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,otherClub:"Leones de Yucatán"}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,exchange:true}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,sourceKind:"official-appointment"}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,url:"https://example.com/boletin"}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,description:item.description+" El club cede los derechos de Juan Pérez."}),undefined);
+ assert.equal(recoverLmbInjuredListLabel({...item,description:item.description.replace("Coloca a","No coloca a")}),undefined);
+}
+for(const text of ["cede","cedió","cedieron","cedidos","cesión","derechos","préstamo","préstamos",balbino.description,twoRights.description,shortRights.description,recallFixture.description,mixedLoanRights.description,staffRightsFixture.description])assert.equal(hasLmbTransferSignal(text),true,text);
+for(const text of ["procedente","procedentes","procedimiento","procedencia","antecedentes"])assert.equal(hasLmbTransferSignal(text),false,text);
+assert.equal(recoverLmbInjuredListLabel(balbino),undefined);
+assert.equal(recoverLmbInjuredListLabel(mixedLoanRights),undefined);
+assert.ok(lmbAdapter.includes("recoverLmbInjuredListLabel(item)"));
+assert.ok(lmbAdapter.includes("correctedListLabel?undefined:recovered?.transfer"));
+assert.ok(fs.readFileSync("lib/lmbMovements.ts","utf8").includes('if (hasLmbTransferSignal(text)) return "Traspaso o derechos";'));
+console.log("LMB injured-list false-positive prevention: OK");

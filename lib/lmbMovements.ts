@@ -1,4 +1,5 @@
 import savedLmb from "../data/lmb-movement-archive.json" with { type: "json" };
+import {hasLmbTransferSignal} from "./lmbMovementPresentation";
 import {historyKey,mergeMovementHistory} from "./movementArchiveMerge";
 import { ALGODONEROS_MOVEMENTS } from "./algodonerosProfile";
 import { LMB_CLUB_DIRECTORY } from "./lmbClubs";
@@ -211,7 +212,7 @@ function rightsTransfer(entry: string, headingAliases: readonly string[]): {
 
 function classification(text: string): string {
   if (/academia rookie/i.test(text)) return "Academia de novatos";
-  if (/ced[ei]|cesi[oó]n|derechos|pr[eé]stamo/i.test(text)) return "Traspaso o derechos";
+  if (hasLmbTransferSignal(text)) return "Traspaso o derechos";
   if (/cuerpo t[eé]cnico|m[aá]nager|coach|trainers?|batboys?|clubby|traductor/i.test(text)) return "Cuerpo técnico";
   if (/da de baja|waiver/i.test(text)) return "Baja de lista";
   if (/lesionados/i.test(text)) return "Lista de lesionados";

@@ -273,3 +273,28 @@ export function recoverLmbStaffRights(
   };
 }
 
+/** Match full transaction words, never "procedente"/"procedencia". */
+export function hasLmbTransferSignal(text:string):boolean {
+  return /\b(?:ced(?:e|en|er|er[aá]n?|i[oó]|ieron|ido|ida|idos|idas|iendo)|cesi[oó]n|derechos|pr[eé]stamos?)\b/i.test(text);
+}
+
+/** Correct only the proven historical false-positive pattern in presentation.
+ * Do not reinterpret genuine transfers, mixed bulletins or structured metadata.
+ */
+export function recoverLmbInjuredListLabel(item:{
+  type:string;description:string;url:string;direction?:"in"|"out";otherClub?:string;exchange?:boolean;sourceKind?:string;
+}):string|undefined {
+  if(item.direction||item.otherClub||item.exchange||item.sourceKind||
+    !/^(?:Traspaso o derechos|Cesión de derechos)$/i.test(item.type)||
+    !/^https:\/\/lmb\.com\.mx\/noticias\/lmb-movimientos-en-listas-de-reserva-[a-z0-9-]+\/?$/i.test(item.url)||
+    hasLmbTransferSignal(item.description))return undefined;
+  // This is an internal list move, optionally followed by explicit activation.
+  const match=item.description.trim().match(/^Coloca a\s+([^,;().]+?)\s*(?:#\d+\s*)?\(([^()]+)\)\s+en su lista de jugadores (?:no )?nacidos en México(?:,\s+procedente de su lista de (?:jugadores )?lesionados(?: de)? \d+ días|\s+\(procedente de su lista de (?:jugadores )?lesionados(?: de)? \d+ días\))(?:\s+y lo activa en (?:la plantilla|roster))?\.?$/iu);
+  if(!match)return undefined;
+  const name=match[1].trim().replace(/\s+#\d+$/u,"");
+  const role=match[2].split(",")[1]?.trim()??"";
+  if(!/^\p{Lu}[\p{L}'’\-]*(?:\s+(?:(?:de|del|la|los)\s+)*\p{Lu}[\p{L}'’\-]*){1,4}$/u.test(name)||
+    !/^(?:P|C|IF|OF|OF-IF|IF-OF|jugador de cuadro|jardinero|receptor|lanzador(?: derecho| zurdo)?)$/i.test(role))return undefined;
+  return "Lista de lesionados";
+}
+
