@@ -479,3 +479,31 @@ assert.equal(explicitLmpLoan("Charros de Jalisco y Jaguares de Nayarit informan 
 assert.equal(explicitLmpLoan("Naranjeros de Hermosillo ceden los derechos definitivos del jardinero José Cardona a Yaquis de Cd. Obregón, recibiendo a cambio al jugador de cuadro Víctor Mendoza y el jardinero Miguel Guzmán.","Naranjeros de Hermosillo"),null);
 assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpLoan(item.description,clubName)"));
 console.log("LMP explicit temporary loans: OK");
+ 
+// Corroborated ambiguous loan exchanges: dates and complete statements must match.
+const {verifiedLmpLoanExchange}=require("../lib/lmpMovementCardDetails.ts");
+const verifiedLoanFixtures=[{"date":"2026-11-05","description":"Charros de Jalisco y Jaguares de Nayarit informan el intercambio en vía préstamo de Antonio Alemao Hernández y Omar Sainz.","from":"Charros de Jalisco","to":"Jaguares de Nayarit","sent":"Antonio Alemao Hernández","received":"Omar Sainz","sentRole":"lanzador zurdo","receivedRole":"lanzador zurdo","sources":["https://www.charrosjalisco.com/noticias/untitled-26","https://jaguaresdenayarit.com/noticias/alemao-hernandez-llega-a-jaguares/"]},{"date":"2026-10-24","description":"Algodoneros de Guasave y Venados de Mazatlán informan el intercambio en préstamo por el resto de la temporada de Orlando Piña y Juan Mora.","from":"Algodoneros de Guasave","to":"Venados de Mazatlán","sent":"Orlando Piña","received":"Juan Mora","sentRole":"jugador de cuadro","receivedRole":"jugador de cuadro","sources":["https://losalgodoneros.com/juan-mora-es-nuevo-algodonero-al-llegar-en-cambio-desde-venados/","https://www.venados.com/venados-da-la-bienvenida-a-orlando-pina-y-anuncia-movimientos-en-su-cuerpo-tecnico/"]}];
+for(const fixture of verifiedLoanFixtures){
+ const result=verifiedLmpLoanExchange(fixture.description,fixture.date,fixture.from);
+ assert.ok(result);
+ assert.equal(result.otherClub,fixture.to);
+ assert.equal(result.direction,undefined);
+ assert.equal(result.exchange,true);
+ assert.deepEqual(result.rows.map(x=>[x.name,x.action]),[[fixture.sent,"Cedido en préstamo"],[fixture.received,"Recibido en préstamo"]]);
+ assert.deepEqual(result.sources,fixture.sources);
+ const reverse=verifiedLmpLoanExchange(fixture.description,fixture.date,fixture.to);
+ assert.equal(reverse.otherClub,fixture.from);
+ assert.deepEqual(reverse.rows.map(x=>[x.name,x.action]),[[fixture.sent,"Recibido en préstamo"],[fixture.received,"Cedido en préstamo"]]);
+ assert.equal(verifiedLmpLoanExchange(fixture.description,"2025-11-05",fixture.from),null);
+ assert.equal(verifiedLmpLoanExchange(fixture.description,fixture.date,"Tomateros de Culiacán"),null);
+ assert.equal(verifiedLmpLoanExchange(fixture.description.replace(fixture.sent,"Juan Pérez"),fixture.date,fixture.from),null);
+ assert.equal(verifiedLmpLoanExchange(fixture.description+" Además, otra operación.",fixture.date,fixture.from),null);
+ assert.equal(verifiedLmpLoanExchange(fixture.description.replace(" y "," no y "),fixture.date,fixture.from),null);
+ const projected=projectMovementCards([{...rights,league:"LMP",description:fixture.description,transfer:result,people:result.rows,transferRows:result.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["trade"]);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+ assert.equal(movementTextParts(fixture.description,result.rows.map(x=>x.name)).filter(x=>x.bold).length,2);
+}
+assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("verifiedLmpLoanExchange(item.description,item.date,clubName)"));
+console.log("LMP corroborated reciprocal loans: OK");

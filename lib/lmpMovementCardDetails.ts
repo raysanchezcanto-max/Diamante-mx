@@ -125,3 +125,48 @@ export function explicitLmpLoan(text:string,viewingClub:string):{rows:PersonRow[
  return {rows,otherClub:viewer===from?to:from,direction:second?undefined:direction,exchange:Boolean(second),heading:second?"INTERCAMBIO EN PRÉSTAMO CON":direction==="out"?"CEDIDO EN PRÉSTAMO A":"RECIBIDO EN PRÉSTAMO DE"};
 }
 
+/** Corroborated exceptions: official roster bulletins name the participants
+ * but not their individual direction. Only exact dated statements qualify.
+ * The two institutional sources per record independently establish direction.
+ */
+const VERIFIED_LMP_LOAN_EXCHANGES=[
+  {
+    "date": "2026-11-05",
+    "description": "Charros de Jalisco y Jaguares de Nayarit informan el intercambio en vía préstamo de Antonio Alemao Hernández y Omar Sainz.",
+    "from": "Charros de Jalisco",
+    "to": "Jaguares de Nayarit",
+    "sent": "Antonio Alemao Hernández",
+    "received": "Omar Sainz",
+    "sentRole": "lanzador zurdo",
+    "receivedRole": "lanzador zurdo",
+    "sources": [
+      "https://www.charrosjalisco.com/noticias/untitled-26",
+      "https://jaguaresdenayarit.com/noticias/alemao-hernandez-llega-a-jaguares/"
+    ]
+  },
+  {
+    "date": "2026-10-24",
+    "description": "Algodoneros de Guasave y Venados de Mazatlán informan el intercambio en préstamo por el resto de la temporada de Orlando Piña y Juan Mora.",
+    "from": "Algodoneros de Guasave",
+    "to": "Venados de Mazatlán",
+    "sent": "Orlando Piña",
+    "received": "Juan Mora",
+    "sentRole": "jugador de cuadro",
+    "receivedRole": "jugador de cuadro",
+    "sources": [
+      "https://losalgodoneros.com/juan-mora-es-nuevo-algodonero-al-llegar-en-cambio-desde-venados/",
+      "https://www.venados.com/venados-da-la-bienvenida-a-orlando-pina-y-anuncia-movimientos-en-su-cuerpo-tecnico/"
+    ]
+  }
+] as const;
+export function verifiedLmpLoanExchange(text:string,date:string,viewingClub:string):{rows:PersonRow[];otherClub:string;direction?: "in"|"out";exchange:boolean;heading:string;sources:readonly string[]}|null{
+ const viewer=canonicalLmpClub(viewingClub);
+ const normalize=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
+ const match=VERIFIED_LMP_LOAN_EXCHANGES.find(x=>x.date===date&&normalize(x.description)===normalize(text));
+ if(!match||(viewer!==match.from&&viewer!==match.to))return null;
+ const forward=viewer===match.from;
+ return {rows:[
+  {name:match.sent,role:match.sentRole,action:forward?"Cedido en préstamo":"Recibido en préstamo",group:"Jugadores"},
+  {name:match.received,role:match.receivedRole,action:forward?"Recibido en préstamo":"Cedido en préstamo",group:"Jugadores"}
+ ],otherClub:forward?match.to:match.from,exchange:true,heading:"INTERCAMBIO EN PRÉSTAMO CON",sources:match.sources};
+}
