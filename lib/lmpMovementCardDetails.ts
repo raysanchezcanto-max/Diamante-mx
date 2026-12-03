@@ -157,6 +157,20 @@ const VERIFIED_LMP_LOAN_EXCHANGES=[
       "https://losalgodoneros.com/juan-mora-es-nuevo-algodonero-al-llegar-en-cambio-desde-venados/",
       "https://www.venados.com/venados-da-la-bienvenida-a-orlando-pina-y-anuncia-movimientos-en-su-cuerpo-tecnico/"
     ]
+  },
+  {
+    "date": "2026-11-04",
+    "description": "Tomateros de Culiacán y Yaquis de Obregón intercambian vía préstamo a Edgar Torres y Fernando Flores, respectivamente. Siendo activados ambos en los plantillas de los equipos.",
+    "from": "Tomateros de Culiacán",
+    "to": "Yaquis de Obregón",
+    "sent": "Edgar Torres",
+    "received": "Fernando Flores",
+    "sentRole": "lanzador zurdo",
+    "receivedRole": "receptor",
+    "sources": [
+      "https://editor.lmp.mx/explotan-maderos-yaquis/",
+      "https://tomateros.com.mx/es/noticias/con-gran-remontada-culiacan-vence-en-entradas-extras-a-nayarit"
+    ]
   }
 ] as const;
 export function verifiedLmpLoanExchange(text:string,date:string,viewingClub:string):{rows:PersonRow[];otherClub:string;direction?: "in"|"out";exchange:boolean;heading:string;sources:readonly string[]}|null{

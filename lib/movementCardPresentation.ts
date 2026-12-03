@@ -80,6 +80,8 @@ export function classifyMovementCard(row:CardData):MovementType[]{
   if(row.league!=="MLB"){
    const raw=norm(row.description);
    if(/\b(?:lo activa|los activa|la activa|las activa|activa a|activa al|activando a|activando al)\b/.test(raw))add("activation");
+   // LMP reciprocal loan with explicit completed activation of both players.
+   if(row.league==="LMP"&&row.transfer.exchange&&row.transferRows?.length===2&&row.transferRows.every(p=>/^(?:Cedido|Recibido) en préstamo$/.test(p.action))&&/\.\s*siendo activados ambos en (?:los|las) plantillas de los equipos\.?$/.test(raw))add("activation");
    if(/\b(?:lo desactiva|lo inactiva|desactiva a|desactiva al|inactiva a|inactiva al|desactivando a|inactivando a)\b/.test(raw))add("inactivation");
    if(/\bda(?:n|mos)? de alta\b/.test(raw))add(row.league==="LMB"?"list-add":"activation");
    if(/\bda(?:n|mos)? de baja\b/.test(raw))add(row.league==="LMB"?"list-remove":"roster-removal");

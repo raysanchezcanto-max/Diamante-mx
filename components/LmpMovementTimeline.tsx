@@ -21,7 +21,7 @@ export default function LmpMovementTimeline({movements,logo,sourceUrl,clubName,g
   const originalPeople=movementPeople(rosterText,{league:"LMP"});
   const playerRows=originalPeople.filter(row=>row.group==="Jugadores");
   const staff=isStaff||presentation.type==="Cuerpo técnico"||staffDetails.hasStaff&&!playerRows.length;
-  const verifiedLoan=!staff&&presentation.type==="Traspaso o derechos"?verifiedLmpLoanExchange(item.description,item.date,clubName):null;
+  const verifiedLoan=!staff?verifiedLmpLoanExchange(item.description,item.date,clubName):null;
   const explicitLoan=verifiedLoan??(!staff&&presentation.type==="Traspaso o derechos"?explicitLmpLoan(item.description,clubName):null);
   const explicitRights=!explicitLoan&&!staff&&presentation.type==="Traspaso o derechos"?explicitLmpRights(item.description,clubName):null;
   const safeFallback=transfer&&canonicalLmpClub(transfer.otherClub)&&canonicalLmpClub(transfer.otherClub)!==clubName&&item.description.startsWith(clubName)?transfer:null;
@@ -30,7 +30,7 @@ export default function LmpMovementTimeline({movements,logo,sourceUrl,clubName,g
   const staffPerson=staffDetails.rows.length===1?staffDetails.rows[0]:undefined;
   const label=staff?(event?.kind==="appointment"?"Cuerpo técnico · "+staffEventLabel(event.kind):"Cuerpo técnico"):transfer||explicitRights||explicitLoan?"Traspaso o derechos":presentation.type;
   const links=[{url:isStaff?(item.sourceUrl??sourceUrl):sourceUrl,text:isStaff?"Consultar anuncio oficial LMP":"Consultar registro oficial LMP"}];
-  if(verifiedLoan)for(const url of verifiedLoan.sources)if(!links.some(link=>link.url===url))links.push({url,text:"Consultar confirmación oficial del club"});
+  if(verifiedLoan)for(const url of verifiedLoan.sources)if(!links.some(link=>link.url===url))links.push({url,text:"Consultar confirmación oficial"});
   return {key:item.date+"-"+index,league:"LMP",club:clubName,date:item.date,label,title:event?.person??item.person??(staffPerson?.name??(transfer?title:null)),description:item.description,people,partial:hasUnparsedRosterClauses(rosterText,{league:"LMP",staff})||(staffDetails.hasStaff&&!staffDetails.complete),links,officialRegister:!isStaff,transferRows:explicitLoan?.rows??(explicitRights?.rows.length?explicitRights.rows:undefined),
    transfer:staff?undefined:explicitLoan?{direction:explicitLoan.direction,otherClub:explicitLoan.otherClub,heading:explicitLoan.heading,exchange:explicitLoan.exchange}:explicitRights?{direction,otherClub:explicitRights.otherClub,heading:explicitRights.exchange?"INTERCAMBIO DE DERECHOS CON":direction==="out"?"DERECHOS CEDIDOS A":"DERECHOS RECIBIDOS DE",exchange:explicitRights.exchange}:safeFallback?{direction,otherClub:canonicalLmpClub(safeFallback.otherClub),heading:safeFallback.label}:presentation.type==="Traspaso o derechos"?{heading:""}:undefined,
    staff:staff?{name:event?.person??item.person??staffPerson?.name??"",role:staffRole(event?.role??staffPerson?.role??item.description),action:event?verifiedStaffAction(event.kind):staffPerson?.action==="Interino"?"interim":staffAction(item.description),source:isStaff?"announcement":"register",official:isStaff?Boolean(event):true}:undefined};

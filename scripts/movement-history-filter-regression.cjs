@@ -507,3 +507,25 @@ for(const fixture of verifiedLoanFixtures){
 }
 assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("verifiedLmpLoanExchange(item.description,item.date,clubName)"));
 console.log("LMP corroborated reciprocal loans: OK");
+ 
+// A reciprocal loan with completed activation keeps both categories, not duplicate cards.
+const activatedLoanFixture={"date":"2026-11-04","description":"Tomateros de Culiacán y Yaquis de Obregón intercambian vía préstamo a Edgar Torres y Fernando Flores, respectivamente. Siendo activados ambos en los plantillas de los equipos.","from":"Tomateros de Culiacán","to":"Yaquis de Obregón","sent":"Edgar Torres","received":"Fernando Flores","sentRole":"lanzador zurdo","receivedRole":"receptor","sources":["https://editor.lmp.mx/explotan-maderos-yaquis/","https://tomateros.com.mx/es/noticias/con-gran-remontada-culiacan-vence-en-entradas-extras-a-nayarit"]};
+const activatedLoan=verifiedLmpLoanExchange(activatedLoanFixture.description,activatedLoanFixture.date,activatedLoanFixture.from);
+assert.ok(activatedLoan);
+assert.deepEqual(activatedLoan.rows.map(x=>[x.name,x.action]),[["Edgar Torres","Cedido en préstamo"],["Fernando Flores","Recibido en préstamo"]]);
+assert.equal(activatedLoan.otherClub,"Yaquis de Obregón");
+assert.equal(activatedLoan.direction,undefined);
+assert.deepEqual(verifiedLmpLoanExchange(activatedLoanFixture.description,activatedLoanFixture.date,activatedLoanFixture.to).rows.map(x=>x.action),["Recibido en préstamo","Cedido en préstamo"]);
+const activatedLoanCard={...rights,league:"LMP",label:"Traspaso o derechos",description:activatedLoanFixture.description,transfer:activatedLoan,people:activatedLoan.rows,transferRows:activatedLoan.rows};
+const activatedLoanProjected=projectMovementCards([activatedLoanCard]);
+assert.equal(activatedLoanProjected.length,1);
+assert.deepEqual(activatedLoanProjected[0].typeIds,["activation","trade"]);
+assert.equal(movementDescription(activatedLoanProjected[0]),activatedLoanFixture.description);
+assert.equal(movementTextParts(activatedLoanFixture.description,activatedLoan.rows.map(x=>x.name)).filter(x=>x.bold).length,2);
+assert.deepEqual(projectMovementCards([{...activatedLoanCard,description:activatedLoanFixture.description.replace("Siendo activados ambos","Pudiendo ser activados ambos")}])[0].typeIds,["trade"]);
+assert.deepEqual(projectMovementCards([{...activatedLoanCard,description:activatedLoanFixture.description.replace("Siendo activados ambos","No siendo activados ambos")}])[0].typeIds,["trade"]);
+assert.equal(verifiedLmpLoanExchange(activatedLoanFixture.description,"2025-11-04",activatedLoanFixture.from),null);
+assert.equal(verifiedLmpLoanExchange(activatedLoanFixture.description,activatedLoanFixture.date,"Charros de Jalisco"),null);
+assert.equal(verifiedLmpLoanExchange(activatedLoanFixture.description.replace(", respectivamente",""),activatedLoanFixture.date,activatedLoanFixture.from),null);
+assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("const verifiedLoan=!staff?verifiedLmpLoanExchange"));
+console.log("LMP reciprocal loan with explicit activation: OK");
