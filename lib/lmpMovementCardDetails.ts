@@ -215,3 +215,27 @@ export function explicitLmpDraftExchange(text:string,viewingClub:string):{rows:P
  };
 }
 
+/** A return is not a definitive rights assignment. Club and league pool are
+ * separate destinations; only the documented prior loan qualifies as a loan return.
+ */
+export function explicitLmpReturn(text:string,date:string,viewingClub:string):{rows:PersonRow[];otherClub?:string;direction:"in"|"out";heading:string;priorLoan?:boolean;pool:boolean}|null{
+ const viewer=canonicalLmpClub(viewingClub);
+ if(!viewer)return null;
+ const raw=text.trim();
+ const pool=raw.match(/^(.+?)\s+devuelve a la bolsa de la liga a\s+([^,;]+?)\.?$/iu);
+ const club=pool?null:raw.match(/^(.+?)\s+devuelve al\s+((?:lanzador(?: derecho| zurdo)?|jugador de cuadro|jardinero|receptor)\s+.+?)\s+a\s+([^,;]+?)\.?$/iu);
+ if(!pool&&!club)return null;
+ const from=canonicalLmpClub(pool?pool[1]:club![1]),to=club?canonicalLmpClub(club[3]):null;
+ if(!from||(pool?viewer!==from:!to||from===to||(viewer!==from&&viewer!==to)))return null;
+ const person=(pool?pool[2]:club![2]).trim();
+ const role=person.match(ROLE)?.[0].trim()??person.match(/\s+\((C|IF|OF|P|PD|PZ)\)$/i)?.[1]??"";
+ const name=explicitName(person);
+ if(!name||canonicalLmpClub(name)||/\b(?:entrenador|coach|mánager|manager|draft|derechos|selección|otros|bolsa)\b/i.test(person)||/\s+y\s+/i.test(name))return null;
+ if(person.replace(ROLE,"").replace(/\s+\((?:C|IF|OF|P|PD|PZ)\)$/i,"").trim()!==name)return null;
+ // Exact historical return backed by Águilas' archived 2025-12-11 loan bulletin.
+ const priorLoan=date==="2026-08-31"&&raw.normalize("NFC")==="Jaguares de Nayarit devuelve al jugador de cuadro Luis Santos a Águilas de Mexicali";
+ const direction=viewer===from?"out":"in";
+ const action=pool?"Devuelto a la Bolsa de la Liga":priorLoan?(direction==="out"?"Devuelto tras préstamo":"Recibido de vuelta tras préstamo"):(direction==="out"?"Devuelto a otro club":"Recibido por devolución");
+ return {rows:[{name,role,action,group:"Jugadores"}],otherClub:pool?undefined:(direction==="out"?to!:from),direction,heading:pool?"":priorLoan?(direction==="out"?"DEVUELTO TRAS PRÉSTAMO A":"RECIBIDO DE VUELTA DE"):(direction==="out"?"DEVUELTO A":"RECIBIDO POR DEVOLUCIÓN DE"),priorLoan,pool:Boolean(pool)};
+}
+

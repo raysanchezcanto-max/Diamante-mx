@@ -19,6 +19,7 @@ export default function ClubMovementCard({item,logo,gemini=true}:{item:CardData;
    <div style={{flex:1,minWidth:0}}>
     <div className={"movementPeopleDetails "+cardStyles.statement}><p>{movementTextParts(description,statementNames).map((part,i)=>part.bold?<strong key={i}>{part.text}</strong>:part.text)}</p>{!transfer&&item.registrationDate&&<p>Registrado oficialmente en la {item.league} el {dateLabel(item.registrationDate)}.</p>}</div>
     {transfer&&<MovementPeopleDetails {...transferOptions} description={description} gemini={gemini} explicitRows={transferRows} transferView draftSelection={transfer.draftSelection}/>}
+    {!transfer&&item.detailRows?.length?<MovementPeopleDetails {...transferOptions} description={description} gemini={gemini} explicitRows={item.detailRows} transferView/>:null}
     {transfer?.otherClub&&<div className="clubMovementDirection" data-direction={transfer.exchange?undefined:direction}>
      <span>{gemini&&!transfer.exchange&&direction?(direction==="out"?"→ ":"← "):""}{transfer.heading}</span>
      {gemini&&<MovementCounterpartLogo league={item.league} name={transfer.otherClub}/>}

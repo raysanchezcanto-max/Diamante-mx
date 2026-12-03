@@ -563,3 +563,39 @@ assert.equal(explicitLmpDraftExchange(lmpLoanFixtures[0].description,lmpLoanFixt
 assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpDraftExchange(item.description,clubName)"));
 assert.ok(fs.readFileSync("components/MovementPeopleDetails.tsx","utf8").includes("data-movement-draft-selection={draftSelection.label}"));
 console.log("LMP player-for-draft-selection exchanges: OK");
+ 
+// Explicit returns: prior loan corroboration, club return without inferred rights, and league pool.
+const {explicitLmpReturn}=require("../lib/lmpMovementCardDetails.ts");
+const lmpReturnFixtures=[{"date":"2026-08-31","description":"Jaguares de Nayarit devuelve al jugador de cuadro Luis Santos a Águilas de Mexicali","name":"Luis Santos","other":"Águilas de Mexicali","action":"Devuelto tras préstamo"},{"date":"2026-08-25","description":"Jaguares de Nayarit devuelve a la BOLSA DE LA LIGA a Aarón Ramírez (PD).","name":"Aarón Ramírez","other":null,"action":"Devuelto a la Bolsa de la Liga"},{"date":"2026-07-17","description":"Jaguares de Nayarit devuelve al receptor Heber Villalobos a Algodoneros de Guasave.","name":"Heber Villalobos","other":"Algodoneros de Guasave","action":"Devuelto a otro club"}];
+const lmpReturnPriorLoan={"date":"2025-12-11","description":"Águilas de Mexicali otorga en préstamo para las temporadas 2025-26 y 2026-27 a Luis Santos (IF) al club Jaguares de Nayarit."};
+assert.equal(explicitLmpLoan(lmpReturnPriorLoan.description,"Jaguares de Nayarit").otherClub,"Águilas de Mexicali");
+for(const fixture of lmpReturnFixtures){
+ const returned=explicitLmpReturn(fixture.description,fixture.date,"Jaguares de Nayarit");
+ assert.ok(returned,fixture.name);
+ assert.equal(returned.direction,"out");
+ assert.equal(returned.otherClub,fixture.other??undefined);
+ assert.equal(returned.pool,!fixture.other);
+ assert.equal(returned.priorLoan,fixture.name==="Luis Santos");
+ assert.deepEqual(returned.rows.map(row=>[row.name,row.action]),[[fixture.name,fixture.action]]);
+ if(fixture.other){
+  const reverse=explicitLmpReturn(fixture.description,fixture.date,fixture.other);
+  assert.equal(reverse.direction,"in");
+  assert.equal(reverse.otherClub,"Jaguares de Nayarit");
+  assert.equal(reverse.rows[0].action,fixture.name==="Luis Santos"?"Recibido de vuelta tras préstamo":"Recibido por devolución");
+ }else assert.equal(returned.heading,"");
+ assert.equal(explicitLmpReturn(fixture.description,fixture.date,"Tomateros de Culiacán"),null);
+ assert.equal(explicitLmpReturn(fixture.description.replace("devuelve","no devuelve"),fixture.date,"Jaguares de Nayarit"),null);
+ assert.equal(explicitLmpReturn(fixture.description+" Además, otra operación.",fixture.date,"Jaguares de Nayarit"),null);
+ const projected=projectMovementCards([{...rights,league:"LMP",label:returned.pool?"Actualización de plantilla":"Traspaso o derechos",description:fixture.description,player:fixture.name,transfer:returned.pool?undefined:returned,people:returned.rows,detailRows:returned.pool?returned.rows:undefined,transferRows:returned.pool?undefined:returned.rows}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,[returned.pool?"roster-update":"trade"]);
+ assert.deepEqual(movementCardFilterGroups(projected[0]),["players"]);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+ assert.equal(movementTextParts(fixture.description,returned.rows.map(x=>x.name)).filter(x=>x.bold).length,1);
+}
+assert.equal(explicitLmpReturn(lmpReturnFixtures[0].description,"2026-09-01","Jaguares de Nayarit").priorLoan,false);
+assert.equal(explicitLmpReturn("Jaguares de Nayarit devuelve al entrenador Juan Pérez a Águilas de Mexicali.","2026-08-31","Jaguares de Nayarit"),null);
+assert.equal(explicitLmpReturn("Jaguares de Nayarit devuelve al receptor Juan Pérez a Jaguares de Nayarit.","2026-08-31","Jaguares de Nayarit"),null);
+assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpReturn(item.description,item.date,clubName)"));
+assert.ok(fs.readFileSync("components/ClubMovementCard.tsx","utf8").includes("!transfer&&item.detailRows?.length"));
+console.log("LMP club and league pool returns: OK");
