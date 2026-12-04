@@ -1,4 +1,5 @@
 import ClubMovementTimeline from "@/components/ClubMovementTimeline";
+import { projectVerifiedMlbTrades } from "@/lib/mlbVerifiedTradePresentation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStandings } from "@/lib/mlb";
@@ -352,10 +353,10 @@ export default async function MlbClubProfile({ params, searchParams }: PageProps
             Consultar movimientos MLB ↗</a>
         </div>
         {transactions?.sourceStatus==="unavailable"&&<small style={{color:"var(--muted)"}}>Fuente reciente no disponible · se conserva el historial archivado.</small>}
-        {transactions?.items.length ? <ClubMovementTimeline logo={logo} gemini={q?.estilo!=="original"} items={transactions.items.map(item=>{
+        {transactions?.items.length ? <ClubMovementTimeline logo={logo} gemini={q?.estilo!=="original"} items={projectVerifiedMlbTrades(transactions.items,club.name).map(item=>{
  const transfer=mlbTransferPresentation(item.label,item.description);
  const rights=item.tradeDirection||transfer||/^(Intercambio|Traspaso)$/i.test(item.label)?{direction:item.tradeDirection??undefined,otherClub:item.tradeCounterpart??transfer?.otherClub,heading:item.tradeDirection==="received"?"RECIBIDO EN INTERCAMBIO":item.tradeDirection==="sent"?"CEDIDO EN INTERCAMBIO":transfer?.label??""}:undefined;
- return {key:item.key,league:"MLB",club:club.name,date:item.date,label:item.isConfirmedRelease?"LIBERACIÓN REGISTRADA":item.label,title:movementPlayerTitle(item.player,item.description||""),description:item.description||item.label,player:item.player,transfer:rights,links:[{url:official+"/roster/transactions",text:"Consultar registro oficial MLB"}]};
+ return {key:item.key,league:"MLB",club:club.name,date:item.date,label:item.isConfirmedRelease?"LIBERACIÓN REGISTRADA":item.label,title:movementPlayerTitle(item.player,item.description||""),description:item.description||item.label,player:item.player,transfer:rights,links:[{url:official+"/roster/transactions",text:"Consultar registro oficial MLB"},...(item.verifiedTradeSource?[{url:item.verifiedTradeSource,text:"Consultar confirmación oficial"}]:[])]};
  })}/> : <div className="clubDirectoryNotice">
           <h3>{COPY.movements.noneTitle}</h3>
           <p>Una consulta vacía no demuestra que no hayan existido movimientos.</p>

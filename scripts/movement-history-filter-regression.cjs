@@ -625,3 +625,38 @@ assert.deepEqual(parseLmpCaptureRecords(originalLmpRaw),[{date:"2026-12-03",desc
 for(const bad of [null,{}, {response:{movements:[]}}, {response:{movements:[{transactionDate:"2026-02-30",description:"Texto"}]}}, {response:{movements:[{transactionDate:"2026-12-03",description:" "}]}}])assert.equal(parseLmpCaptureRecords(bad),null);
 assert.ok(fs.readFileSync("app/api/history/lmp/[club]/route.ts","utf8").includes("parseLmpCaptureRecords(await response.json())"));
 console.log("LMP recent technical notices and raw capture validation: OK");
+
+const {projectVerifiedMlbTrades}=require("../lib/mlbVerifiedTradePresentation.ts");
+const mlbVerifiedRow=(key,club,player,role,dir=null,counter=null)=>({key,date:key.slice(-10),label:"Intercambio",description:club+" registró un intercambio relacionado con "+player+" ("+role+").",player,tradeDirection:dir,tradeCounterpart:counter,isConfirmedSigning:false,isConfirmedWaiverClaim:false,isConfirmedRelease:false});
+const casesMlbVerified=[
+ ["951271-2026-11-27","Arizona Diamondbacks","Tim Tawa","primera base","sent","Pittsburgh Pirates"],
+ ["950804-2026-11-20","Arizona Diamondbacks","Johan Oviedo","lanzador derecho","received","Boston Red Sox"],
+ ["950804-2026-11-20","Boston Red Sox","Johan Oviedo","lanzador derecho","sent","Arizona Diamondbacks"],
+ ["950463-2026-11-17","Baltimore Orioles","Josiah Romeo","lanzador derecho","received","Athletics"],
+ ["951608-2026-12-01","Boston Red Sox","Ryan Lynch","lanzador derecho","received","San Diego Padres"],
+ ["951608-2026-12-01","Boston Red Sox","Kannon Kemp","lanzador derecho","received","San Diego Padres"],
+ ["951608-2026-12-01","Boston Red Sox","Alex Conover","jardinero","received","San Diego Padres"],
+ ["950612-2026-11-18","Boston Red Sox","Angel Roa","lanzador derecho","sent","Tampa Bay Rays"],
+ ["950348-2026-11-17","Boston Red Sox","Kenya Huggins","lanzador derecho","received","Athletics"],
+ ["950357-2026-11-17","Boston Red Sox","Jack Pineda","campocorto","received","Kansas City Royals"],
+ ["947930-2026-11-03","Boston Red Sox","Juan García","lanzador derecho","received","St. Louis Cardinals"],
+ ["947273-2026-10-29","Boston Red Sox","Nate Eaton","jardinero izquierdo","sent","Athletics"]
+];
+for(const [key,club,player,role,dir,other] of casesMlbVerified){
+ const row=mlbVerifiedRow(key,club,player,role),p=projectVerifiedMlbTrades([row],club)[0];
+ assert.equal(p.tradeDirection,dir);assert.equal(p.tradeCounterpart,other);assert.ok(p.verifiedTradeSource);assert.equal(row.tradeDirection,null);
+ assert.equal(projectVerifiedMlbTrades([{...row,key:"different"}],club)[0].tradeDirection,null);
+ assert.equal(projectVerifiedMlbTrades([{...row,description:row.description+" changed"}],club)[0].tradeDirection,null);
+ assert.equal(projectVerifiedMlbTrades([{...row,tradeDirection:dir==="sent"?"received":"sent"}],club)[0].verifiedTradeSource,undefined);
+ const composite={...row,key:key+"|"+JSON.stringify([row.date,row.label,row.player,row.description])};
+ assert.equal(projectVerifiedMlbTrades([composite],club)[0].tradeDirection,dir);
+}
+for(const club of ["Arizona Diamondbacks","Boston Red Sox"]){
+ const key="950804-2026-11-20",l=mlbVerifiedRow(key,club,"Luke Dotson","lanzador zurdo"),j=mlbVerifiedRow(key,club,"Johan Oviedo","lanzador derecho");
+ const generic={...l,player:null,description:club+" registró un intercambio relacionado con Luke Dotson and Future Considerations (lanzador zurdo)."};
+ const historical={...generic,key:key+"|"+JSON.stringify([generic.date,generic.label,"",generic.description])};
+ const out=projectVerifiedMlbTrades([generic,l,historical,j],club);assert.equal(out.length,2);assert.ok(out.find(r=>r.player==="Luke Dotson").description.includes("compensación económica"));assert.equal(generic.player,null);
+ assert.equal(projectVerifiedMlbTrades([generic,l],club).length,2);
+ assert.equal(projectVerifiedMlbTrades([{...generic,key:"unrelated"},l,j],club).length,3);
+}
+console.log("MLB verified reciprocal trade presentation and non-player consideration: OK");
