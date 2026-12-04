@@ -599,3 +599,29 @@ assert.equal(explicitLmpReturn("Jaguares de Nayarit devuelve al receptor Juan P�
 assert.ok(fs.readFileSync("components/LmpMovementTimeline.tsx","utf8").includes("explicitLmpReturn(item.description,item.date,clubName)"));
 assert.ok(fs.readFileSync("components/ClubMovementCard.tsx","utf8").includes("!transfer&&item.detailRows?.length"));
 console.log("LMP club and league pool returns: OK");
+ 
+const {explicitLmpTechnicalNotice}=require("../lib/lmpMovementCardDetails.ts");
+const technicalNotices=[{"club":"Yaquis de Obregón","date":"2026-12-03","description":"Yaquis de Obregón informa la activación de Luis Carlos Rivera como manager; regresando como entrenador de banca Sergio Omar Gastélum.","names":["Luis Carlos Rivera","Sergio Omar Gastélum"],"unclassified":[]},{"club":"Mayos de Navojoa","date":"2026-12-01","description":"Mayos de Navojoa informa la baja del Mánager Miguel Tejada y de Anderson Hernández. Activando en su lugar, como Mánager a Fred Ocasio, como entrenador de tercera base a Erick Sandoval, y como entrenador de primera base a Mario Iván Santana.","names":["Miguel Tejada","Fred Ocasio","Erick Sandoval","Mario Iván Santana"],"unclassified":["Anderson Hernández"]}];
+for(const fixture of technicalNotices){
+ const result=explicitLmpTechnicalNotice(fixture.description,fixture.club);
+ assert.ok(result,fixture.club);
+ assert.deepEqual(result.rows.map(x=>x.name),fixture.names);
+ assert.ok(result.rows.every(x=>x.group==="Cuerpo técnico"&&x.role));
+ assert.deepEqual(result.unclassifiedNames,fixture.unclassified);
+ const projected=projectMovementCards([{key:fixture.date,league:"LMP",club:fixture.club,date:fixture.date,label:"Cuerpo técnico",description:fixture.description,people:result.rows,detailRows:result.rows,nameAliases:result.unclassifiedNames,links:[],officialRegister:true}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["staff"]);
+ assert.deepEqual(movementCardFilterGroups(projected[0]),["staff"]);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description,"Tomateros de Culiacán"),null);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description+" Además, activa al lanzador Juan Pérez.",fixture.club),null);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description.replace("informa","no informa"),fixture.club),null);
+}
+assert.equal(explicitLmpTechnicalNotice("Yaquis de Obregón activa al lanzador Juan Pérez por decisión del manager.","Yaquis de Obregón"),null);
+assert.equal(explicitLmpTechnicalNotice("Jaguares de Nayarit informa la activación de José Miranda, desactivando en su lugar a Obed Balderas. Además, informa la baja del entrenador de pitcheo Miguel Ángel López, dando de alta a Keone Kela.","Jaguares de Nayarit"),null);
+const {parseLmpCaptureRecords}=require("../lib/lmpCaptureRecords.ts");
+const originalLmpRaw={response:{movements:[{transactionDate:"2026-12-03",description:"  El club da de alta al coach Juan Pérez.  "},{transactionDate:"2026-12-03",description:"Otra operación."}]}};
+assert.deepEqual(parseLmpCaptureRecords(originalLmpRaw),[{date:"2026-12-03",description:"El club da de alta al coach Juan Pérez."},{date:"2026-12-03",description:"Otra operación."}]);
+for(const bad of [null,{}, {response:{movements:[]}}, {response:{movements:[{transactionDate:"2026-02-30",description:"Texto"}]}}, {response:{movements:[{transactionDate:"2026-12-03",description:" "}]}}])assert.equal(parseLmpCaptureRecords(bad),null);
+assert.ok(fs.readFileSync("app/api/history/lmp/[club]/route.ts","utf8").includes("parseLmpCaptureRecords(await response.json())"));
+console.log("LMP recent technical notices and raw capture validation: OK");

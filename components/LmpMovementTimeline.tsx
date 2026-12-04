@@ -5,12 +5,14 @@ import {movementPeople,hasUnparsedRosterClauses} from "@/lib/movementPeople";
 import {staffRole,staffAction,verifiedStaffAction,type CardData} from "@/lib/movementCardPresentation";
 import {verifiedPersonnelEventsForClub,staffEventLabel} from "@/lib/verifiedPersonnelEvents";
 import ClubMovementTimeline from "./ClubMovementTimeline";
-import {explicitLmpStaff,explicitLmpRights,explicitLmpLoan,verifiedLmpLoanExchange,explicitLmpDraftExchange,explicitLmpReturn,prepareLmpRosterText,canonicalLmpClub} from "@/lib/lmpMovementCardDetails";
+import {explicitLmpStaff,explicitLmpRights,explicitLmpLoan,verifiedLmpLoanExchange,explicitLmpDraftExchange,explicitLmpReturn,explicitLmpTechnicalNotice,prepareLmpRosterText,canonicalLmpClub} from "@/lib/lmpMovementCardDetails";
 type Props={movements:LmpDirectoryMovement[];logo:string|null;sourceUrl:string;clubName:string;gemini?:boolean};
 export default function LmpMovementTimeline({movements,logo,sourceUrl,clubName,gemini=false}:Props){
  const slug=sourceUrl.split("/").filter(Boolean).at(-1)??"";
  const verified=verifiedPersonnelEventsForClub("LMP",slug);
  const items:CardData[]=movements.map((item,index)=>{
+  const technical=item.sourceKind==="official-appointment"?null:explicitLmpTechnicalNotice(item.description,clubName);
+  if(technical)return {key:item.date+"-"+index,league:"LMP",club:clubName,date:item.date,label:"Cuerpo técnico",description:item.description,people:technical.rows,detailRows:technical.rows,nameAliases:technical.unclassifiedNames,partial:technical.unclassifiedNames.length>0,links:[{url:sourceUrl,text:"Consultar registro oficial LMP"}],officialRegister:true};
   const presentation=describeLmpMovement(item.description);
   const isStaff=item.sourceKind==="official-appointment";
   const event=isStaff?verified.find(e=>e.url===item.sourceUrl&&e.person===item.person):undefined;

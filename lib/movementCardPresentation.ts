@@ -87,7 +87,7 @@ export function classifyMovementCard(row:CardData):MovementType[]{
    if(/\bda(?:n|mos)? de baja\b/.test(raw))add(row.league==="LMB"?"list-remove":"roster-removal");
   }
  }
- else if(row.staff){add("staff");}
+ else if(row.staff||(row.league==="LMP"&&original==="cuerpo tecnico"&&row.officialRegister&&row.detailRows?.length&&row.detailRows.every(person=>person.group==="Cuerpo técnico"))){add("staff");}
  else if(row.league==="MLB"){
   const exact=catalog.find(x=>norm(x.label)===original);add(exact?.id??"roster-update");
  }else{
