@@ -22,7 +22,11 @@ const deals:readonly Deal[]=[
  {"key":"950608-2026-11-18","origin":"Seattle Mariners","destination":"Kansas City Royals","sent":["Bryce Miller","Logan Evans","José A. Ferrer"],"received":["Maikel Garcia","L.P. Langevin","James McArthur"],"source":"https://www.mlb.com/mariners/press-release/mariners-acquire-3b-maikel-garcia-rhp-james-mcarthur-and-minor-league-rhp-l-p-langevin-from-kansas-city"},
  {"key":"950798-2026-11-20","origin":"Minnesota Twins","destination":"Los Angeles Dodgers","sent":["Royce Lewis"],"received":["Bobby Miller","Francisco Espinoza"],"source":"https://www.mlb.com/press-release/twins-acquire-bobby-miller-and-francisco-espinoza-from-los-angeles-dodgers-for-royce-lewis"},
  {"key":"950283-2026-11-15","origin":"San Francisco Giants","destination":"Milwaukee Brewers","sent":["Ryan Walker"],"received":["Blake Holub","Gavin Perry"],"source":"https://www.mlb.com/brewers/press-release/press-release-brewers-acquire-right-handed-reliever-ryan-walker-from-giants"},
- {"key":"951468-2026-11-30","origin":"New York Yankees","destination":"Seattle Mariners","sent":["José Caballero"],"received":["Michael Rucker","Nathan Taylor"],"source":"https://www.mlb.com/transactions/2026/11/30"}
+ {"key":"951468-2026-11-30","origin":"New York Yankees","destination":"Seattle Mariners","sent":["José Caballero"],"received":["Michael Rucker","Nathan Taylor"],"source":"https://www.mlb.com/transactions/2026/11/30"},
+ {"key":"951607-2026-12-01","origin":"San Francisco Giants","destination":"Toronto Blue Jays","sent":["Carson Seymour"],"received":["Brendan Cellucci"],"source":"https://www.mlb.com/giants/news/giants-trade-carson-seymour-for-brendan-cellucci"},
+ {"key":"950791-2026-11-20","origin":"San Francisco Giants","destination":"Tampa Bay Rays","sent":["Christian Koss"],"received":["Cole Stokes"],"source":"https://www.mlb.com/transactions/2026/11/20/p-2"},
+ {"key":"949789-2026-11-06","origin":"Washington Nationals","destination":"San Francisco Giants","sent":["Robert Cranz"],"received":["Reiver Sanmartin"],"source":"https://www.mlb.com/transactions/2026/11/06"},
+ {"key":"947637-2026-11-01","origin":"San Francisco Giants","destination":"Washington Nationals","sent":["Nate Furman"],"received":["Tony Neubeck"],"source":"https://www.mlb.com/nationals/roster/transactions/2026/11"}
 ];
 const norm=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
 function sameKey(row:MlbClubTransaction,key:string):boolean{

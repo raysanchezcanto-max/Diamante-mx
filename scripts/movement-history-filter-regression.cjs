@@ -698,7 +698,23 @@ const casesMlbVerified=[
  ["951468-2026-11-30","New York Yankees","Michael Rucker","lanzador derecho","received","Seattle Mariners"],
  ["951468-2026-11-30","Seattle Mariners","Michael Rucker","lanzador derecho","sent","New York Yankees"],
  ["951468-2026-11-30","New York Yankees","Nathan Taylor","lanzador derecho","received","Seattle Mariners"],
- ["951468-2026-11-30","Seattle Mariners","Nathan Taylor","lanzador derecho","sent","New York Yankees"]
+ ["951468-2026-11-30","Seattle Mariners","Nathan Taylor","lanzador derecho","sent","New York Yankees"],
+ ["951607-2026-12-01","San Francisco Giants","Carson Seymour","lanzador derecho","sent","Toronto Blue Jays"],
+ ["951607-2026-12-01","Toronto Blue Jays","Carson Seymour","lanzador derecho","received","San Francisco Giants"],
+ ["951607-2026-12-01","San Francisco Giants","Brendan Cellucci","lanzador zurdo","received","Toronto Blue Jays"],
+ ["951607-2026-12-01","Toronto Blue Jays","Brendan Cellucci","lanzador zurdo","sent","San Francisco Giants"],
+ ["950791-2026-11-20","San Francisco Giants","Christian Koss","campocorto","sent","Tampa Bay Rays"],
+ ["950791-2026-11-20","Tampa Bay Rays","Christian Koss","campocorto","received","San Francisco Giants"],
+ ["950791-2026-11-20","San Francisco Giants","Cole Stokes","lanzador derecho","received","Tampa Bay Rays"],
+ ["950791-2026-11-20","Tampa Bay Rays","Cole Stokes","lanzador derecho","sent","San Francisco Giants"],
+ ["949789-2026-11-06","Washington Nationals","Robert Cranz","lanzador derecho","sent","San Francisco Giants"],
+ ["949789-2026-11-06","San Francisco Giants","Robert Cranz","lanzador derecho","received","Washington Nationals"],
+ ["949789-2026-11-06","Washington Nationals","Reiver Sanmartin","lanzador zurdo","received","San Francisco Giants"],
+ ["949789-2026-11-06","San Francisco Giants","Reiver Sanmartin","lanzador zurdo","sent","Washington Nationals"],
+ ["947637-2026-11-01","San Francisco Giants","Nate Furman","segunda base","sent","Washington Nationals"],
+ ["947637-2026-11-01","Washington Nationals","Nate Furman","segunda base","received","San Francisco Giants"],
+ ["947637-2026-11-01","San Francisco Giants","Tony Neubeck","lanzador zurdo","received","Washington Nationals"],
+ ["947637-2026-11-01","Washington Nationals","Tony Neubeck","lanzador zurdo","sent","San Francisco Giants"]
 ];
 for(const [key,club,player,role,dir,other] of casesMlbVerified){
  const row=mlbVerifiedRow(key,club,player,role),p=projectVerifiedMlbTrades([row],club)[0];
