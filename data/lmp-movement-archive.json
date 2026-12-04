@@ -3,6 +3,22 @@
   "clubs": {
     "aguilas": [
       {
+        "date": "2026-12-03",
+        "description": "Águilas de Mexicali informa la activación de Phillip Evans, desactivando a Roberto González."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Águilas de Mexicali informa la activación de Roberto González, desactivando a Sergio Garcia-Repper."
+      },
+      {
+        "date": "2026-11-28",
+        "description": "Águilas de Mexicali informa la activación de Sergio García-Repper, desactivando a Roberto González."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Águilas de Mexicali informa la activación de Roberto González, desactivando en su lugar a Kai Murphy."
+      },
+      {
         "date": "2026-11-24",
         "description": "Águilas de Mexicali informa la activación de Vinny Nittoli, Ángel López Atondo, Tomás Telis y Antonio Castañeda. Desactivando a David Reyes, Sergio Garcia-Repper, Chuckie Robinson y Jonathan Ornelas."
       },
@@ -204,6 +220,18 @@
       }
     ],
     "naranjeros": [
+      {
+        "date": "2026-12-03",
+        "description": "Naranjeros de Hermosillo informa la activación de Rolando Mora, Milán Tolentino y Orlando González. Desactivando a José Albertos, Francisco Lugo y Enrique Castillo."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Naranjeros de Hermosillo informa la activación de José Albertos y Luis González. Desactivando a Orlando González y Milán Tolentino."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Naranjeros de Hermosillo informa la desactivación de Saúl Soto, activando en su lugar a Enrique Castillo."
+      },
       {
         "date": "2026-11-29",
         "description": "Naranjeros de Hermosillo informa la activación de Francisco Lugo y Zac Grotz. Desactivando a Elvin Carrillo y Nick Margevicius."
@@ -407,6 +435,34 @@
     ],
     "yaquis": [
       {
+        "date": "2026-12-03",
+        "description": "Yaquis de Obregón informa la activación de Luis Carlos Rivera como manager; regresando como coach de banca Sergio Omar Gastélum."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Yaquis de Obregón informa la activación de Jack Cushing, Manuel Octavio Castro y Carlos Garzón; desactivando a Joel Rangel, Jorge Sánchez y Kevin Antonio Ribón."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Yaquis de Obregón informa la activación del lanzador derecho Durbin Feltman, desactivando a Ronald Bolaños."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Yaquis de Obregón informa la baja del mánager José Mosquera; tomando el puesto de forma interina Sergio Omar Gastélum."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Yaquis de Obregón informa la activación de José Cardona. Desactivando a Ronald Bolaños."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Yaquis de Obregón informa la activación de Jorge Alfaro y Jesús Broca, desactivando a Kouiki Kajiwara y José Cardona."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Yaquis de Obregón informa la activación de Ronald Bolaños y Connor Sadzeck. Desactivando a Jesús Broca y Tomoya Inoue."
+      },
+      {
         "date": "2026-11-22",
         "description": "Yaquis de Obregón informa la activación de Cristian Alvarado, desactivando al lanzador derecho Finn del Bonta Smith."
       },
@@ -608,6 +664,18 @@
       }
     ],
     "caneros": [
+      {
+        "date": "2026-12-03",
+        "description": "Cañeros de Los Mochis informa la desactivación de Yahír Gámez, activando en su lugar a Víctor Manuel García."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Cañeros de Los Mochis informa la activación de Alejandro Hernández, Yahir Gámez y Mario Gómez. Desactivando a Eric Filia, Alexander Armenta y Víctor Manuel García."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Cañeros de Los Mochis informa la activación de Alexander Armenta y Víctor Manuel García. Desactivando a Irving Cota y Francisco Pazos."
+      },
       {
         "date": "2026-11-29",
         "description": "Cañeros de Los Mochis informa la activación de Brander Guevara e Irving Cota. Desactivando a Yahír Gámez y Víctor Manuel García."
@@ -815,6 +883,22 @@
     ],
     "tomateros": [
       {
+        "date": "2026-12-03",
+        "description": "Tomateros de Culiacán da de baja al manager Lorenzo Bundy, dando de alta como manager interino a Robinson Cancel."
+      },
+      {
+        "date": "2026-12-03",
+        "description": "Tomateros de Culiacán informa la desactivación de Pedro Reyes, activando en su lugar a Axel Sauceda."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Tomateros de Culiacán informa la activación de Ramiro Peña y Rafael Nava, desactivando a Norge Ruiz y Axel Sauceda."
+      },
+      {
+        "date": "2026-11-28",
+        "description": "Tomateros de Culiacán informa la desactivación de Anthony Gose, activando en su lugar al lanzador derecho Víctor Castañeda."
+      },
+      {
         "date": "2026-11-24",
         "description": "Tomateros de Culiacán informa la desactivación de Víctor Castañeda, Rafael Castañeda y Ramiro Peña. Activando en su lugar a Pedro Reyes, Axel Sauceda y Jesús Higuera."
       },
@@ -1016,6 +1100,34 @@
       }
     ],
     "venados": [
+      {
+        "date": "2026-12-03",
+        "description": "Venados de Mazatlán anuncia la baja del manager Chris Roberson; dando de alta como manager interino a Rafy Valenzuela."
+      },
+      {
+        "date": "2026-12-03",
+        "description": "Venados de Mazatlán informa la activación de Carlos Tirado, Iván Lozano, Jesús Corralez y Guillermo Arvizu. Desactivando en su lugar a José Urquidy, Hendrick Briones, Edgar Rodríguez y Alejandro Carrillo."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Venados de Mazatlán informa la activación de Sandber Pimentel, desactivando a Jacob Rhinesmith."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Venados de Mazatlán informa la activación de Hendrick Briones para el segundo juego del día, desactivando a Ernesto Borges."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Venados de Mazatlán informa la desactivación de Hendrick Briones, activando en su lugar al lanzador derecho Ernesto Borges."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Venados de Mazatlán informa la activación de Santiago Gómez, Guillermo Arvizu y Hendrick Briones. Desactivando a Iván Lozano, Alejandro Carrillo y Fernando Olguín."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Venados de Mazatlan informa la cesión de los derechos definitivos del pitcher Demetrio Gutierrez al club de Béisbol Algodoneros de Guasave recibiendo en cambio la primera ronda del draft 2027."
+      },
       {
         "date": "2026-11-24",
         "description": "Venados de Mazatlán informa la activación de Jonathan Haab y Leonel Becerra. Desactivando a Jésus Corralez y Hendrick Briones."
@@ -1219,6 +1331,22 @@
     ],
     "jaguares": [
       {
+        "date": "2026-11-29",
+        "description": "Jaguares de Nayarit informa la activación de José Soria, desactivando a Obed Balderas."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Jaguares de Nayarit informa la activación de Ryley Gilliam y Edwin Zamudio. Desactivando a Yoanner Negrín y José Soria."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Jaguares de Nayarit informa la activación de Obed Balderas, desactivando a Edwin Zamudio."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Jaguares de Nayarit informa la activación de José Miranda, desactivando en su lugar a Obed Balderas. Además, informa la baja del coach de pitcheo Miguel Ángel López, dando de alta a Keone Kela."
+      },
+      {
         "date": "2026-11-24",
         "description": "Jaguares de Nayarit informa la activación de Edwin Zamudio y Juan Díaz. Desactivando a Gerardo Salas y Tahnaj Thomas."
       },
@@ -1420,6 +1548,22 @@
       }
     ],
     "charros": [
+      {
+        "date": "2026-12-03",
+        "description": "Charros de Jalisco informa la activación de Omar Saínz, desactivando a Irving Vázquez."
+      },
+      {
+        "date": "2026-12-02",
+        "description": "Charros de Jalisco informa la desactivación de Oscar Valenzuela, Jesús Córdova y Omar Saínz. Activando en su lugar a Jorge Hernández, José Rojas y Axel Muñoz."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Charros de Jalisco informa la desactivación de Connor Hollis, Jorge Hernández y Jacob Robson. Activando en su lugar a Cade Gotta, Omar Sainz y Mario Meza."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Charros de Jalisco informa la activación de Oscar Valenzuela, desactivando a Axel Muñoz."
+      },
       {
         "date": "2026-11-28",
         "description": "Charros de Jalisco informa la activación de Jorge Hernández, Irving Vázquez y Connor Hollis. Desactivando a Mateo Gil, Isaías Félix y Luis Moreno."
@@ -1623,6 +1767,30 @@
     ],
     "mayos": [
       {
+        "date": "2026-12-02",
+        "description": "Mayos de Navojoa informa la activación de Jonathan Cortes, desactivando en su lugar a Eduardo Mares."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Mayos de Navojoa informa la activación de Alan Zhang Carter y Eduardo Mares. Desactivando en su lugar a Jonathan Cortez y dando de baja a José Álvarez."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Mayos de Navojoa informa la baja del Mánager Miguel Tejada y de Anderson Hernández. Activando en su lugar, como Mánager a Fred Ocasio, como coach de tercera base a Erick Sandoval, y como coach de primera base a Mario Iván Santana."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Mayos de Navojoa informa la activación de José Cervantes, desactivando a Gerardo López."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Mayos de Navojoa informa la desactivación de Eduardo Mares y José Cervantes. Activando en su lugar a Gerardo López y Luis Villavicencio."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Mayos de Navojoa activa al lanzador zurdo Eduardo Mares, desactivando a Gerardo López."
+      },
+      {
         "date": "2026-11-22",
         "description": "Mayos de Navojoa informa la activación del jardinero José Cervantes y el lanzador derecho Gerardo López. Desactivando a Nick Senzel y Nick Horvath."
       },
@@ -1824,6 +1992,34 @@
       }
     ],
     "algodoneros": [
+      {
+        "date": "2026-12-03",
+        "description": "Algodoneros de Guasave desactiva a Víctor Labrada, activando en su lugar a Jorge Sánchez."
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Algodoneros de Guasave informa la activación de Jorge Sánchez, Kevin Antonio Ribón y Rogelio Cobos. Desactivando a Adrián Gerardo Bojórquez, Jorge Monroy y Alberto Barriga."
+      },
+      {
+        "date": "2026-11-29",
+        "description": "Algodoneros de Guasave informa la activación de Josué Gómez, Joel Rangel y Saúl Vázquez. Desactivando a Christian Isaías López, Kevin Antonio Ribón y Rogelio Cobos."
+      },
+      {
+        "date": "2026-11-28",
+        "description": "Algodoneros de Guasave informa la activación de Christian Isaías López, Jorge Monroy y Kevin Antonio Ribón. Desactivando a Jorge Sánchez, Víctor Rodríguez y Víctor Manuel Buelna."
+      },
+      {
+        "date": "2026-11-27",
+        "description": "Algodoneros de Guasave informa la desactivación de Joel Rangel, Josué Gómez, Kevin Ribón y Carlos Garzón. Activando a Víctor Rodríguez, Adrián Gerardo Bojórquez, Jorge Sánchez y Alberto Barriga."
+      },
+      {
+        "date": "2026-11-26",
+        "description": "Algodoneros de Guasave informa la desactivación de Christian López, Alberto Barriga y Jorge Sánchez. Activando en su lugar a Josué Gómez, Joel Rangel y Carlos Garzón."
+      },
+      {
+        "date": "2026-11-25",
+        "description": "Algodoneros de Guasave informa la desactivación de Carlos Vázquez y Josué Gómez. Activando en su lugar a Christian Isaías López y Demetrio Gutiérrez."
+      },
       {
         "date": "2026-11-24",
         "description": "Algodoneros de Guasave informa la activación de Rafael Córdova, Jorge Sánchez y Kyle Tyler. Desactivando a Nick Zwack, Joel Rangel y Jeff Ibarra."
