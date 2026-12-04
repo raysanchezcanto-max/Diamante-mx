@@ -20,7 +20,9 @@ const deals:readonly Deal[]=[
  {"key":"951634-2026-12-01","origin":"Milwaukee Brewers","destination":"Houston Astros","sent":["Garrett Stallings"],"received":["Luis De Leon"],"source":"https://www.mlb.com/transactions/2026/12/01/p-2"},
  {"key":"951525-2026-12-01","origin":"Pittsburgh Pirates","destination":"Kansas City Royals","sent":["Jack Brannigan"],"received":["Nolan Hoffman"],"source":"https://www.mlb.com/royals/news/royals-jack-brannigan-trade-with-pirates"},
  {"key":"950608-2026-11-18","origin":"Seattle Mariners","destination":"Kansas City Royals","sent":["Bryce Miller","Logan Evans","José A. Ferrer"],"received":["Maikel Garcia","L.P. Langevin","James McArthur"],"source":"https://www.mlb.com/mariners/press-release/mariners-acquire-3b-maikel-garcia-rhp-james-mcarthur-and-minor-league-rhp-l-p-langevin-from-kansas-city"},
- {"key":"950798-2026-11-20","origin":"Minnesota Twins","destination":"Los Angeles Dodgers","sent":["Royce Lewis"],"received":["Bobby Miller","Francisco Espinoza"],"source":"https://www.mlb.com/press-release/twins-acquire-bobby-miller-and-francisco-espinoza-from-los-angeles-dodgers-for-royce-lewis"}
+ {"key":"950798-2026-11-20","origin":"Minnesota Twins","destination":"Los Angeles Dodgers","sent":["Royce Lewis"],"received":["Bobby Miller","Francisco Espinoza"],"source":"https://www.mlb.com/press-release/twins-acquire-bobby-miller-and-francisco-espinoza-from-los-angeles-dodgers-for-royce-lewis"},
+ {"key":"950283-2026-11-15","origin":"San Francisco Giants","destination":"Milwaukee Brewers","sent":["Ryan Walker"],"received":["Blake Holub","Gavin Perry"],"source":"https://www.mlb.com/brewers/press-release/press-release-brewers-acquire-right-handed-reliever-ryan-walker-from-giants"},
+ {"key":"951468-2026-11-30","origin":"New York Yankees","destination":"Seattle Mariners","sent":["José Caballero"],"received":["Michael Rucker","Nathan Taylor"],"source":"https://www.mlb.com/transactions/2026/11/30"}
 ];
 const norm=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
 function sameKey(row:MlbClubTransaction,key:string):boolean{

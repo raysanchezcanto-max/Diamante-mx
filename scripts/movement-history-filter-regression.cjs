@@ -686,7 +686,19 @@ const casesMlbVerified=[
  ["950798-2026-11-20","Minnesota Twins","Bobby Miller","lanzador derecho","received","Los Angeles Dodgers"],
  ["950798-2026-11-20","Los Angeles Dodgers","Bobby Miller","lanzador derecho","sent","Minnesota Twins"],
  ["950798-2026-11-20","Minnesota Twins","Francisco Espinoza","receptor","received","Los Angeles Dodgers"],
- ["950798-2026-11-20","Los Angeles Dodgers","Francisco Espinoza","receptor","sent","Minnesota Twins"]
+ ["950798-2026-11-20","Los Angeles Dodgers","Francisco Espinoza","receptor","sent","Minnesota Twins"],
+ ["950283-2026-11-15","San Francisco Giants","Ryan Walker","lanzador derecho","sent","Milwaukee Brewers"],
+ ["950283-2026-11-15","Milwaukee Brewers","Ryan Walker","lanzador derecho","received","San Francisco Giants"],
+ ["950283-2026-11-15","San Francisco Giants","Blake Holub","lanzador derecho","received","Milwaukee Brewers"],
+ ["950283-2026-11-15","Milwaukee Brewers","Blake Holub","lanzador derecho","sent","San Francisco Giants"],
+ ["950283-2026-11-15","San Francisco Giants","Gavin Perry","lanzador derecho","received","Milwaukee Brewers"],
+ ["950283-2026-11-15","Milwaukee Brewers","Gavin Perry","lanzador derecho","sent","San Francisco Giants"],
+ ["951468-2026-11-30","New York Yankees","José Caballero","campocorto","sent","Seattle Mariners"],
+ ["951468-2026-11-30","Seattle Mariners","José Caballero","campocorto","received","New York Yankees"],
+ ["951468-2026-11-30","New York Yankees","Michael Rucker","lanzador derecho","received","Seattle Mariners"],
+ ["951468-2026-11-30","Seattle Mariners","Michael Rucker","lanzador derecho","sent","New York Yankees"],
+ ["951468-2026-11-30","New York Yankees","Nathan Taylor","lanzador derecho","received","Seattle Mariners"],
+ ["951468-2026-11-30","Seattle Mariners","Nathan Taylor","lanzador derecho","sent","New York Yankees"]
 ];
 for(const [key,club,player,role,dir,other] of casesMlbVerified){
  const row=mlbVerifiedRow(key,club,player,role),p=projectVerifiedMlbTrades([row],club)[0];
