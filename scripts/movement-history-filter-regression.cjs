@@ -640,7 +640,27 @@ const casesMlbVerified=[
  ["950348-2026-11-17","Boston Red Sox","Kenya Huggins","lanzador derecho","received","Athletics"],
  ["950357-2026-11-17","Boston Red Sox","Jack Pineda","campocorto","received","Kansas City Royals"],
  ["947930-2026-11-03","Boston Red Sox","Juan García","lanzador derecho","received","St. Louis Cardinals"],
- ["947273-2026-10-29","Boston Red Sox","Nate Eaton","jardinero izquierdo","sent","Athletics"]
+ ["947273-2026-10-29","Boston Red Sox","Nate Eaton","jardinero izquierdo","sent","Athletics"],
+ ["951537-2026-12-01","Colorado Rockies","Garrett Brewer","lanzador zurdo","sent","Chicago White Sox"],
+ ["951537-2026-12-01","Chicago White Sox","Garrett Brewer","lanzador zurdo","received","Colorado Rockies"],
+ ["951537-2026-12-01","Colorado Rockies","Rikuu Nishida","jardinero derecho","received","Chicago White Sox"],
+ ["951537-2026-12-01","Chicago White Sox","Rikuu Nishida","jardinero derecho","sent","Colorado Rockies"],
+ ["950779-2026-11-20","Chicago White Sox","Jordan Leasure","lanzador derecho","sent","Philadelphia Phillies"],
+ ["950779-2026-11-20","Philadelphia Phillies","Jordan Leasure","lanzador derecho","received","Chicago White Sox"],
+ ["950779-2026-11-20","Chicago White Sox","Christian Coppola","lanzador derecho","received","Philadelphia Phillies"],
+ ["950779-2026-11-20","Philadelphia Phillies","Christian Coppola","lanzador derecho","sent","Chicago White Sox"],
+ ["950733-2026-11-19","Chicago White Sox","Luis Castillo","lanzador derecho","sent","Colorado Rockies"],
+ ["950733-2026-11-19","Chicago White Sox","Davis Martin","lanzador derecho","sent","Colorado Rockies"],
+ ["950733-2026-11-19","Colorado Rockies","Luis Castillo","lanzador derecho","received","Chicago White Sox"],
+ ["950733-2026-11-19","Colorado Rockies","Davis Martin","lanzador derecho","received","Chicago White Sox"],
+ ["950733-2026-11-19","Chicago White Sox","Sean Sullivan","lanzador zurdo","received","Colorado Rockies"],
+ ["950733-2026-11-19","Chicago White Sox","Douglas Veliz","receptor","received","Colorado Rockies"],
+ ["950733-2026-11-19","Colorado Rockies","Sean Sullivan","lanzador zurdo","sent","Chicago White Sox"],
+ ["950733-2026-11-19","Colorado Rockies","Douglas Veliz","receptor","sent","Chicago White Sox"],
+ ["951611-2026-12-01","Colorado Rockies","Jeff Criswell","lanzador derecho","sent","Houston Astros"],
+ ["951611-2026-12-01","Houston Astros","Jeff Criswell","lanzador derecho","received","Colorado Rockies"],
+ ["951611-2026-12-01","Colorado Rockies","Charlie Weber","lanzador derecho","received","Houston Astros"],
+ ["951611-2026-12-01","Houston Astros","Charlie Weber","lanzador derecho","sent","Colorado Rockies"]
 ];
 for(const [key,club,player,role,dir,other] of casesMlbVerified){
  const row=mlbVerifiedRow(key,club,player,role),p=projectVerifiedMlbTrades([row],club)[0];

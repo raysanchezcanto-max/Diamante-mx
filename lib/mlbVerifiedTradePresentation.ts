@@ -12,7 +12,11 @@ const deals:readonly Deal[]=[
  {key:"950348-2026-11-17",origin:"Boston Red Sox",destination:"Athletics",sent:["Raymond Burgos"],received:["Kenya Huggins"],source:"https://www.mlb.com/redsox/news/red-sox-athletics-kenya-huggins-trade"},
  {key:"950357-2026-11-17",origin:"Boston Red Sox",destination:"Kansas City Royals",sent:["Angel Bastardo"],received:["Jack Pineda"],source:"https://www.mlb.com/transactions/2026/11/17/redsox"},
  {key:"947930-2026-11-03",origin:"Boston Red Sox",destination:"St. Louis Cardinals",sent:["Eduardo Rivera"],received:["Juan García"],source:"https://www.mlb.com/press-release/red-sox-trade-lhp-eduardo-rivera-to-st-louis-cardinals"},
- {key:"947273-2026-10-29",origin:"Athletics",destination:"Boston Red Sox",sent:["Jareth Rayo"],received:["Nate Eaton"],source:"https://www.mlb.com/redsox/press-release/red-sox-trade-of-nate-eaton-to-athletics"}
+ {key:"947273-2026-10-29",origin:"Athletics",destination:"Boston Red Sox",sent:["Jareth Rayo"],received:["Nate Eaton"],source:"https://www.mlb.com/redsox/press-release/red-sox-trade-of-nate-eaton-to-athletics"},
+ {"key":"951537-2026-12-01","origin":"Colorado Rockies","destination":"Chicago White Sox","sent":["Garrett Brewer"],"received":["Rikuu Nishida"],"source":"https://www.mlb.com/press-release/colorado-rockies-acquire-infielder-outfielder-rikuu-nishida-from-chicago-white-sox-in-exchange-for-minor-league-left-handed-pitcher-garrett-brewer"},
+ {"key":"950779-2026-11-20","origin":"Chicago White Sox","destination":"Philadelphia Phillies","sent":["Jordan Leasure"],"received":["Christian Coppola"],"source":"https://www.mlb.com/whitesox/roster/transactions/2026/11"},
+ {"key":"950733-2026-11-19","origin":"Chicago White Sox","destination":"Colorado Rockies","sent":["Luis Castillo","Davis Martin"],"received":["Sean Sullivan","Douglas Veliz"],"source":"https://www.mlb.com/press-release/colorado-rockies-acquire-right-handed-pitchers-luis-castillo-and-davis-martin-from-the-chicago-white-sox-in-exchange-for-left-handed-pitcher-sean-sullivan-and-minor-league-catcher-douglas-veliz"},
+ {"key":"951611-2026-12-01","origin":"Colorado Rockies","destination":"Houston Astros","sent":["Jeff Criswell"],"received":["Charlie Weber"],"source":"https://www.mlb.com/astros/news/astros-jeff-criswell-trade"}
 ];
 const norm=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
 function sameKey(row:MlbClubTransaction,key:string):boolean{
