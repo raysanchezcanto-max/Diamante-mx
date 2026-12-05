@@ -734,3 +734,15 @@ for(const club of ["Arizona Diamondbacks","Boston Red Sox"]){
  assert.equal(projectVerifiedMlbTrades([{...generic,key:"unrelated"},l,j],club).length,3);
 }
 console.log("MLB verified reciprocal trade presentation and non-player consideration: OK");
+
+const {parseMlbRawTransactions}=require("../lib/mlbRawTransactions.ts");
+const rawMlbFixture={id:123456,date:"2026-11-19",effectiveDate:"2026-11-20",description:"  Club A traded RHP Juan Pérez to Club B for LHP José García and cash.  ",typeCode:"TE",typeDesc:"Trade",person:{id:123,fullName:"José García"},fromTeam:null,toTeam:{id:109,name:"Arizona Diamondbacks"},unused:"not exposed"};
+const rawMlbResult=parseMlbRawTransactions({transactions:[rawMlbFixture,rawMlbFixture,{id:123456,date:"2026-11-20",description:"Future considerations",person:null}]});
+assert.equal(rawMlbResult.length,3);
+assert.deepEqual(rawMlbResult[0],{id:123456,date:"2026-11-20",sourceDate:"2026-11-19",effectiveDate:"2026-11-20",description:rawMlbFixture.description,typeCode:"TE",typeDesc:"Trade",person:{id:123,name:"José García"},fromTeam:null,toTeam:{id:109,name:"Arizona Diamondbacks"}});
+assert.deepEqual(rawMlbResult[0],rawMlbResult[1]);assert.equal(rawMlbResult[2].person,null);assert.equal(rawMlbResult[2].typeCode,null);
+assert.deepEqual(parseMlbRawTransactions({transactions:[]}),[]);
+for(const malformed of [null,{}, {transactions:null},{transactions:[null]},{transactions:[{...rawMlbFixture,id:0}]},{transactions:[{...rawMlbFixture,date:"2026-02-30"}]},{transactions:[{...rawMlbFixture,effectiveDate:"2026-02-30"}]},{transactions:[{...rawMlbFixture,description:" "}]},{transactions:[{...rawMlbFixture,person:{id:"123"}}]},{transactions:[{...rawMlbFixture,fromTeam:{id:0}}]},{transactions:[rawMlbFixture,{}]}])assert.equal(parseMlbRawTransactions(malformed),null);
+const rawMlbRoute=fs.readFileSync("app/api/history/mlb-raw/[club]/route.ts","utf8");
+assert.ok(rawMlbRoute.includes("parseMlbRawTransactions(await response.json())")&&rawMlbRoute.includes("getMlbClub(Number(club))")&&rawMlbRoute.includes("AbortSignal.timeout(12000)")&&rawMlbRoute.includes("Cache-Control")&&rawMlbRoute.includes("503"));
+console.log("MLB original transaction evidence validation: OK");
