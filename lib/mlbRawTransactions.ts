@@ -41,3 +41,31 @@ export function validateMlbRawTransactions(payload:unknown):MlbRawValidation{
 export function parseMlbRawTransactions(payload:unknown):MlbRawTransaction[]|null{
  return validateMlbRawTransactions(payload).records;
 }
+
+// Keep the strict parser for callers requiring complete coverage. Diagnostic readers
+// may inspect valid rows in a partial batch; rejected rows are never classified.
+export type MlbRawRejectedRecord={
+ index:number;field:string;reason:string;id:number|null;date:string|null;typeCode:string|null;typeDesc:string|null;person:EntityRef|null;fromTeam:EntityRef|null;toTeam:EntityRef|null;
+};
+export type MlbRawInspection={records:MlbRawTransaction[];receivedCount:number|null;rejectedRecords:MlbRawRejectedRecord[];issue:MlbRawValidationIssue|null;coverage:"complete"|"partial"|"unavailable"};
+function rejectionReason(row:JsonObject|null,field:string):string{
+ if(!row)return "invalid_record";
+ if(field!=="description")return "invalid_field";
+ if(!Object.prototype.hasOwnProperty.call(row,"description"))return "missing";
+ if(row.description===null)return "null";
+ if(typeof row.description!=="string")return "invalid_type";
+ return "blank";
+}
+export function inspectMlbRawTransactions(payload:unknown):MlbRawInspection{
+ if(!object(payload)||!Array.isArray(payload.transactions))return {records:[],receivedCount:null,rejectedRecords:[],issue:{index:null,field:"transactions"},coverage:"unavailable"};
+ const records:MlbRawTransaction[]=[],rejectedRecords:MlbRawRejectedRecord[]=[];
+ for(const [index,value] of payload.transactions.entries()){
+  const checked=validateMlbRawTransactions({transactions:[value]});
+  if(checked.records){records.push(...checked.records);continue;}
+  const row=object(value)?value:null,field=checked.issue?.field??"record";
+  const date=dateValue(row?.effectiveDate)?row.effectiveDate:dateValue(row?.date)?row.date:null;
+  rejectedRecords.push({index,field,reason:rejectionReason(row,field),id:positiveId(row?.id)?row.id:null,date,typeCode:typeof row?.typeCode==="string"?row.typeCode:null,typeDesc:typeof row?.typeDesc==="string"?row.typeDesc:null,person:entity(row?.person,"fullName")??null,fromTeam:entity(row?.fromTeam,"name")??null,toTeam:entity(row?.toTeam,"name")??null});
+ }
+ const first=rejectedRecords[0];
+ return {records,receivedCount:payload.transactions.length,rejectedRecords,issue:first?{index:first.index,field:first.field}:null,coverage:rejectedRecords.length?(records.length?"partial":"unavailable"):"complete"};
+}

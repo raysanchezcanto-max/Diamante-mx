@@ -735,7 +735,7 @@ for(const club of ["Arizona Diamondbacks","Boston Red Sox"]){
 }
 console.log("MLB verified reciprocal trade presentation and non-player consideration: OK");
 
-const {parseMlbRawTransactions,validateMlbRawTransactions}=require("../lib/mlbRawTransactions.ts");
+const {parseMlbRawTransactions,validateMlbRawTransactions,inspectMlbRawTransactions}=require("../lib/mlbRawTransactions.ts");
 const rawMlbFixture={id:123456,date:"2026-11-19",effectiveDate:"2026-11-20",description:"  Club A traded RHP Juan Pérez to Club B for LHP José García and cash.  ",typeCode:"TE",typeDesc:"Trade",person:{id:123,fullName:"José García"},fromTeam:null,toTeam:{id:109,name:"Arizona Diamondbacks"},unused:"not exposed"};
 const rawMlbResult=parseMlbRawTransactions({transactions:[rawMlbFixture,rawMlbFixture,{id:123456,date:"2026-11-20",description:"Future considerations",person:null}]});
 assert.equal(rawMlbResult.length,3);
@@ -744,10 +744,22 @@ assert.deepEqual(rawMlbResult[0],rawMlbResult[1]);assert.equal(rawMlbResult[2].p
 assert.deepEqual(parseMlbRawTransactions({transactions:[]}),[]);
 for(const malformed of [null,{}, {transactions:null},{transactions:[null]},{transactions:[{...rawMlbFixture,id:0}]},{transactions:[{...rawMlbFixture,date:"2026-02-30"}]},{transactions:[{...rawMlbFixture,effectiveDate:"2026-02-30"}]},{transactions:[{...rawMlbFixture,description:" "}]},{transactions:[{...rawMlbFixture,person:{id:"123"}}]},{transactions:[{...rawMlbFixture,fromTeam:{id:0}}]},{transactions:[rawMlbFixture,{}]}])assert.equal(parseMlbRawTransactions(malformed),null);
 const rawMlbRoute=fs.readFileSync("app/api/history/mlb-raw/[club]/route.ts","utf8");
-assert.ok(rawMlbRoute.includes("validateMlbRawTransactions(await response.json())")&&rawMlbRoute.includes("getMlbClub(Number(club))")&&rawMlbRoute.includes("AbortSignal.timeout(12000)")&&rawMlbRoute.includes("Cache-Control")&&rawMlbRoute.includes("503"));
+assert.ok(rawMlbRoute.includes("inspectMlbRawTransactions(await response.json())")&&rawMlbRoute.includes("getMlbClub(Number(club))")&&rawMlbRoute.includes("AbortSignal.timeout(12000)")&&rawMlbRoute.includes("Cache-Control")&&rawMlbRoute.includes("503"));
 console.log("MLB original transaction evidence validation: OK");
 
 assert.deepEqual(validateMlbRawTransactions({transactions:[rawMlbFixture,{...rawMlbFixture,effectiveDate:"2026-02-30"}]}),{records:null,issue:{index:1,field:"effectiveDate"}});
 assert.deepEqual(validateMlbRawTransactions({transactions:[{...rawMlbFixture,person:{id:"123"}}]}),{records:null,issue:{index:0,field:"person"}});
 assert.equal(validateMlbRawTransactions({transactions:[rawMlbFixture]}).issue,null);
 console.log("MLB raw evidence rejection diagnostics: OK");
+
+const noDescription={...rawMlbFixture};delete noDescription.description;
+const partialMlb=inspectMlbRawTransactions({transactions:[rawMlbFixture,{...rawMlbFixture,id:123457,description:null},rawMlbFixture,{...rawMlbFixture,description:"  "},noDescription,{...rawMlbFixture,description:42}]});
+assert.equal(partialMlb.coverage,"partial");assert.equal(partialMlb.receivedCount,6);assert.equal(partialMlb.records.length,2);
+assert.deepEqual(partialMlb.records[0],partialMlb.records[1]);assert.deepEqual(partialMlb.rejectedRecords.map(r=>[r.index,r.reason]),[[1,"null"],[3,"blank"],[4,"missing"],[5,"invalid_type"]]);
+assert.equal(partialMlb.rejectedRecords[0].id,123457);assert.equal(partialMlb.rejectedRecords[0].typeCode,"TE");assert.equal(partialMlb.rejectedRecords[0].person.name,"José García");
+assert.ok(!("description" in partialMlb.rejectedRecords[0]));assert.deepEqual(partialMlb.issue,{index:1,field:"description"});
+assert.equal(inspectMlbRawTransactions({transactions:[null]}).coverage,"unavailable");assert.equal(inspectMlbRawTransactions(null).receivedCount,null);assert.equal(inspectMlbRawTransactions({transactions:[]}).coverage,"complete");
+assert.equal(inspectMlbRawTransactions({transactions:[rawMlbFixture]}).coverage,"complete");
+assert.equal(parseMlbRawTransactions({transactions:[rawMlbFixture,noDescription]}),null);
+assert.ok(rawMlbRoute.includes('status:coverage==="complete"?200:503'));
+console.log("MLB partial raw evidence isolation: OK");
