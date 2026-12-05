@@ -14,19 +14,30 @@ function entity(v:unknown,nameKey:string):EntityRef|null|undefined{
  if(!object(v)||!(v.id==null||positiveId(v.id))||!optionalText(v[nameKey]))return undefined;
  return {id:positiveId(v.id)?v.id:null,name:typeof v[nameKey]==="string"?v[nameKey] as string:null};
 }
-export function parseMlbRawTransactions(payload:unknown):MlbRawTransaction[]|null{
- if(!object(payload)||!Array.isArray(payload.transactions))return null;
+export type MlbRawValidationIssue={index:number|null;field:string};
+export type MlbRawValidation={records:MlbRawTransaction[]|null;issue:MlbRawValidationIssue|null};
+export function validateMlbRawTransactions(payload:unknown):MlbRawValidation{
+ const invalid=(index:number|null,field:string):MlbRawValidation=>({records:null,issue:{index,field}});
+ if(!object(payload)||!Array.isArray(payload.transactions))return invalid(null,"transactions");
  const rows:MlbRawTransaction[]=[];
- for(const r of payload.transactions){
-  if(!object(r)||!positiveId(r.id)||typeof r.description!=="string"||!r.description.trim()||
-   !(r.date==null||dateValue(r.date))||!(r.effectiveDate==null||dateValue(r.effectiveDate))||
-   !optionalText(r.typeCode)||!optionalText(r.typeDesc))return null;
+ for(const [index,r] of payload.transactions.entries()){
+  if(!object(r))return invalid(index,"record");
+  if(!positiveId(r.id))return invalid(index,"id");
+  if(typeof r.description!=="string"||!r.description.trim())return invalid(index,"description");
+  if(!(r.date==null||dateValue(r.date)))return invalid(index,"date");
+  if(!(r.effectiveDate==null||dateValue(r.effectiveDate)))return invalid(index,"effectiveDate");
+  if(!optionalText(r.typeCode))return invalid(index,"typeCode");
+  if(!optionalText(r.typeDesc))return invalid(index,"typeDesc");
   const date=r.effectiveDate??r.date;
-  if(!dateValue(date))return null;
+  if(!dateValue(date))return invalid(index,"dateMissing");
   const person=entity(r.person,"fullName"),fromTeam=entity(r.fromTeam,"name"),toTeam=entity(r.toTeam,"name");
-  if(person===undefined||fromTeam===undefined||toTeam===undefined)return null;
+  if(person===undefined)return invalid(index,"person");
+  if(fromTeam===undefined)return invalid(index,"fromTeam");
+  if(toTeam===undefined)return invalid(index,"toTeam");
   rows.push({id:r.id,date,sourceDate:dateValue(r.date)?r.date:null,effectiveDate:dateValue(r.effectiveDate)?r.effectiveDate:null,description:r.description,typeCode:r.typeCode??null,typeDesc:r.typeDesc??null,person,fromTeam,toTeam});
  }
- // A valid empty response is explicit, not evidence of historical completeness.
- return rows;
+ return {records:rows,issue:null};
+}
+export function parseMlbRawTransactions(payload:unknown):MlbRawTransaction[]|null{
+ return validateMlbRawTransactions(payload).records;
 }
