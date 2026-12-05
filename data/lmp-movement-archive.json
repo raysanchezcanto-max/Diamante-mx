@@ -221,6 +221,10 @@
     ],
     "naranjeros": [
       {
+        "date": "2026-12-04",
+        "description": "Naranjeros de Hermosillo informa la activación del lanzador derecho José Albertos, desactivando a Rolando Mora."
+      },
+      {
         "date": "2026-12-03",
         "description": "Naranjeros de Hermosillo informa la activación de Rolando Mora, Milán Tolentino y Orlando González. Desactivando a José Albertos, Francisco Lugo y Enrique Castillo."
       },
@@ -434,6 +438,10 @@
       }
     ],
     "yaquis": [
+      {
+        "date": "2026-12-04",
+        "description": "Yaquis de Obregón informa la desactivación de Josué Gómez, Rogelio Cobos y Javier Ángel Erro, activando en su lugar a Joel Rangel, Kevin Antonio Ribón y Jorge Eduardo Monroy."
+      },
       {
         "date": "2026-12-03",
         "description": "Yaquis de Obregón informa la activación de Luis Carlos Rivera como manager; regresando como coach de banca Sergio Omar Gastélum."
@@ -665,6 +673,10 @@
     ],
     "caneros": [
       {
+        "date": "2026-12-04",
+        "description": "Cañeros de Los Mochis informa la activación de Danis Correa, desactivando al lanzador Luis Miguel Romero."
+      },
+      {
         "date": "2026-12-03",
         "description": "Cañeros de Los Mochis informa la desactivación de Yahír Gámez, activando en su lugar a Víctor Manuel García."
       },
@@ -882,6 +894,10 @@
       }
     ],
     "tomateros": [
+      {
+        "date": "2026-12-04",
+        "description": "Tomateros de Culiacán informa la activación del lanzador derecho Pedro Reyes, desactivando a Rafael Nava."
+      },
       {
         "date": "2026-12-03",
         "description": "Tomateros de Culiacán da de baja al manager Lorenzo Bundy, dando de alta como manager interino a Robinson Cancel."
@@ -1549,6 +1565,10 @@
     ],
     "charros": [
       {
+        "date": "2026-12-04",
+        "description": "Charros de Jalisco informa la desactivación de Axel Muñoz, activando en su lugar a Oscar Valenzuela."
+      },
+      {
         "date": "2026-12-03",
         "description": "Charros de Jalisco informa la activación de Omar Saínz, desactivando a Irving Vázquez."
       },
@@ -1766,6 +1786,10 @@
       }
     ],
     "mayos": [
+      {
+        "date": "2026-12-04",
+        "description": "Mayos de Navojoa informa la activación de Quinn Waterhouse, desactivando a Luis Villavicencio."
+      },
       {
         "date": "2026-12-02",
         "description": "Mayos de Navojoa informa la activación de Jonathan Cortes, desactivando en su lugar a Eduardo Mares."
