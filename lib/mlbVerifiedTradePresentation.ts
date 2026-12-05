@@ -69,14 +69,16 @@ function projectLegacyVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club:
 
 export function projectVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club:string):Projected[]{
  const clubId=MLB_CLUBS.find(c=>c.name===club)?.id;
- return projectLegacyVerifiedMlbTrades(rows,club).map(row=>{
+ const projected=projectLegacyVerifiedMlbTrades(rows,club);
+ const legacyFuture=projected.some(row=>sameKey(row,"950804-2026-11-20")&&row.description.includes("un jugador por designar posteriormente o una compensación económica"));
+ return projected.map(row=>{
   if(!clubId||row.label!=="Intercambio"||!row.tradeConsiderations)return row;
   const notes=mlbConsiderationNotes(row.tradeConsiderations,MLB_CLUBS,clubId);
   if(!notes.length)return row;
   // Existing confirmed cash descriptions and the independently verified
   // Dotson/Oviedo historical note must not be repeated or weakened.
   if(row.player){
-   const extra=notes.filter(note=>!(note.startsWith("Compensación económica:")&&/a cambio de dinero/i.test(row.description))&&!(note.startsWith("Contraprestaciones futuras:")&&row.description.includes("un jugador por designar posteriormente o una compensación económica")));
+   const extra=notes.filter(note=>!(note.startsWith("Compensación económica:")&&/a cambio de dinero/i.test(row.description))&&!(note.startsWith("Contraprestaciones futuras:")&&(legacyFuture&&sameKey(row,"950804-2026-11-20")||row.description.includes("un jugador por designar posteriormente o una compensación económica"))));
    return extra.length?{...row,description:row.description+" "+extra.join(" ")}:row;
   }
   // A standalone non-person record remains visible until safely reconciled,

@@ -14,7 +14,11 @@ const phraseKinds:readonly [RegExp,MlbConsiderationKind][]=[
 ];
 function termAtEnd(segment:string):MlbConsiderationKind|null{
  const s=segment.trim().replace(/\.$/,"").trim();
- for(const candidate of [s,s.slice(s.toLowerCase().lastIndexOf(" and ")+5),s.slice(s.lastIndexOf(",")+1)].map(v=>v.trim())){
+ const candidates=[s];
+ const and=s.toLowerCase().lastIndexOf(" and "),comma=s.lastIndexOf(",");
+ if(and>=0)candidates.push(s.slice(and+5).trim());
+ if(comma>=0)candidates.push(s.slice(comma+1).trim());
+ for(const candidate of candidates){
   for(const [pattern,kind] of phraseKinds)if(pattern.test(candidate))return kind;
  }
  return null;

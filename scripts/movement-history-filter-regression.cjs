@@ -808,3 +808,11 @@ const cashExisting={...mlbVerifiedRow("947670-2026-11-02","Tampa Bay Rays","Evan
 assert.equal(projectVerifiedMlbTrades([cashExisting],"Tampa Bay Rays")[0].description,cashExisting.description);
 assert.equal(mlbConsiderationNotes(futureEvidence,considerationClubs,138).length,0);
 console.log("MLB non-person consideration evidence and presentation: OK");
+
+assert.equal(classifyMlbConsiderations(makeConsideration("Arizona Diamondbacks traded RHP Example Player to Boston Red Sox for not cash.",109,111,{id:1,fullName:"Example Player"}),109,considerationClubs,true),undefined);
+const oldDotson={...mlbVerifiedRow("950804-2026-11-20","Arizona Diamondbacks","Luke Dotson","lanzador zurdo"),tradeConsiderations:futureEvidence};
+const oldOviedo={...mlbVerifiedRow("950804-2026-11-20","Arizona Diamondbacks","Johan Oviedo","lanzador derecho"),tradeConsiderations:futureEvidence};
+const oldGeneric={...oldDotson,player:null,description:"Arizona Diamondbacks registró un intercambio relacionado con Luke Dotson and Future Considerations (lanzador zurdo)."};
+const preservedFuture=projectVerifiedMlbTrades([oldDotson,oldOviedo,oldGeneric],"Arizona Diamondbacks");
+assert.equal(preservedFuture.length,2);assert.equal(preservedFuture.filter(r=>r.description.includes("un jugador por designar posteriormente o una compensación económica")).length,1);assert.ok(preservedFuture.every(r=>!r.description.includes("Contraprestaciones futuras:")));
+console.log("MLB consideration boundary and legacy note regression: OK");
