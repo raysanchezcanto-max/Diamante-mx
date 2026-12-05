@@ -763,3 +763,48 @@ assert.equal(inspectMlbRawTransactions({transactions:[rawMlbFixture]}).coverage,
 assert.equal(parseMlbRawTransactions({transactions:[rawMlbFixture,noDescription]}),null);
 assert.ok(rawMlbRoute.includes('status:coverage==="complete"?200:503'));
 console.log("MLB partial raw evidence isolation: OK");
+
+const {classifyMlbConsiderations,mlbConsiderationNotes}=require("../lib/mlbTradeConsiderations.ts");
+const considerationClubs=require("../lib/mlbClubDirectory.ts").MLB_CLUBS;
+const makeConsideration=(description,from,to,person)=>({typeCode:"TR",typeDesc:"Trade",description,person,fromTeam:{id:from,name:considerationClubs.find(c=>c.id===from).name},toTeam:{id:to,name:considerationClubs.find(c=>c.id===to).name}});
+const cashFixtures=[
+ ["Boston Red Sox traded SS Tsung-Che Cheng to Detroit Tigers for cash.",111,116,"Tsung-Che Cheng"],
+ ["Washington Nationals traded RHP Braxton Roxby to Chicago Cubs for cash.",120,112,"Braxton Roxby"],
+ ["Toronto Blue Jays traded RHP Chase Lee to Colorado Rockies for cash.",141,115,"Chase Lee"],
+ ["Detroit Tigers traded 3B Jace Jung to Los Angeles Angels for cash.",116,108,"Jace Jung"],
+ ["Tampa Bay Rays traded RHP Evan Reifert to Houston Astros for cash.",139,117,"Evan Reifert"]
+];
+for(const [description,from,to,name] of cashFixtures)for(const clubId of [from,to]){
+ const playerEvidence=classifyMlbConsiderations(makeConsideration(description,from,to,{id:1,fullName:name}),clubId,considerationClubs,true);
+ const cashEvidence=classifyMlbConsiderations(makeConsideration(description,to,from,null),clubId,considerationClubs,false);
+ assert.deepEqual(playerEvidence,{sourceDescription:description,terms:[{kind:"cash",fromTeamId:to,toTeamId:from}]});
+ assert.deepEqual(cashEvidence,playerEvidence);
+ assert.equal(classifyMlbConsiderations(makeConsideration(description,from,to,null),clubId,considerationClubs,false),undefined);
+}
+const futureDesc="Arizona Diamondbacks traded LHP Luke Dotson and Future Considerations to Boston Red Sox for RHP Johan Oviedo.";
+const futureEvidence=classifyMlbConsiderations(makeConsideration(futureDesc,109,111,null),109,considerationClubs,false);
+assert.deepEqual(futureEvidence.terms,[{kind:"future",fromTeamId:109,toTeamId:111}]);
+assert.deepEqual(classifyMlbConsiderations(makeConsideration(futureDesc,111,109,{id:670912,fullName:"Johan Oviedo"}),111,considerationClubs,true),futureEvidence);
+const curleyDesc="Arizona Diamondbacks traded RHP Brian Curley to St. Louis Cardinals. Player named later in the Lars Nootbaar trade.";
+const curleyEvidence=classifyMlbConsiderations(makeConsideration(curleyDesc,109,138,{id:826536,fullName:"Brian Curley"}),138,considerationClubs,true);
+assert.deepEqual(curleyEvidence.terms,[{kind:"named_later",fromTeamId:109,toTeamId:138}]);
+assert.equal(classifyMlbConsiderations(makeConsideration(curleyDesc,109,138,null),138,considerationClubs,false),undefined);
+for(const [phrase,kind] of [["a player to be named later","ptbnl"],["a player to be named later or cash considerations","ptbnl_or_cash"],["cash considerations or a player to be named later","ptbnl_or_cash"],["future considerations","future"]]){
+ const description="Arizona Diamondbacks traded RHP Example Player to Boston Red Sox for "+phrase+".";
+ const evidence=classifyMlbConsiderations(makeConsideration(description,109,111,{id:1,fullName:"Example Player"}),109,considerationClubs,true);
+ assert.deepEqual(evidence.terms,[{kind,fromTeamId:111,toTeamId:109}]);
+}
+assert.equal(classifyMlbConsiderations({...makeConsideration(futureDesc,109,111,null),typeDesc:"Transfer"},109,considerationClubs,false),undefined);
+assert.equal(classifyMlbConsiderations(makeConsideration(futureDesc,109,111,{id:1,fullName:"Luke Dotson"}),109,considerationClubs,false),undefined);
+assert.equal(classifyMlbConsiderations(makeConsideration(futureDesc,109,111,null),138,considerationClubs,false),undefined);
+assert.equal(classifyMlbConsiderations(makeConsideration("Arizona Diamondbacks traded RHP Example Player to Boston Red Sox for cash only if approved.",109,111,{id:1,fullName:"Example Player"}),109,considerationClubs,true),undefined);
+const curleyPresentation={...mlbVerifiedRow("947254-2026-10-01","Arizona Diamondbacks","Brian Curley","lanzador derecho","sent","St. Louis Cardinals"),tradeConsiderations:curleyEvidence};
+assert.ok(projectVerifiedMlbTrades([curleyPresentation],"Arizona Diamondbacks")[0].description.includes("designado posteriormente"));
+assert.ok(!curleyPresentation.description.includes("designado posteriormente"));
+const futureStandalone={...mlbVerifiedRow("123456-2026-11-20","Arizona Diamondbacks","Luke Dotson","lanzador zurdo"),player:null,description:"Arizona Diamondbacks registró un intercambio relacionado con Luke Dotson and Future Considerations.",tradeConsiderations:futureEvidence};
+const futureProjected=projectVerifiedMlbTrades([futureStandalone],"Arizona Diamondbacks")[0];
+assert.equal(futureProjected.player,null);assert.ok(futureProjected.description.includes("Contraprestaciones futuras"));assert.ok(!futureProjected.description.includes("Luke Dotson"));assert.ok(!futureProjected.description.includes("Future Considerations"));
+const cashExisting={...mlbVerifiedRow("947670-2026-11-02","Tampa Bay Rays","Evan Reifert","lanzador derecho"),description:"Tampa Bay Rays intercambió a Evan Reifert (lanzador derecho) con Houston Astros a cambio de dinero.",tradeConsiderations:classifyMlbConsiderations(makeConsideration(cashFixtures[4][0],139,117,{id:1,fullName:"Evan Reifert"}),139,considerationClubs,true)};
+assert.equal(projectVerifiedMlbTrades([cashExisting],"Tampa Bay Rays")[0].description,cashExisting.description);
+assert.equal(mlbConsiderationNotes(futureEvidence,considerationClubs,138).length,0);
+console.log("MLB non-person consideration evidence and presentation: OK");

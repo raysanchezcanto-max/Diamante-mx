@@ -1,4 +1,6 @@
 import type { MlbClubTransaction } from "./mlbClubContent";
+import { MLB_CLUBS } from "./mlbClubDirectory";
+import { mlbConsiderationNotes } from "./mlbTradeConsiderations";
 type Projected = MlbClubTransaction & {verifiedTradeSource?:string};
 type Deal={key:string;origin:string;destination:string;sent:readonly string[];received:readonly string[];source:string};
 // Official club statements and transaction logs corroborate each named participant.
@@ -53,7 +55,7 @@ function verified(row:MlbClubTransaction,club:string):Projected{
  if((row.tradeDirection&&row.tradeDirection!==direction)||(row.tradeCounterpart&&row.tradeCounterpart!==counterpart))return row;
  return {...row,tradeDirection:direction,tradeCounterpart:counterpart,verifiedTradeSource:deal.source};
 }
-export function projectVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club:string):Projected[]{
+function projectLegacyVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club:string):Projected[]{
  const projected=rows.map(row=>verified(row,club));
  const key="950804-2026-11-20";
  const generic=(r:MlbClubTransaction)=>sameKey(r,key)&&r.player===null&&norm(r.description)===club+" registró un intercambio relacionado con Luke Dotson and Future Considerations (lanzador zurdo).";
@@ -63,4 +65,22 @@ export function projectVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club
  if(!luke||!johan||!projected.some(generic))return projected;
  const note=club==="Arizona Diamondbacks"?" Arizona también cede a Boston un jugador por designar posteriormente o una compensación económica.":" Boston también recibe de Arizona un jugador por designar posteriormente o una compensación económica.";
  return projected.filter(r=>!generic(r)).map(r=>r===luke?{...r,description:r.description+note}:r);
+}
+
+export function projectVerifiedMlbTrades(rows:readonly MlbClubTransaction[],club:string):Projected[]{
+ const clubId=MLB_CLUBS.find(c=>c.name===club)?.id;
+ return projectLegacyVerifiedMlbTrades(rows,club).map(row=>{
+  if(!clubId||row.label!=="Intercambio"||!row.tradeConsiderations)return row;
+  const notes=mlbConsiderationNotes(row.tradeConsiderations,MLB_CLUBS,clubId);
+  if(!notes.length)return row;
+  // Existing confirmed cash descriptions and the independently verified
+  // Dotson/Oviedo historical note must not be repeated or weakened.
+  if(row.player){
+   const extra=notes.filter(note=>!(note.startsWith("Compensación económica:")&&/a cambio de dinero/i.test(row.description))&&!(note.startsWith("Contraprestaciones futuras:")&&row.description.includes("un jugador por designar posteriormente o una compensación económica")));
+   return extra.length?{...row,description:row.description+" "+extra.join(" ")}:row;
+  }
+  // A standalone non-person record remains visible until safely reconciled,
+  // but its text must not masquerade as a player.
+  return {...row,description:club+" registró una contraprestación en un intercambio. "+notes.join(" ")};
+ });
 }

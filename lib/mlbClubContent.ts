@@ -2,6 +2,7 @@ import savedMlb from "../data/mlb-movement-archive.json" with { type: "json" };
 import {mergeMovementHistory,historyKey} from "./movementArchiveMerge";
 import { MLB_CLUBS, mlbOfficialTeamUrl, type MlbClub } from "./mlbClubDirectory";
 import { translateMlbTransaction } from "./mlbTransactionSpanish";
+import { classifyMlbConsiderations, type MlbConsiderationEvidence } from "./mlbTradeConsiderations";
 import { translateBaseballText } from "./translateBaseball";
 import { isReportedMlbHeadline } from "./mlbNewsAttribution";
 import { officialMlbTradeSide, isConfirmedMlbRelease, type MlbTradeDirection } from "./mlbNewsMovements";
@@ -103,6 +104,7 @@ export type MlbClubTransaction = {
   isConfirmedRelease: boolean;
   tradeDirection: MlbTradeDirection | null;
   tradeCounterpart: string | null;
+  tradeConsiderations?: MlbConsiderationEvidence;
 };
 export type MlbClubTransactions = {
   sourceStatus: "connected" | "unavailable"; items: MlbClubTransaction[];
@@ -134,6 +136,7 @@ export async function getMlbClubTransactions(club: MlbClub, captureOnly = false)
     // No inferir equipo receptor/origen por el lenguaje natural del texto.
     const trade = player?.trim()
       ? officialMlbTradeSide({...row, description: desc}, club.id, player, MLB_CLUBS) : null;
+    const tradeConsiderations = classifyMlbConsiderations({...row, description: typeof row?.description === "string" ? row.description : ""}, club.id, MLB_CLUBS, !!trade);
     const translated = translateMlbTransaction(
       desc,
       String(row?.typeDesc ?? row?.type?.description ?? ""),
@@ -153,6 +156,7 @@ export async function getMlbClubTransactions(club: MlbClub, captureOnly = false)
       isConfirmedRelease: isConfirmedMlbRelease(desc, club.name, player),
       tradeDirection: trade?.direction ?? null,
       tradeCounterpart: trade?.counterpart ?? null,
+      ...(tradeConsiderations ? {tradeConsiderations} : {}),
     } satisfies MlbClubTransaction];
   });
   // StatsAPI puede incluir la misma operación como registro general y como
@@ -171,7 +175,14 @@ export async function getMlbClubTransactions(club: MlbClub, captureOnly = false)
   const distinct = [...unique.values()];
   distinct.sort((a: MlbClubTransaction, b: MlbClubTransaction) => b.date.localeCompare(a.date));
   if (captureOnly) return { sourceStatus: "connected", items: distinct };
-  return { sourceStatus: "connected", items: mergeMovementHistory(distinct.slice(0, 25),saved,item=>historyKey(item,item.player?item.label+"|"+item.player:item.label+"|"+item.key)) };
+  // Enrich only exact archived identities from the live evidence; never rewrite
+  // the archive or alter descriptions/keys used by historyKey.
+  const withEvidence=saved.map(item=>{
+    if(item.label!=="Intercambio")return item;
+    const matching=distinct.filter(live=>live.tradeConsiderations&&live.date===item.date&&live.label===item.label&&live.player===item.player&&live.description===item.description&&(live.key===item.key||item.key===live.key+"|"+JSON.stringify([item.date,item.label,item.player??"",item.description])));
+    return matching.length===1?{...item,tradeConsiderations:matching[0].tradeConsiderations}:item;
+  });
+  return { sourceStatus: "connected", items: mergeMovementHistory(distinct.slice(0, 25),withEvidence,item=>historyKey(item,item.player?item.label+"|"+item.player:item.label+"|"+item.key)) };
 }
 
 export type MlbClubFixture = {
