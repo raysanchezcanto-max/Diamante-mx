@@ -24,7 +24,9 @@
     "test:mlb-alias-persistence": "node scripts/mlb-alias-persistence-qa.cjs --self-test",
     "audit:mlb-alias-persistence": "node scripts/mlb-alias-persistence-qa.cjs --qa-pinned",
     "test:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs --self-test",
-    "audit:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs"
+    "audit:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs",
+    "test:mlb-alias-pilot": "node scripts/audit-mlb-alias-pilot.cjs --self-test",
+    "audit:mlb-alias-pilot": "node scripts/audit-mlb-alias-pilot.cjs"
   },
   "dependencies": {
     "next": "latest",
