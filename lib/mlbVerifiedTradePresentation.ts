@@ -1,6 +1,6 @@
 import type { MlbClubTransaction } from "./mlbClubContent";
-import { MLB_CLUBS } from "./mlbClubDirectory";
-import { mlbConsiderationNotes } from "./mlbTradeConsiderations";
+import { MLB_CLUBS } from "./mlbClubDirectory.ts";
+import { mlbConsiderationNotes } from "./mlbTradeConsiderations.ts";
 type Projected = MlbClubTransaction & {verifiedTradeSource?:string};
 type Deal={key:string;origin:string;destination:string;sent:readonly string[];received:readonly string[];source:string};
 // Official club statements and transaction logs corroborate each named participant.
