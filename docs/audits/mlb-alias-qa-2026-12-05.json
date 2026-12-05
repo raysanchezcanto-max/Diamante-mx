@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "purpose": "QA evidence snapshot only; not an authorized or operational alias ledger. Do not consume in capture or presentation.",
+  "date": "2026-12-05",
+  "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf",
+  "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+  "sourceCommand": "npm run audit:mlb-aliases",
+  "sourceReportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+  "coverage": 30,
+  "totals": {
+    "savedCount": 2770,
+    "liveCount": 2818,
+    "candidates": 19,
+    "proposed": 18,
+    "review": 1
+  },
+  "errors": [],
+  "cliExit": 1,
+  "review": [
+    {
+      "clubId": 108,
+      "kind": "review",
+      "reason": "incomplete-raw-coverage",
+      "liveKey": "942276-2026-09-13",
+      "archivedKeys": [
+        "943888-2026-09-13"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "kind": "proposed-alias",
+      "clubId": 109,
+      "canonicalKey": "944029-2026-09-22",
+      "alternateKey": "943661-2026-09-22",
+      "canonicalId": 944029,
+      "alternateId": 943661,
+      "player": "Ryan Thompson",
+      "date": "2026-09-22",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-22",
+        "sourceDate": "2026-09-22",
+        "effectiveDate": "2026-09-22",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Arizona Diamondbacks sent RHP Ryan Thompson on a rehab assignment to Amarillo Sod Poodles.",
+        "person": {
+          "id": 657044,
+          "name": "Ryan Thompson"
+        },
+        "fromTeam": {
+          "id": 109,
+          "name": "Arizona Diamondbacks"
+        },
+        "toTeam": {
+          "id": 5368,
+          "name": "Amarillo Sod Poodles"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 109,
+      "canonicalKey": "941730-2026-09-08",
+      "alternateKey": "942998-2026-09-08",
+      "canonicalId": 941730,
+      "alternateId": 942998,
+      "player": "Ryne Nelson",
+      "date": "2026-09-08",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-08",
+        "sourceDate": "2026-09-08",
+        "effectiveDate": "2026-09-08",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Arizona Diamondbacks sent RHP Ryne Nelson on a rehab assignment to Reno Aces.",
+        "person": {
+          "id": 669194,
+          "name": "Ryne Nelson"
+        },
+        "fromTeam": {
+          "id": 109,
+          "name": "Arizona Diamondbacks"
+        },
+        "toTeam": {
+          "id": 2310,
+          "name": "Reno Aces"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 110,
+      "canonicalKey": "942241-2026-09-13",
+      "alternateKey": "943230-2026-09-13",
+      "canonicalId": 942241,
+      "alternateId": 943230,
+      "player": "Christian Franklin",
+      "date": "2026-09-13",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-13",
+        "sourceDate": "2026-09-13",
+        "effectiveDate": "2026-09-13",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Baltimore Orioles sent CF Christian Franklin on a rehab assignment to Norfolk Tides.",
+        "person": {
+          "id": 681047,
+          "name": "Christian Franklin"
+        },
+        "fromTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 111,
+      "canonicalKey": "942640-2026-09-15",
+      "alternateKey": "942639-2026-09-15",
+      "canonicalId": 942640,
+      "alternateId": 942639,
+      "player": "Tanner Houck",
+      "date": "2026-09-15",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-15",
+        "sourceDate": "2026-09-15",
+        "effectiveDate": "2026-09-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Boston Red Sox sent RHP Tanner Houck on a rehab assignment to Worcester Red Sox.",
+        "person": {
+          "id": 656557,
+          "name": "Tanner Houck"
+        },
+        "fromTeam": {
+          "id": 111,
+          "name": "Boston Red Sox"
+        },
+        "toTeam": {
+          "id": 533,
+          "name": "Worcester Red Sox"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 114,
+      "canonicalKey": "942077-2026-09-11",
+      "alternateKey": "942078-2026-09-11",
+      "canonicalId": 942077,
+      "alternateId": 942078,
+      "player": "Shawn Armstrong",
+      "date": "2026-09-11",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-11",
+        "sourceDate": "2026-09-11",
+        "effectiveDate": "2026-09-11",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Cleveland Guardians sent RHP Shawn Armstrong on a rehab assignment to Columbus Clippers.",
+        "person": {
+          "id": 542888,
+          "name": "Shawn Armstrong"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 117,
+      "canonicalKey": "943691-2026-09-22",
+      "alternateKey": "943689-2026-09-22",
+      "canonicalId": 943691,
+      "alternateId": 943689,
+      "player": "Jorge Barrosa",
+      "date": "2026-09-22",
+      "label": "Asignación definitiva",
+      "evidence": {
+        "date": "2026-09-22",
+        "sourceDate": "2026-09-22",
+        "effectiveDate": "2026-09-22",
+        "typeCode": "OUT",
+        "typeDesc": "Outrighted",
+        "description": "Houston Astros sent CF Jorge Barrosa outright to Sugar Land Space Cowboys.",
+        "person": {
+          "id": 678489,
+          "name": "Jorge Barrosa"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 117,
+      "canonicalKey": "943267-2026-09-19",
+      "alternateKey": "943688-2026-09-19",
+      "canonicalId": 943267,
+      "alternateId": 943688,
+      "player": "Mike Burrows",
+      "date": "2026-09-19",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-19",
+        "sourceDate": "2026-09-19",
+        "effectiveDate": "2026-09-19",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent RHP Mike Burrows on a rehab assignment to Sugar Land Space Cowboys.",
+        "person": {
+          "id": 681347,
+          "name": "Mike Burrows"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 118,
+      "canonicalKey": "946896-2026-10-22",
+      "alternateKey": "946895-2026-10-22",
+      "canonicalId": 946896,
+      "alternateId": 946895,
+      "player": "Tomas Rivas",
+      "date": "2026-10-22",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-10-22",
+        "sourceDate": "2026-10-22",
+        "effectiveDate": "2026-10-22",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Kansas City Royals signed free agent IF Tomas Rivas to a minor league contract.",
+        "person": {
+          "id": 838136,
+          "name": "Tomas Rivas"
+        },
+        "fromTeam": null,
+        "toTeam": {
+          "id": 118,
+          "name": "Kansas City Royals"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 118,
+      "canonicalKey": "943886-2026-09-15",
+      "alternateKey": "942646-2026-09-15",
+      "canonicalId": 943886,
+      "alternateId": 942646,
+      "player": "James McArthur",
+      "date": "2026-09-15",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-15",
+        "sourceDate": "2026-09-15",
+        "effectiveDate": "2026-09-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Kansas City Royals sent RHP James McArthur on a rehab assignment to Omaha Storm Chasers.",
+        "person": {
+          "id": 663704,
+          "name": "James McArthur"
+        },
+        "fromTeam": {
+          "id": 118,
+          "name": "Kansas City Royals"
+        },
+        "toTeam": {
+          "id": 541,
+          "name": "Omaha Storm Chasers"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 120,
+      "canonicalKey": "941845-2026-09-09",
+      "alternateKey": "943068-2026-09-09",
+      "canonicalId": 941845,
+      "alternateId": 943068,
+      "player": "Josiah Gray",
+      "date": "2026-09-09",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-09",
+        "sourceDate": "2026-09-09",
+        "effectiveDate": "2026-09-09",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Washington Nationals sent RHP Josiah Gray on a rehab assignment to Rochester Red Wings.",
+        "person": {
+          "id": 680686,
+          "name": "Josiah Gray"
+        },
+        "fromTeam": {
+          "id": 120,
+          "name": "Washington Nationals"
+        },
+        "toTeam": {
+          "id": 534,
+          "name": "Rochester Red Wings"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 133,
+      "canonicalKey": "947304-2026-10-29",
+      "alternateKey": "947305-2026-10-29",
+      "canonicalId": 947304,
+      "alternateId": 947305,
+      "player": "Mark Leiter Jr.",
+      "date": "2026-10-29",
+      "label": "Agencia libre",
+      "evidence": {
+        "date": "2026-10-29",
+        "sourceDate": "2026-10-29",
+        "effectiveDate": "2026-10-29",
+        "typeCode": "DFA",
+        "typeDesc": "Declared Free Agency",
+        "description": "RHP Mark Leiter Jr. elected free agency.",
+        "person": {
+          "id": 643410,
+          "name": "Mark Leiter Jr."
+        },
+        "fromTeam": null,
+        "toTeam": {
+          "id": 133,
+          "name": "Athletics"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 140,
+      "canonicalKey": "945358-2026-10-05",
+      "alternateKey": "945359-2026-10-05",
+      "canonicalId": 945358,
+      "alternateId": 945359,
+      "player": "Angel Vicioso",
+      "date": "2026-10-05",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-10-05",
+        "sourceDate": "2026-10-05",
+        "effectiveDate": "2026-10-05",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Texas Rangers signed free agent Angel Vicioso to a minor league contract.",
+        "person": {
+          "id": 834291,
+          "name": "Angel Vicioso"
+        },
+        "fromTeam": null,
+        "toTeam": {
+          "id": 140,
+          "name": "Texas Rangers"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 140,
+      "canonicalKey": "943598-2026-09-15",
+      "alternateKey": "942724-2026-09-15",
+      "canonicalId": 943598,
+      "alternateId": 942724,
+      "player": "Michael Helman",
+      "date": "2026-09-15",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-15",
+        "sourceDate": "2026-09-15",
+        "effectiveDate": "2026-09-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Texas Rangers sent CF Michael Helman on a rehab assignment to Round Rock Express.",
+        "person": {
+          "id": 680737,
+          "name": "Michael Helman"
+        },
+        "fromTeam": {
+          "id": 140,
+          "name": "Texas Rangers"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 140,
+      "canonicalKey": "941777-2026-09-08",
+      "alternateKey": "942170-2026-09-08",
+      "canonicalId": 941777,
+      "alternateId": 942170,
+      "player": "Josh Jung",
+      "date": "2026-09-08",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-08",
+        "sourceDate": "2026-09-08",
+        "effectiveDate": "2026-09-08",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Texas Rangers sent 3B Josh Jung on a rehab assignment to Round Rock Express.",
+        "person": {
+          "id": 673962,
+          "name": "Josh Jung"
+        },
+        "fromTeam": {
+          "id": 140,
+          "name": "Texas Rangers"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 141,
+      "canonicalKey": "941849-2026-09-09",
+      "alternateKey": "943621-2026-09-09",
+      "canonicalId": 941849,
+      "alternateId": 943621,
+      "player": "Anthony Santander",
+      "date": "2026-09-09",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-09",
+        "sourceDate": "2026-09-09",
+        "effectiveDate": "2026-09-09",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Toronto Blue Jays sent RF Anthony Santander on a rehab assignment to Buffalo Bisons.",
+        "person": {
+          "id": 623993,
+          "name": "Anthony Santander"
+        },
+        "fromTeam": {
+          "id": 141,
+          "name": "Toronto Blue Jays"
+        },
+        "toTeam": {
+          "id": 422,
+          "name": "Buffalo Bisons"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 144,
+      "canonicalKey": "942587-2026-09-15",
+      "alternateKey": "943943-2026-09-15",
+      "canonicalId": 942587,
+      "alternateId": 943943,
+      "player": "Joe Jiménez",
+      "date": "2026-09-15",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-15",
+        "sourceDate": "2026-09-15",
+        "effectiveDate": "2026-09-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Atlanta Braves sent RHP Joe Jiménez on a rehab assignment to Gwinnett Stripers.",
+        "person": {
+          "id": 641729,
+          "name": "Joe Jiménez"
+        },
+        "fromTeam": {
+          "id": 144,
+          "name": "Atlanta Braves"
+        },
+        "toTeam": {
+          "id": 431,
+          "name": "Gwinnett Stripers"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 147,
+      "canonicalKey": "944004-2026-09-24",
+      "alternateKey": "944002-2026-09-24",
+      "canonicalId": 944004,
+      "alternateId": 944002,
+      "player": "Brendan Beck",
+      "date": "2026-09-24",
+      "label": "Activación",
+      "evidence": {
+        "date": "2026-09-24",
+        "sourceDate": "2026-09-24",
+        "effectiveDate": "2026-09-24",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "New York Yankees activated RHP Brendan Beck.",
+        "person": {
+          "id": 694341,
+          "name": "Brendan Beck"
+        },
+        "fromTeam": null,
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees"
+        }
+      },
+      "metadataPatch": {}
+    },
+    {
+      "kind": "proposed-alias",
+      "clubId": 158,
+      "canonicalKey": "942986-2026-09-16",
+      "alternateKey": "943966-2026-09-16",
+      "canonicalId": 942986,
+      "alternateId": 943966,
+      "player": "Grant Anderson",
+      "date": "2026-09-16",
+      "label": "Contratación",
+      "evidence": {
+        "date": "2026-09-16",
+        "sourceDate": "2026-09-16",
+        "effectiveDate": "2026-09-16",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Milwaukee Brewers sent RHP Grant Anderson on a rehab assignment to Nashville Sounds.",
+        "person": {
+          "id": 681982,
+          "name": "Grant Anderson"
+        },
+        "fromTeam": {
+          "id": 158,
+          "name": "Milwaukee Brewers"
+        },
+        "toTeam": {
+          "id": 556,
+          "name": "Nashville Sounds"
+        }
+      },
+      "metadataPatch": {}
+    }
+  ]
+}
