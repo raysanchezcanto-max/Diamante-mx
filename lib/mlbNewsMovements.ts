@@ -88,11 +88,55 @@ export type OfficialMlbTradeSide = {
 };
 type RawMlbTradeRecord = {
   typeCode?: string;
+  typeDesc?: string | null;
+  person?: { id?: number; fullName?: string } | null;
   description?: string;
   fromTeam?: { id?: number; name?: string } | null;
   toTeam?: { id?: number; name?: string } | null;
 };
 type KnownMlbClub = { id: number; name: string };
+
+// TR|Trade is observed in the original StatsAPI payload. Its team IDs are
+// per-person, not necessarily in the order of the shared deal description.
+function structuredTrTradeSide(record:RawMlbTradeRecord,clubId:number,player:string|null|undefined,knownClubs:readonly KnownMlbClub[]):OfficialMlbTradeSide|null{
+  const person=record.person;
+  if(!player?.trim()||!person||!Number.isSafeInteger(person.id)||Number(person.id)<=0||typeof person.fullName!=="string"||!person.fullName.trim()||!record.description?.trim())return null;
+  const norm=(s:string)=>s.normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
+  if(norm(person.fullName)!==norm(player))return null;
+  const from=record.fromTeam?.id,to=record.toTeam?.id;
+  if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from===to)return null;
+  const origins=knownClubs.filter(c=>c.id===from),destinations=knownClubs.filter(c=>c.id===to);
+  if(origins.length!==1||destinations.length!==1||![from,to].includes(clubId))return null;
+  const origin=origins[0],destination=destinations[0];
+  if((record.fromTeam?.name?.trim()&&norm(record.fromTeam.name)!==norm(origin.name))||(record.toTeam?.name?.trim()&&norm(record.toTeam.name)!==norm(destination.name)))return null;
+  // Corroborate the named player and the two clubs in the original explicit
+  // statement. Do not infer direction from shared ID or order of records.
+  const desc=norm(record.description),p=norm(player);
+  const containsName=(segment:string)=>{
+    let i=segment.indexOf(p);
+    while(i!==-1){
+      const before=segment[i-1]??"",after=segment[i+p.length]??"";
+      if(!/[\p{L}\p{N}\p{M}]/u.test(before)&&!/[\p{L}\p{N}\p{M}]/u.test(after))return true;
+      i=segment.indexOf(p,i+1);
+    }
+    return false;
+  };
+  const matches:Array<{forward:boolean;inSent:boolean;inReturn:boolean}>=[];
+  for(const [a,b,forward] of [[origin,destination,true],[destination,origin,false]] as const){
+    const prefix=norm(a.name)+" traded ",marker=" to "+norm(b.name);
+    if(!desc.startsWith(prefix))continue;
+    const rest=desc.slice(prefix.length),at=rest.indexOf(marker);
+    if(at<0)continue;
+    const tail=rest.slice(at+marker.length);
+    if(tail&&!/^(?:\s+(?:for|in exchange for)\b|[.,;])/.test(tail))continue;
+    const reciprocal=tail.match(/^\s+(?:for|in exchange for)\s+(.+)$/);
+    matches.push({forward,inSent:containsName(rest.slice(0,at)),inReturn:!!reciprocal&&containsName(reciprocal[1])});
+  }
+  if(matches.length!==1)return null;
+  const match=matches[0];
+  if(match.inSent===match.inReturn||match.forward!==match.inSent)return null;
+  return clubId===from?{direction:"sent",counterpart:destination.name}:{direction:"received",counterpart:origin.name};
+}
 export function officialMlbTradeSide(
   record: RawMlbTradeRecord,
   clubId: number,
@@ -100,6 +144,12 @@ export function officialMlbTradeSide(
   knownClubs: readonly KnownMlbClub[] = [],
 ): OfficialMlbTradeSide | null {
   if (!Number.isInteger(clubId)) return null;
+  // A typed TR is never allowed to fall back after a conflict or missing person.
+  // Keep the old explicit-text fallback only for legacy rows without typeDesc.
+  if (record.typeCode === "TR" && record.typeDesc != null) {
+    return typeof record.typeDesc === "string" && record.typeDesc.trim().toLowerCase() === "trade"
+      ? structuredTrTradeSide(record,clubId,player,knownClubs) : null;
+  }
   // Algunas respuestas no identifican un intercambio con el código TE.
   // Solo aceptamos otro código cuando el texto oficial identifica
   // literalmente «Club A traded [jugador] to Club B».

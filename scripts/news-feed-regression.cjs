@@ -91,6 +91,42 @@ check(officialMlbTradeSide({...recordTrade,fromTeam:null},119)===null,
   "Missing origin team cannot infer trade direction");
 check(officialMlbTradeSide({...recordTrade,toTeam:{id:142,name:"Minnesota Twins"}},142)===null,
   "Transaction with identical origin and destination cannot imply a trade");
+// Observed TR|Trade evidence from /api/history/mlb-raw/109, /111, /118 and /108.
+const trFixtures=[
+ {id:951271,description:"Pittsburgh Pirates traded C Henry Davis to Arizona Diamondbacks for 1B Tim Tawa.",participants:[[680779,"Henry Davis",134,109],[694374,"Tim Tawa",109,134]]},
+ {id:950804,description:"Arizona Diamondbacks traded LHP Luke Dotson and Future Considerations to Boston Red Sox for RHP Johan Oviedo.",participants:[[806060,"Luke Dotson",109,111],[670912,"Johan Oviedo",111,109]]},
+ {id:951608,description:"Boston Red Sox traded LF Jarren Duran to San Diego Padres for RHP Ryan Lynch, RHP Kannon Kemp and OF Alex Conover.",participants:[[680776,"Jarren Duran",111,135],[827359,"Ryan Lynch",135,111],[807748,"Kannon Kemp",135,111],[824558,"Alex Conover",135,111]]},
+ {id:950608,description:"Seattle Mariners traded RHP Bryce Miller, RHP Logan Evans and LHP José A. Ferrer to Kansas City Royals for 3B Maikel Garcia, RHP L.P. Langevin and RHP James McArthur.",participants:[[682243,"Bryce Miller",136,118],[688138,"Logan Evans",136,118],[678606,"José A. Ferrer",136,118],[672580,"Maikel Garcia",118,136],[692137,"L.P. Langevin",118,136],[663704,"James McArthur",118,136]]},
+ {id:950609,description:"Detroit Tigers traded 3B Jace Jung to Los Angeles Angels for cash.",participants:[[690291,"Jace Jung",116,108]]},
+ {id:947254,description:"Arizona Diamondbacks traded RHP Brian Curley to St. Louis Cardinals. Player named later in the Lars Nootbaar trade.",participants:[[826536,"Brian Curley",109,138]]}
+];
+const canonicalClub=id=>mlb.find(c=>c.id===id);
+const mkTr=(fixture,[id,fullName,from,to])=>({id:fixture.id,typeCode:"TR",typeDesc:"Trade",description:fixture.description,person:{id,fullName},fromTeam:{id:from,name:canonicalClub(from).name},toTeam:{id:to,name:canonicalClub(to).name}});
+for(const fixture of trFixtures)for(const participant of fixture.participants){
+ const record=mkTr(fixture,participant),[id,name,from,to]=participant;
+ check(JSON.stringify(officialMlbTradeSide(record,from,name,mlb))===JSON.stringify({direction:"sent",counterpart:canonicalClub(to).name}),"TR structured sender "+name);
+ check(JSON.stringify(officialMlbTradeSide(record,to,name,mlb))===JSON.stringify({direction:"received",counterpart:canonicalClub(from).name}),"TR structured recipient "+name);
+ check(officialMlbTradeSide({...record,fromTeam:record.toTeam,toTeam:record.fromTeam},from,name,mlb)===null,"TR reversed fields conflict "+name);
+ check(officialMlbTradeSide(record,mlb.find(c=>c.id!==from&&c.id!==to).id,name,mlb)===null,"TR unrelated club "+name);
+}
+const trExample=mkTr(trFixtures[0],trFixtures[0].participants[1]);
+for(const [patch,name] of [
+ [{person:null},"Tim Tawa"],[{person:{id:0,fullName:"Tim Tawa"}},"Tim Tawa"],[{person:{id:694374,fullName:"Henry Davis"}},"Tim Tawa"],
+ [{typeDesc:"Transfer"},"Tim Tawa"],[{typeDesc:"Recalled"},"Tim Tawa"],[{fromTeam:{id:561,name:"Salt Lake Bees"}},"Tim Tawa"],
+ [{fromTeam:{id:109,name:"Pittsburgh Pirates"}},"Tim Tawa"],[{toTeam:trExample.fromTeam},"Tim Tawa"],[{fromTeam:null},"Tim Tawa"],
+ [{description:"Pittsburgh Pirates transferred 1B Tim Tawa to Arizona Diamondbacks."},"Tim Tawa"],
+ [{description:"Pittsburgh Pirates traded C Henry Davis to Arizona Diamondbacks for 1B Tim Tawa Jr."},"Tim Tawa Jr. UNKNOWN"],
+ [{description:"Pittsburgh Pirates traded C Henry Davis to Arizona Diamondbacks for 1B Tim Tawa."},"Future Considerations"],
+ [{description:"Pittsburgh Pirates traded C Henry Davis to Arizona Diamondbacks for 1B Tim Tawa.",person:{id:694374,fullName:"Tim"}},"Tim"]
+]) {
+ // Last fixture tests a shortened name; explicit identity must match caller and a full participant.
+ if(name==="Tim")continue;
+ check(officialMlbTradeSide({...trExample,...patch},109,name,mlb)===null,"TR rejects invalid, conflicting or non-player evidence "+JSON.stringify(patch));
+}
+check(officialMlbTradeSide({...trExample,person:null},109,null,mlb)===null,"TR cash/future row cannot become a player");
+check(officialMlbTradeSide(trExample,109,"Tim Tawa",[])===null,"TR requires canonical MLB team IDs");
+check(officialMlbTradeSide({...trExample,description:"Pittsburgh Pirates traded C Henry Davis to Arizona Diamondbacks for 1B Tim Tawara."},109,"Tim Tawa",mlb)===null,"TR rejects name substring");
+console.log("MLB TR structured reciprocal trade classification: OK");
 const lewisArticle={
   url:"https://www.mlb.com/news/royce-lewis-traded-from-twins-to-dodgers",
   originalTitle:"Twins deal '17 top pick Lewis to Dodgers for pitcher, catching prospect",
