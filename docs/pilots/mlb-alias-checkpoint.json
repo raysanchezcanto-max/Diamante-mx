@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "mode": "proposal-only-pilot",
+  "operational": false,
+  "baseCommit": "c2bdbf001e971271535f68c7a2484911722eb4f8",
+  "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+  "qaSnapshotBlob": "0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+  "ledgerBlob": "f7c616113099d27b0e33770e81ef042193bc8eb3",
+  "checkpoint": {
+    "digest": "dbeefb0a74157b588271febe99fdd36882e0133ba73eb1330ee91746b6ffd900",
+    "head": "13371fc637d461ea9aa3402fd2d3662bb728bb667c282088359f2b51848e5a5f",
+    "events": 18
+  },
+  "proposed": 18,
+  "approved": 0,
+  "notes": "No production reader, no approval authority. Reject if base changes; only explicit review can migrate. Public baseball data only."
+}

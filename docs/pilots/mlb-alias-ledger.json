@@ -1,0 +1,965 @@
+{
+  "events": [
+    {
+      "action": {
+        "actionId": "qa-20261205:109:944029:943661",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943661,
+          "alternateKey": "943661-2026-09-22",
+          "canonicalId": 944029,
+          "canonicalKey": "944029-2026-09-22",
+          "clubId": 109,
+          "date": "2026-09-22",
+          "evidence": {
+            "date": "2026-09-22",
+            "description": "Arizona Diamondbacks sent RHP Ryan Thompson on a rehab assignment to Amarillo Sod Poodles.",
+            "effectiveDate": "2026-09-22",
+            "fromTeam": {
+              "id": 109,
+              "name": "Arizona Diamondbacks"
+            },
+            "person": {
+              "id": 657044,
+              "name": "Ryan Thompson"
+            },
+            "sourceDate": "2026-09-22",
+            "toTeam": {
+              "id": 5368,
+              "name": "Amarillo Sod Poodles"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Ryan Thompson"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "a55cbf93367ace9e2f0331acc6b3870626d4d7af0d78c516b955ffc0720a92d6",
+      "entryId": "b262d039dc4b9dfc7489a7c7e16e549a79335ef491f80a2b44efe585006b8024",
+      "hash": "7fbfb7126a1426edc96d441f0615c4f4ff9c7d64c100bf48ce4b4a4b6b210e99",
+      "previousHash": null,
+      "seq": 1
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:109:941730:942998",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942998,
+          "alternateKey": "942998-2026-09-08",
+          "canonicalId": 941730,
+          "canonicalKey": "941730-2026-09-08",
+          "clubId": 109,
+          "date": "2026-09-08",
+          "evidence": {
+            "date": "2026-09-08",
+            "description": "Arizona Diamondbacks sent RHP Ryne Nelson on a rehab assignment to Reno Aces.",
+            "effectiveDate": "2026-09-08",
+            "fromTeam": {
+              "id": 109,
+              "name": "Arizona Diamondbacks"
+            },
+            "person": {
+              "id": 669194,
+              "name": "Ryne Nelson"
+            },
+            "sourceDate": "2026-09-08",
+            "toTeam": {
+              "id": 2310,
+              "name": "Reno Aces"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Ryne Nelson"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "c2b85716ec73496ee9cf09d6acd0cd11127cc6ef9c0b07f7a723f04aeb4769f2",
+      "entryId": "6e7544e6be034c34a51a6eacd24040a38a6f05e9f37e7616799d4111dac2eb3e",
+      "hash": "7ff54f2457bbf567ac89a56d2a94e5381edc4c8bc75e6a8b7927cb933d32c5ba",
+      "previousHash": "7fbfb7126a1426edc96d441f0615c4f4ff9c7d64c100bf48ce4b4a4b6b210e99",
+      "seq": 2
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:110:942241:943230",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943230,
+          "alternateKey": "943230-2026-09-13",
+          "canonicalId": 942241,
+          "canonicalKey": "942241-2026-09-13",
+          "clubId": 110,
+          "date": "2026-09-13",
+          "evidence": {
+            "date": "2026-09-13",
+            "description": "Baltimore Orioles sent CF Christian Franklin on a rehab assignment to Norfolk Tides.",
+            "effectiveDate": "2026-09-13",
+            "fromTeam": {
+              "id": 110,
+              "name": "Baltimore Orioles"
+            },
+            "person": {
+              "id": 681047,
+              "name": "Christian Franklin"
+            },
+            "sourceDate": "2026-09-13",
+            "toTeam": {
+              "id": 568,
+              "name": "Norfolk Tides"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Christian Franklin"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "ff423ca9ed62fa47f48c5d92d2f662c15bf77d0a4c8c1f545d89505f40bed164",
+      "entryId": "57740f849af546fba4c1d1d9197355e2150fedf97053516581ce1b91e6575214",
+      "hash": "048ef41d6a3a65a1f8c7c25657acfcc32ecb48d48d01b8dd4e757612f5ba838d",
+      "previousHash": "7ff54f2457bbf567ac89a56d2a94e5381edc4c8bc75e6a8b7927cb933d32c5ba",
+      "seq": 3
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:111:942640:942639",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942639,
+          "alternateKey": "942639-2026-09-15",
+          "canonicalId": 942640,
+          "canonicalKey": "942640-2026-09-15",
+          "clubId": 111,
+          "date": "2026-09-15",
+          "evidence": {
+            "date": "2026-09-15",
+            "description": "Boston Red Sox sent RHP Tanner Houck on a rehab assignment to Worcester Red Sox.",
+            "effectiveDate": "2026-09-15",
+            "fromTeam": {
+              "id": 111,
+              "name": "Boston Red Sox"
+            },
+            "person": {
+              "id": 656557,
+              "name": "Tanner Houck"
+            },
+            "sourceDate": "2026-09-15",
+            "toTeam": {
+              "id": 533,
+              "name": "Worcester Red Sox"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Tanner Houck"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "466e169f3096194df9751fe532e7b1ce38f269834321b67fa2d91ae247a7e702",
+      "entryId": "d3ba87ba659de289414c4ce88b66d3764d1089516984f9f9fba4af7d9deb1fde",
+      "hash": "c87ca8ac55085e286e32967c787432567457439597171df3ec7efdbb1e64b811",
+      "previousHash": "048ef41d6a3a65a1f8c7c25657acfcc32ecb48d48d01b8dd4e757612f5ba838d",
+      "seq": 4
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:114:942077:942078",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942078,
+          "alternateKey": "942078-2026-09-11",
+          "canonicalId": 942077,
+          "canonicalKey": "942077-2026-09-11",
+          "clubId": 114,
+          "date": "2026-09-11",
+          "evidence": {
+            "date": "2026-09-11",
+            "description": "Cleveland Guardians sent RHP Shawn Armstrong on a rehab assignment to Columbus Clippers.",
+            "effectiveDate": "2026-09-11",
+            "fromTeam": {
+              "id": 114,
+              "name": "Cleveland Guardians"
+            },
+            "person": {
+              "id": 542888,
+              "name": "Shawn Armstrong"
+            },
+            "sourceDate": "2026-09-11",
+            "toTeam": {
+              "id": 445,
+              "name": "Columbus Clippers"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Shawn Armstrong"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "7eb2dbf422ce19472e0c50526b26e2f084ed7f9912013e234439d026be398c46",
+      "entryId": "d3d78cac4317e111c43eb9b50749e9f10f5d6f6df03cd414ce30a89f0d3be1f0",
+      "hash": "e1755739cbb466418812828732895d4fd914b81cdd80c8218a0a31ed8cb07b5a",
+      "previousHash": "c87ca8ac55085e286e32967c787432567457439597171df3ec7efdbb1e64b811",
+      "seq": 5
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:117:943691:943689",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943689,
+          "alternateKey": "943689-2026-09-22",
+          "canonicalId": 943691,
+          "canonicalKey": "943691-2026-09-22",
+          "clubId": 117,
+          "date": "2026-09-22",
+          "evidence": {
+            "date": "2026-09-22",
+            "description": "Houston Astros sent CF Jorge Barrosa outright to Sugar Land Space Cowboys.",
+            "effectiveDate": "2026-09-22",
+            "fromTeam": {
+              "id": 117,
+              "name": "Houston Astros"
+            },
+            "person": {
+              "id": 678489,
+              "name": "Jorge Barrosa"
+            },
+            "sourceDate": "2026-09-22",
+            "toTeam": {
+              "id": 5434,
+              "name": "Sugar Land Space Cowboys"
+            },
+            "typeCode": "OUT",
+            "typeDesc": "Outrighted"
+          },
+          "kind": "proposed-alias",
+          "label": "Asignación definitiva",
+          "metadataPatch": {},
+          "player": "Jorge Barrosa"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "0277e0cfb3454952a0126e6dc4acc389a28b59ac5b1e82ddb0ec22b699477d51",
+      "entryId": "e98f33f453fdc8eeb83018b687ee2ea57ac346058172a51fe833663fe3466979",
+      "hash": "5dc40756625e71e4da3659d65baec6ec4cbf9db7c73268b03ed7b50ff76ce49e",
+      "previousHash": "e1755739cbb466418812828732895d4fd914b81cdd80c8218a0a31ed8cb07b5a",
+      "seq": 6
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:117:943267:943688",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943688,
+          "alternateKey": "943688-2026-09-19",
+          "canonicalId": 943267,
+          "canonicalKey": "943267-2026-09-19",
+          "clubId": 117,
+          "date": "2026-09-19",
+          "evidence": {
+            "date": "2026-09-19",
+            "description": "Houston Astros sent RHP Mike Burrows on a rehab assignment to Sugar Land Space Cowboys.",
+            "effectiveDate": "2026-09-19",
+            "fromTeam": {
+              "id": 117,
+              "name": "Houston Astros"
+            },
+            "person": {
+              "id": 681347,
+              "name": "Mike Burrows"
+            },
+            "sourceDate": "2026-09-19",
+            "toTeam": {
+              "id": 5434,
+              "name": "Sugar Land Space Cowboys"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Mike Burrows"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "9d4a135f284003ae6ef495bb9624d40fd56da74d50387b148bd57f297e7eeb48",
+      "entryId": "26de88f54be1c667615e3a41f8b8ef72bffaedca20a0ed79dc19527186c7e55d",
+      "hash": "79e4717180dd33b68ed34523d1ead07b509e0269e3abf0d3fbbd098fd9def754",
+      "previousHash": "5dc40756625e71e4da3659d65baec6ec4cbf9db7c73268b03ed7b50ff76ce49e",
+      "seq": 7
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:118:946896:946895",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 946895,
+          "alternateKey": "946895-2026-10-22",
+          "canonicalId": 946896,
+          "canonicalKey": "946896-2026-10-22",
+          "clubId": 118,
+          "date": "2026-10-22",
+          "evidence": {
+            "date": "2026-10-22",
+            "description": "Kansas City Royals signed free agent IF Tomas Rivas to a minor league contract.",
+            "effectiveDate": "2026-10-22",
+            "fromTeam": null,
+            "person": {
+              "id": 838136,
+              "name": "Tomas Rivas"
+            },
+            "sourceDate": "2026-10-22",
+            "toTeam": {
+              "id": 118,
+              "name": "Kansas City Royals"
+            },
+            "typeCode": "SFA",
+            "typeDesc": "Signed as Free Agent"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Tomas Rivas"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "ec5f41a9a031ad0af90b98c2a39947bb78dd6cd2fcd2ec93cf0269aaa54b0d60",
+      "entryId": "5016a2e08bd59b504ccc623c53a0e2d57050c54760467d10f97f7abcadeaa95f",
+      "hash": "b4156d5c87896f6e94999ecd63578c497554ce9707a782f57fcfd9fc101eefb9",
+      "previousHash": "79e4717180dd33b68ed34523d1ead07b509e0269e3abf0d3fbbd098fd9def754",
+      "seq": 8
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:118:943886:942646",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942646,
+          "alternateKey": "942646-2026-09-15",
+          "canonicalId": 943886,
+          "canonicalKey": "943886-2026-09-15",
+          "clubId": 118,
+          "date": "2026-09-15",
+          "evidence": {
+            "date": "2026-09-15",
+            "description": "Kansas City Royals sent RHP James McArthur on a rehab assignment to Omaha Storm Chasers.",
+            "effectiveDate": "2026-09-15",
+            "fromTeam": {
+              "id": 118,
+              "name": "Kansas City Royals"
+            },
+            "person": {
+              "id": 663704,
+              "name": "James McArthur"
+            },
+            "sourceDate": "2026-09-15",
+            "toTeam": {
+              "id": 541,
+              "name": "Omaha Storm Chasers"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "James McArthur"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "892f1ea4322a0cb6b6e19a148ada09c27e5d3b7ab0d475274ee15fcd083d056d",
+      "entryId": "bc53ad4914183b2d746c5d465d17fad28a0dd0ceab9945a2baa893a61a077d2f",
+      "hash": "885f507022e6e67189f7c4eee691d7e14a1527ba252b187ce24ef38788ea04d0",
+      "previousHash": "b4156d5c87896f6e94999ecd63578c497554ce9707a782f57fcfd9fc101eefb9",
+      "seq": 9
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:120:941845:943068",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943068,
+          "alternateKey": "943068-2026-09-09",
+          "canonicalId": 941845,
+          "canonicalKey": "941845-2026-09-09",
+          "clubId": 120,
+          "date": "2026-09-09",
+          "evidence": {
+            "date": "2026-09-09",
+            "description": "Washington Nationals sent RHP Josiah Gray on a rehab assignment to Rochester Red Wings.",
+            "effectiveDate": "2026-09-09",
+            "fromTeam": {
+              "id": 120,
+              "name": "Washington Nationals"
+            },
+            "person": {
+              "id": 680686,
+              "name": "Josiah Gray"
+            },
+            "sourceDate": "2026-09-09",
+            "toTeam": {
+              "id": 534,
+              "name": "Rochester Red Wings"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Josiah Gray"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "efabe2c7af8fff96cb555befc6bf32f95f99b082854d2b6077cd549dfe70c0f9",
+      "entryId": "a0a5302077f7641677c63e2b6eda12b4c92d7090e1a9f824be3b30c625f64a99",
+      "hash": "a53a4411fe92eda28dd4ceb5c0b0db7bcbae3f8a4a80aec2cc5b68d5b18c9f07",
+      "previousHash": "885f507022e6e67189f7c4eee691d7e14a1527ba252b187ce24ef38788ea04d0",
+      "seq": 10
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:133:947304:947305",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 947305,
+          "alternateKey": "947305-2026-10-29",
+          "canonicalId": 947304,
+          "canonicalKey": "947304-2026-10-29",
+          "clubId": 133,
+          "date": "2026-10-29",
+          "evidence": {
+            "date": "2026-10-29",
+            "description": "RHP Mark Leiter Jr. elected free agency.",
+            "effectiveDate": "2026-10-29",
+            "fromTeam": null,
+            "person": {
+              "id": 643410,
+              "name": "Mark Leiter Jr."
+            },
+            "sourceDate": "2026-10-29",
+            "toTeam": {
+              "id": 133,
+              "name": "Athletics"
+            },
+            "typeCode": "DFA",
+            "typeDesc": "Declared Free Agency"
+          },
+          "kind": "proposed-alias",
+          "label": "Agencia libre",
+          "metadataPatch": {},
+          "player": "Mark Leiter Jr."
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "76b443a7016e95c497b1f3f7653036dab41a44ac8565cbf95e217d16ef910890",
+      "entryId": "81f404030c44118c9a95f7ec967ee291a662bca7478cbf7c7ba59a7a840afaee",
+      "hash": "8c101975894847525d085f5d56a2345f4ea1826675600052e91cc0aa1b0ef81a",
+      "previousHash": "a53a4411fe92eda28dd4ceb5c0b0db7bcbae3f8a4a80aec2cc5b68d5b18c9f07",
+      "seq": 11
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:140:945358:945359",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 945359,
+          "alternateKey": "945359-2026-10-05",
+          "canonicalId": 945358,
+          "canonicalKey": "945358-2026-10-05",
+          "clubId": 140,
+          "date": "2026-10-05",
+          "evidence": {
+            "date": "2026-10-05",
+            "description": "Texas Rangers signed free agent Angel Vicioso to a minor league contract.",
+            "effectiveDate": "2026-10-05",
+            "fromTeam": null,
+            "person": {
+              "id": 834291,
+              "name": "Angel Vicioso"
+            },
+            "sourceDate": "2026-10-05",
+            "toTeam": {
+              "id": 140,
+              "name": "Texas Rangers"
+            },
+            "typeCode": "SFA",
+            "typeDesc": "Signed as Free Agent"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Angel Vicioso"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "6b05ba6349d9608f4cbefab00070f6fb9de8ac0ab8475eca741c79a6a045babc",
+      "entryId": "d0ea1298930fe0441997f67a3d7a6b077c9084215214e114858b116d70c846f1",
+      "hash": "9d90408cf45804dcbcd548a6e741c3a637e7f18fc9d98d2cd4db1b15187ed872",
+      "previousHash": "8c101975894847525d085f5d56a2345f4ea1826675600052e91cc0aa1b0ef81a",
+      "seq": 12
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:140:943598:942724",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942724,
+          "alternateKey": "942724-2026-09-15",
+          "canonicalId": 943598,
+          "canonicalKey": "943598-2026-09-15",
+          "clubId": 140,
+          "date": "2026-09-15",
+          "evidence": {
+            "date": "2026-09-15",
+            "description": "Texas Rangers sent CF Michael Helman on a rehab assignment to Round Rock Express.",
+            "effectiveDate": "2026-09-15",
+            "fromTeam": {
+              "id": 140,
+              "name": "Texas Rangers"
+            },
+            "person": {
+              "id": 680737,
+              "name": "Michael Helman"
+            },
+            "sourceDate": "2026-09-15",
+            "toTeam": {
+              "id": 102,
+              "name": "Round Rock Express"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Michael Helman"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "9ba2b98102f3506a4751b2088947717adde08a94e59c0e04ae811db475bd36c2",
+      "entryId": "9c7d4ceef6995f38dd081931c8c6e8d0ae13374f7221f2535d7260f4fa2c97ec",
+      "hash": "af46fc091efe4aa4c60f6441790ff2b7097a70b6a3cab0caba4373b578c590db",
+      "previousHash": "9d90408cf45804dcbcd548a6e741c3a637e7f18fc9d98d2cd4db1b15187ed872",
+      "seq": 13
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:140:941777:942170",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 942170,
+          "alternateKey": "942170-2026-09-08",
+          "canonicalId": 941777,
+          "canonicalKey": "941777-2026-09-08",
+          "clubId": 140,
+          "date": "2026-09-08",
+          "evidence": {
+            "date": "2026-09-08",
+            "description": "Texas Rangers sent 3B Josh Jung on a rehab assignment to Round Rock Express.",
+            "effectiveDate": "2026-09-08",
+            "fromTeam": {
+              "id": 140,
+              "name": "Texas Rangers"
+            },
+            "person": {
+              "id": 673962,
+              "name": "Josh Jung"
+            },
+            "sourceDate": "2026-09-08",
+            "toTeam": {
+              "id": 102,
+              "name": "Round Rock Express"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Josh Jung"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "8bd003d8b2c5296909dd61043054850e73fd5b74ec31b02ff0d67d1d46cfd3c7",
+      "entryId": "632311e18b5f03dbeeef3169b04f1f5fd0e8d01fd67df9693f98141f5d0bb97c",
+      "hash": "a83658850b6ea88831e1ccc7104be94272c4e7a2b6d8ad06f0ba3e69594eae72",
+      "previousHash": "af46fc091efe4aa4c60f6441790ff2b7097a70b6a3cab0caba4373b578c590db",
+      "seq": 14
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:141:941849:943621",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943621,
+          "alternateKey": "943621-2026-09-09",
+          "canonicalId": 941849,
+          "canonicalKey": "941849-2026-09-09",
+          "clubId": 141,
+          "date": "2026-09-09",
+          "evidence": {
+            "date": "2026-09-09",
+            "description": "Toronto Blue Jays sent RF Anthony Santander on a rehab assignment to Buffalo Bisons.",
+            "effectiveDate": "2026-09-09",
+            "fromTeam": {
+              "id": 141,
+              "name": "Toronto Blue Jays"
+            },
+            "person": {
+              "id": 623993,
+              "name": "Anthony Santander"
+            },
+            "sourceDate": "2026-09-09",
+            "toTeam": {
+              "id": 422,
+              "name": "Buffalo Bisons"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Anthony Santander"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "28aa87cd678559f9464eaaaa87b0bb9fa6e5e618a51d4d5506682e996f5ea784",
+      "entryId": "33aa98355020ecc7eda0b02cb0b759ba03e8dfa0c38cc3dcebf17982b42a9d19",
+      "hash": "24aff70248a1f8912b91b799e35b9ae879b472ed14fccc01b1c3ee953e5d9ebf",
+      "previousHash": "a83658850b6ea88831e1ccc7104be94272c4e7a2b6d8ad06f0ba3e69594eae72",
+      "seq": 15
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:144:942587:943943",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943943,
+          "alternateKey": "943943-2026-09-15",
+          "canonicalId": 942587,
+          "canonicalKey": "942587-2026-09-15",
+          "clubId": 144,
+          "date": "2026-09-15",
+          "evidence": {
+            "date": "2026-09-15",
+            "description": "Atlanta Braves sent RHP Joe Jiménez on a rehab assignment to Gwinnett Stripers.",
+            "effectiveDate": "2026-09-15",
+            "fromTeam": {
+              "id": 144,
+              "name": "Atlanta Braves"
+            },
+            "person": {
+              "id": 641729,
+              "name": "Joe Jiménez"
+            },
+            "sourceDate": "2026-09-15",
+            "toTeam": {
+              "id": 431,
+              "name": "Gwinnett Stripers"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Joe Jiménez"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "1be5fa24f5ef4746ce36edc3dc17185d279057cec72ecba137147ab84e121349",
+      "entryId": "168be77676ca02707f1eb4ded0111aaf52b32fe66d72a60bae54094d5d8bd64d",
+      "hash": "47bb5a6c73422973c05b9c3ec81700ca5a11093235a5ae24a9f366773181b8f2",
+      "previousHash": "24aff70248a1f8912b91b799e35b9ae879b472ed14fccc01b1c3ee953e5d9ebf",
+      "seq": 16
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:147:944004:944002",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 944002,
+          "alternateKey": "944002-2026-09-24",
+          "canonicalId": 944004,
+          "canonicalKey": "944004-2026-09-24",
+          "clubId": 147,
+          "date": "2026-09-24",
+          "evidence": {
+            "date": "2026-09-24",
+            "description": "New York Yankees activated RHP Brendan Beck.",
+            "effectiveDate": "2026-09-24",
+            "fromTeam": null,
+            "person": {
+              "id": 694341,
+              "name": "Brendan Beck"
+            },
+            "sourceDate": "2026-09-24",
+            "toTeam": {
+              "id": 147,
+              "name": "New York Yankees"
+            },
+            "typeCode": "SC",
+            "typeDesc": "Status Change"
+          },
+          "kind": "proposed-alias",
+          "label": "Activación",
+          "metadataPatch": {},
+          "player": "Brendan Beck"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "32c8a66c941a9148fe69717f5ff52028273a2df2a3c5f7d547797ab2dcbba444",
+      "entryId": "b79f1df0c296aeda88605d1ea1dbe1021a07a5fb38d34019eb194c50929ae33b",
+      "hash": "dcf1388516beb564db176d9e1161d59f91c11f91d8bf0c5c1e1b91b273b1b799",
+      "previousHash": "47bb5a6c73422973c05b9c3ec81700ca5a11093235a5ae24a9f366773181b8f2",
+      "seq": 17
+    },
+    {
+      "action": {
+        "actionId": "qa-20261205:158:942986:943966",
+        "actor": "qa-import-simulation",
+        "at": "2026-12-05T08:58:23.070Z",
+        "origin": {
+          "archiveBlob": "4d38150e7e22deeae6ec71607653626d434c436b",
+          "coverage": "complete",
+          "observedAt": "2026-12-05T08:58:23.070Z",
+          "reference": "docs/audits/mlb-alias-qa-2026-12-05.json@0a0c69252e3fd0b5240213e3c3a3a4380259930b",
+          "reportSHA256": "f2351380f51c66cf2f91979583229166dfcfd956a9273c6cad0775546bce5f02",
+          "sourceCommit": "1d902ac0e6c9bbfb5d23936adaba0f350db19ddf"
+        },
+        "proposal": {
+          "alternateId": 943966,
+          "alternateKey": "943966-2026-09-16",
+          "canonicalId": 942986,
+          "canonicalKey": "942986-2026-09-16",
+          "clubId": 158,
+          "date": "2026-09-16",
+          "evidence": {
+            "date": "2026-09-16",
+            "description": "Milwaukee Brewers sent RHP Grant Anderson on a rehab assignment to Nashville Sounds.",
+            "effectiveDate": "2026-09-16",
+            "fromTeam": {
+              "id": 158,
+              "name": "Milwaukee Brewers"
+            },
+            "person": {
+              "id": 681982,
+              "name": "Grant Anderson"
+            },
+            "sourceDate": "2026-09-16",
+            "toTeam": {
+              "id": 556,
+              "name": "Nashville Sounds"
+            },
+            "typeCode": "ASG",
+            "typeDesc": "Assigned"
+          },
+          "kind": "proposed-alias",
+          "label": "Contratación",
+          "metadataPatch": {},
+          "player": "Grant Anderson"
+        },
+        "reason": "Pinned QA proposal; no operational approval",
+        "type": "propose"
+      },
+      "canonicalHash": "a7238300fcd041013b2c00c5ac656ef660c93f073f33dca6ac6f655db48702ac",
+      "entryId": "2d3d2a05d770f4ae5ac5ea1dcc79e80591c6a8926a96bf8ed61d520864c09a76",
+      "hash": "13371fc637d461ea9aa3402fd2d3662bb728bb667c282088359f2b51848e5a5f",
+      "previousHash": "dcf1388516beb564db176d9e1161d59f91c11f91d8bf0c5c1e1b91b273b1b799",
+      "seq": 18
+    }
+  ],
+  "version": 1
+}
