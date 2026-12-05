@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && next build",
+    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && npm run test:mlb-aliases && next build",
     "start": "next start",
     "test:lmp-youtube": "node scripts/lmp-youtube-regression.cjs",
     "test:lmp-postgame": "node scripts/lmp-postgame-regression.cjs",
@@ -17,7 +17,9 @@
     "test:mlb-profiles": "node scripts/mlb-club-profile-regression.cjs && node scripts/mlb-transactions-spanish-regression.cjs && node scripts/atlanta-profile-completeness-regression.cjs && node scripts/baltimore-profile-completeness-regression.cjs",
     "test:news": "node scripts/news-feed-regression.cjs && node scripts/staff-review-regression.cjs && node scripts/movement-history-filter-regression.cjs",
     "audit:staff": "node scripts/staff-announcement-audit.cjs",
-    "capture:lmp-history": "node scripts/capture-lmp-history.cjs"
+    "capture:lmp-history": "node scripts/capture-lmp-history.cjs",
+    "test:mlb-aliases": "node scripts/plan-mlb-history-aliases.cjs --self-test",
+    "audit:mlb-aliases": "node scripts/plan-mlb-history-aliases.cjs"
   },
   "dependencies": {
     "next": "latest",
