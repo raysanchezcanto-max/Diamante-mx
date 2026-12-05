@@ -4,7 +4,8 @@ const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cryp
 const {emptyLedger,append,replay,approvedAliases}=require("./mlb-alias-ledger.cjs");
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const gitBlob=b=>crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
-const encode=l=>Buffer.from(JSON.stringify(l,null,2)+"\n");
+const canonical=v=>Array.isArray(v)?v.map(canonical):v!==null&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const encode=l=>Buffer.from(JSON.stringify(canonical(l),null,2)+"\n");
 const checkpoint=(bytes,ledger,archive)=>({digest:sha(bytes),head:replay(ledger,archive).headHash,events:ledger.events.length});
 const same=(a,b)=>a.digest===b.digest&&a.head===b.head&&a.events===b.events;
 const fail=(ok,msg)=>{if(!ok)throw Error(msg);};
