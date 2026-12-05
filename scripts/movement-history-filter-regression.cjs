@@ -816,3 +816,26 @@ const oldGeneric={...oldDotson,player:null,description:"Arizona Diamondbacks reg
 const preservedFuture=projectVerifiedMlbTrades([oldDotson,oldOviedo,oldGeneric],"Arizona Diamondbacks");
 assert.equal(preservedFuture.length,2);assert.equal(preservedFuture.filter(r=>r.description.includes("un jugador por designar posteriormente o una compensación económica")).length,1);assert.ok(preservedFuture.every(r=>!r.description.includes("Contraprestaciones futuras:")));
 console.log("MLB consideration boundary and legacy note regression: OK");
+
+const {officialKey,auditClub}=require("./audit-mlb-history-reconciliation.cjs");
+const archiveAuditRow={key:"950973-2026-11-24",date:"2026-11-24",label:"Movimiento de plantilla",description:"Chicago Cubs registró un movimiento oficial de plantilla. Consulta la fuente para más detalles.",player:null,isConfirmedSigning:false,isConfirmedWaiverClaim:false,isConfirmedRelease:false,tradeDirection:null,tradeCounterpart:null};
+const archivedComposite={...archiveAuditRow,key:archiveAuditRow.key+"|"+JSON.stringify([archiveAuditRow.date,archiveAuditRow.label,"",archiveAuditRow.description])};
+const differentOfficialId={...archiveAuditRow,key:"950971-2026-11-24"};
+const testArchive=[archivedComposite],testLive=[archiveAuditRow,differentOfficialId];
+const beforeAudit=JSON.stringify([testArchive,testLive]);
+const audit=auditClub(testArchive,testLive);
+assert.equal(audit.exact,1);assert.equal(audit.newCandidates,1);assert.equal(audit.otherId,1);assert.equal(audit.unmatchedArchived,0);
+assert.equal(JSON.stringify([testArchive,testLive]),beforeAudit);
+assert.equal(officialKey({...archivedComposite,description:"changed"}),null);
+assert.equal(auditClub([archiveAuditRow],[{...archiveAuditRow,description:"changed"}]).changedText,1);
+assert.equal(auditClub([archiveAuditRow],[archiveAuditRow,archiveAuditRow]).ambiguous,2);
+assert.equal(auditClub([archiveAuditRow,archivedComposite],[archiveAuditRow]).ambiguous,1);
+const tradeAudit={...archiveAuditRow,key:"950804-2026-11-24",label:"Intercambio",player:"Luke Dotson",description:"Trade test"};
+const enrichedAudit={...tradeAudit,tradeDirection:"sent",tradeCounterpart:"Boston Red Sox",tradeConsiderations:{sourceDescription:"test",terms:[{kind:"future",fromTeamId:109,toTeamId:111}]}};
+assert.equal(auditClub([tradeAudit],[enrichedAudit]).metadata,1);
+assert.equal(auditClub([enrichedAudit],[{...enrichedAudit,tradeDirection:"received"}]).ambiguous,1);
+assert.equal(auditClub([enrichedAudit],[{...enrichedAudit,tradeConsiderations:{...enrichedAudit.tradeConsiderations,terms:[{kind:"cash",fromTeamId:109,toTeamId:111}]}}]).ambiguous,1);
+assert.equal(auditClub([tradeAudit],[{...tradeAudit,player:"Johan Oviedo"}]).newCandidates,1);
+assert.equal(auditClub([tradeAudit],[]).unmatchedArchived,1);
+assert.deepEqual(auditClub([{...tradeAudit,key:"bad"}],[tradeAudit]).invalidSaved,[0]);
+console.log("MLB read-only archive reconciliation: OK");
