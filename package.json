@@ -22,7 +22,9 @@
     "audit:mlb-aliases": "node scripts/plan-mlb-history-aliases.cjs",
     "test:mlb-alias-ledger": "node scripts/mlb-alias-ledger.cjs --self-test",
     "test:mlb-alias-persistence": "node scripts/mlb-alias-persistence-qa.cjs --self-test",
-    "audit:mlb-alias-persistence": "node scripts/mlb-alias-persistence-qa.cjs --qa-pinned"
+    "audit:mlb-alias-persistence": "node scripts/mlb-alias-persistence-qa.cjs --qa-pinned",
+    "test:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs --self-test",
+    "audit:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs"
   },
   "dependencies": {
     "next": "latest",
