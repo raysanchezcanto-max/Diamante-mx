@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && npm run test:mlb-aliases && npm run test:mlb-alias-ledger && npm run test:mlb-alias-persistence && next build",
+    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && npm run test:mlb-aliases && npm run test:mlb-alias-ledger && npm run test:mlb-alias-persistence && npm run test:execution-status && next build",
     "start": "next start",
     "test:lmp-youtube": "node scripts/lmp-youtube-regression.cjs",
     "test:lmp-postgame": "node scripts/lmp-postgame-regression.cjs",
@@ -26,7 +26,8 @@
     "test:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs --self-test",
     "audit:mlb-alias-shadow": "node scripts/audit-mlb-alias-shadow.cjs",
     "test:mlb-alias-pilot": "node scripts/audit-mlb-alias-pilot.cjs --self-test",
-    "audit:mlb-alias-pilot": "node scripts/audit-mlb-alias-pilot.cjs"
+    "audit:mlb-alias-pilot": "node scripts/audit-mlb-alias-pilot.cjs",
+    "test:execution-status": "node scripts/diamante-execution-status.cjs --self-test"
   },
   "dependencies": {
     "next": "latest",
