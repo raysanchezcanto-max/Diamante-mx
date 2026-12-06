@@ -919,6 +919,42 @@
     ],
     "toros": [
       {
+        "date": "2026-12-03",
+        "type": "Traspaso o derechos",
+        "title": "Noah Smith Daniel Skirrow",
+        "description": "El club Toros de Tijuana cede de manera definitiva los derechos de Noah Smith Daniel Skirrow (D/D, P, Ontario, Canadá) al club Diablos Rojos del México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true,
+        "direction": "out",
+        "otherClub": "Diablos Rojos del México"
+      },
+      {
+        "date": "2026-12-03",
+        "type": "Traspaso o derechos",
+        "title": "Nicholas Anthony Vespi",
+        "description": "Asimismo, el club Diablos Rojos del México cede de manera definitiva los derechos de Nicholas Anthony Vespi (Z/Z, P, Florida, EUA) al club Toros de Tijuana.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Diablos Rojos del México"
+      },
+      {
+        "date": "2026-12-03",
+        "type": "Cuerpo técnico",
+        "title": "Hensley Filemón Acacio Meulens",
+        "description": "Da de alta en su cuerpo técnico al entrenador Hensley Filemón Acacio Meulens.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
+      {
+        "date": "2026-12-03",
+        "type": "Cuerpo técnico",
+        "title": "Ryan Marcus Long y Reinaldo Gerardo Batista",
+        "description": "Da de baja de su cuerpo técnico a los entrenadores Ryan Marcus Long y Reinaldo Gerardo Batista.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
+      {
         "date": "2026-10-16",
         "type": "Traspaso o derechos",
         "title": "Gustavo Adolfo Núñez Castillo",
@@ -1021,6 +1057,26 @@
     ],
     "diablos-rojos": [
       {
+        "date": "2026-12-03",
+        "type": "Traspaso o derechos",
+        "title": "Noah Smith Daniel Skirrow",
+        "description": "El club Toros de Tijuana cede de manera definitiva los derechos de Noah Smith Daniel Skirrow (D/D, P, Ontario, Canadá) al club Diablos Rojos del México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true,
+        "direction": "in",
+        "otherClub": "Toros de Tijuana"
+      },
+      {
+        "date": "2026-12-03",
+        "type": "Traspaso o derechos",
+        "title": "Nicholas Anthony Vespi",
+        "description": "Asimismo, el club Diablos Rojos del México cede de manera definitiva los derechos de Nicholas Anthony Vespi (Z/Z, P, Florida, EUA) al club Toros de Tijuana.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true,
+        "direction": "out",
+        "otherClub": "Toros de Tijuana"
+      },
+      {
         "date": "2026-07-04",
         "type": "Activación en la plantilla",
         "title": "Trevor Andrew Bauer",
@@ -1086,6 +1142,14 @@
       }
     ],
     "el-aguila": [
+      {
+        "date": "2026-12-03",
+        "type": "Cuerpo técnico",
+        "title": "Heber Gómez",
+        "description": "Da de baja de su cuerpo técnico al entrenador Heber Gómez.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
       {
         "date": "2026-11-24",
         "type": "Cuerpo técnico",
@@ -1271,6 +1335,14 @@
     ],
     "leones": [
       {
+        "date": "2026-12-03",
+        "type": "Baja de lista",
+        "title": "Jonah Seaver Dipoto",
+        "description": "Da de baja a Jonah Seaver Dipoto (D/D, P, Nueva York, EUA) de su lista de jugadores no nacidos en México.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
+      {
         "date": "2026-11-24",
         "type": "Cuerpo técnico",
         "title": "Yadier Benjamín Matta Molina",
@@ -1408,6 +1480,14 @@
       }
     ],
     "pericos": [
+      {
+        "date": "2026-12-03",
+        "type": "Academia de novatos",
+        "title": "José Luis Luna Sánchez",
+        "description": "Da de alta a José Luis Luna Sánchez (D/D, P, Guadalajara, Jalisco) en su lista de academia de novatos.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
       {
         "date": "2026-11-24",
         "type": "Academia de novatos",
@@ -1566,6 +1646,14 @@
       }
     ],
     "tigres": [
+      {
+        "date": "2026-12-03",
+        "type": "Cuerpo técnico",
+        "title": "Raúl Alexander Chávez Espinoza",
+        "description": "Da de baja de su cuerpo técnico al entrenador Raúl Alexander Chávez Espinoza.",
+        "url": "https://lmb.com.mx/noticias/lmb-movimientos-en-listas-de-reserva-3-de-diciembre-de-2026",
+        "automatic": true
+      },
       {
         "date": "2026-11-24",
         "type": "Baja de lista",
