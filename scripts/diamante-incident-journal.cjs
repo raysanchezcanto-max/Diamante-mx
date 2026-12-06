@@ -14,10 +14,10 @@ const family=k=>k.startsWith("execution-")?"execution":k.startsWith("deployment-
 const empty=()=>({version:1,events:[]});
 function derive(j){
  fail(j?.version===1&&Array.isArray(j.events),"journal schema");
- const state={runs:new Map(),active:new Map(),incidents:new Map(),outbox:new Map(),lastByTask:new Map(),lastAt:null,head:null};
+ const state={runs:new Map(),active:new Map(),incidents:new Map(),outbox:new Map(),lastByTask:new Map(),results:new Map(),summaries:new Set(),attemptIds:new Set(),lastAt:null,head:null};
  function queue(key,type,incident,at){
   fail(!state.outbox.has(key),"duplicate notification");
-  state.outbox.set(key,{key,type,incidentId:incident.id,task:incident.task,kind:incident.kind,createdAt:at,attempts:0,status:"pending",lastAttempt:null,deliveredAt:null});
+  state.outbox.set(key,{key,type,incidentId:incident.id,task:incident.task,kind:incident.kind,createdAt:at,attempts:0,status:"pending",lastAttempt:null,deliveredAt:null,reservation:null});
  }
  for(let i=0;i<j.events.length;i++){
   const e=j.events[i],{hash,...body}=e;
@@ -34,7 +34,7 @@ function derive(j){
     fail(r.source==="scheduled"&&r.task===task&&new Date(r.scheduledAt).toISOString()===slot&&r.finishedAt!==null&&Date.parse(r.finishedAt)<=at,"scheduled completed result required");
     fail(!state.runs.has(task+"|"+r.runId),"duplicate run");
     fail(!last||last.slot!==slot||last.type==="missing","occurrence already has result");
-    state.runs.set(task+"|"+r.runId,sha(enc(r)));
+    state.runs.set(task+"|"+r.runId,sha(enc(r)));state.results.set(task+"|"+slot,r);
    }else{
     fail(!last||last.slot!==slot,"occurrence already observed");
     fail(missingOccurrence({task,scheduledAt:slot,now:e.at,graceMinutes:d.graceMinutes,results:[]})!==null,"grace not elapsed");
@@ -67,21 +67,66 @@ function derive(j){
      existing.resolvedAt=e.at;state.active.delete(activeKey);queue(existing.id+"|resolved","resolved",existing,e.at);
     }
    }
-  }else if(e.type==="attempt"){
-   const {key,result,attemptId}=e.data,notice=state.outbox.get(key);
-   fail(notice&&safeId(attemptId)&&["accepted","rejected","uncertain"].includes(result),"attempt fields");
+  }else if(e.type==="summary"){
+   const {day}=e.data;
+   fail(!state.summaries.has(day),"summary already queued");
+   const results=summaryResults(state,day,e.at);
+   state.summaries.add(day);
+   const key="diamante-mx|daily-summary|"+day;
+   state.outbox.set(key,{key,type:"daily-summary",incidentId:null,task:"daily-summary",kind:"daily-success",createdAt:e.at,attempts:0,status:"pending",lastAttempt:null,deliveredAt:null,reservation:null,day,runs:results.map(r=>({task:r.task,runId:r.runId,added:r.records?.added??null,archiveTotal:r.records?.archiveTotal??null}))});
+  }else if(e.type==="reserve"){
+   const {key,attemptId}=e.data,notice=state.outbox.get(key);
+   fail(notice&&safeId(attemptId)&&!state.attemptIds.has(attemptId),"reservation identity");
    fail(notice.status==="pending","notification not pending");
    fail(notice.attempts<3,"attempt limit");
    fail(notice.lastAttempt===null||at-time(notice.lastAttempt)>=60000,"retry cooldown");
-   notice.attempts++;notice.lastAttempt=e.at;
-   // Explicit API rejection can retry; uncertain response might already have delivered.
-   // Uncertain delivery is quarantined, never retried automatically.
+   if(notice.incidentId!==null){
+    const predecessors=[...state.outbox.values()].filter(n=>n.incidentId===notice.incidentId&&n.key!==key);
+    const priority={opened:0,escalated:1,resolved:2};
+    fail(predecessors.every(n=>priority[n.type]>=priority[notice.type]||n.status==="accepted"),"earlier transition not accepted");
+   }
+   state.attemptIds.add(attemptId);notice.status="reserved";notice.reservation=attemptId;notice.attempts++;notice.lastAttempt=e.at;
+  }else if(e.type==="attempt"){
+   const {key,result,attemptId}=e.data,notice=state.outbox.get(key);
+   fail(notice&&safeId(attemptId)&&["accepted","rejected","uncertain"].includes(result),"attempt fields");
+   fail(notice.status==="reserved"&&notice.reservation===attemptId,"reservation required");
+   notice.reservation=null;
    if(result==="accepted"){notice.status="accepted";notice.deliveredAt=e.at;}
    else if(result==="uncertain")notice.status="uncertain";
-   else if(notice.attempts===3)notice.status="exhausted";
+   else notice.status=notice.attempts===3?"exhausted":"pending";
   }else throw Error("unknown event");
  }
  return state;
+}
+// Daily summary is deliberately strict: exactly the four scheduled slots for a
+// Mexico City calendar day, complete results, matched deployments and no open incidents.
+const SLOT_HOURS={"lmp-capture":"08:00","lmb-capture":"08:30","mlb-capture":"09:00",audit:"09:30"};
+function localSlot(iso){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso));
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return {day:p.year+"-"+p.month+"-"+p.day,hour:p.hour+":"+p.minute+":"+p.second};
+}
+function summaryResults(state,day,at){
+ fail(typeof day==="string"&&/^\d{4}-\d\d-\d\d$/.test(day)&&localSlot(at).day===day,"summary day");
+ fail(state.active.size===0,"open incidents");
+ const rows=Object.entries(SLOT_HOURS).map(([task,hour])=>{
+  const found=[...state.results.values()].filter(r=>r.task===task&&localSlot(r.scheduledAt).day===day&&localSlot(r.scheduledAt).hour===hour+":00");
+  fail(found.length===1,"missing daily task "+task);
+  const r=found[0];
+  fail(r.outcome==="success"&&incidents(r).length===0&&r.deployment.state==="READY"&&(r.repository.writeCommit||r.repository.head)===r.deployment.commit,"daily task not verified "+task);
+  fail(Date.parse(r.finishedAt)<=time(at),"future result");
+  return r;
+ });
+ fail(Date.parse(rows[3].startedAt)>=Math.max(...rows.slice(0,3).map(r=>Date.parse(r.finishedAt))),"audit preceded capture completion");
+ return rows;
+}
+function queueSummary(j,day,at){
+ const s=derive(j);if(s.summaries.has(day))return copy(j);
+ return append(j,"summary",{day},at);
+}
+function reserve(j,key,attemptId,at){
+ // A successful durable CAS of this new event is required BEFORE any external send.
+ // Replaying an existing reservation never grants permission to send again.
+ return append(j,"reserve",{key,attemptId},at);
 }
 function append(j,type,data,at){
  const state=derive(j);time(at);
@@ -136,17 +181,46 @@ function selfTest(){
  assert.throws(()=>recordResult(j,{...make(6),source:"manual"},end(6)),/manual/);
  j=recordResult(j,make(6,"failed"),end(6));assert.equal(view(j).incidents.length,1);assert.equal(view(j).outbox.length,2);
  const key=view(j).outbox[0].key;
- j=recordAttempt(j,key,"rejected","try-1",later(6,32));assert.throws(()=>recordAttempt(j,key,"accepted","too-fast",later(6,32)),/cooldown/);
- j=recordAttempt(j,key,"accepted","try-2",later(6,33));assert.deepEqual(recordAttempt(j,key,"accepted","try-2",later(6,33)),j);
- assert.throws(()=>recordAttempt(j,key,"accepted","duplicate",later(6,34)),/not pending/);
+ j=reserve(j,key,"try-1",later(6,32));assert.throws(()=>reserve(j,key,"try-1",later(6,32)),/reservation identity/);j=recordAttempt(j,key,"rejected","try-1",later(6,32));assert.throws(()=>reserve(j,key,"too-fast",later(6,32)),/cooldown/);
+ j=reserve(j,key,"try-2",later(6,33));j=recordAttempt(j,key,"accepted","try-2",later(6,33));assert.deepEqual(recordAttempt(j,key,"accepted","try-2",later(6,33)),j);
+ assert.throws(()=>reserve(j,key,"duplicate",later(6,34)),/not pending/);const escalation=view(j).outbox.find(x=>x.type==="escalated");j=reserve(j,escalation.key,"esc-1",later(6,34));j=recordAttempt(j,escalation.key,"accepted","esc-1",later(6,34));
  j=recordResult(j,make(7),end(7));let v=view(j);assert.equal(v.incidents[0].resolvedAt,end(7));assert.equal(v.incidents[0].durationSeconds,172800);assert.equal(v.outbox.length,3);
- const recovery=v.outbox.find(x=>x.type==="resolved");j=recordAttempt(j,recovery.key,"uncertain","timeout",later(7,32));assert.throws(()=>recordAttempt(j,recovery.key,"accepted","unsafe-retry",later(7,33)),/not pending/);
+ const recovery=v.outbox.find(x=>x.type==="resolved");j=reserve(j,recovery.key,"timeout",later(7,32));assert.throws(()=>reserve(j,recovery.key,"unsafe-retry",later(7,33)),/not pending/);j=recordAttempt(j,recovery.key,"uncertain","timeout",later(7,32));assert.throws(()=>reserve(j,recovery.key,"unsafe-retry",later(7,33)),/not pending/);
  assert.throws(()=>recordResult(j,{...make(5),runId:"late"},later(7,34)),/stale occurrence/);
  j=recordResult(j,make(8,"partial"),end(8));assert.equal(view(j).incidents.length,2);
  const next=make(9);next.deployment.state="ERROR";next.aliasDiagnostic.status="review";next.aliasDiagnostic.conflicts=1;
  j=recordResult(j,next,end(9));assert.equal(view(j).incidents.filter(x=>!x.resolvedAt).length,2);
  j=recordMissing(j,"mlb-capture",t(10),end(10),30);assert.equal(view(j).incidents.filter(x=>!x.resolvedAt).length,3);
  j=recordResult(j,make(11),end(11));assert.equal(view(j).incidents.filter(x=>!x.resolvedAt).length,0);
+ // Additional delivery/order and daily consolidation QA.
+ let q=empty();q=recordResult(q,make(5,"failed"),end(5));q=recordResult(q,make(6),end(6));
+ const opening=view(q).outbox.find(n=>n.type==="opened"),closing=view(q).outbox.find(n=>n.type==="resolved");
+ assert.throws(()=>reserve(q,closing.key,"bad-order",later(6,32)),/earlier transition/);
+ assert.throws(()=>recordAttempt(q,opening.key,"accepted","no-reservation",later(6,32)),/reservation required/);
+ q=reserve(q,opening.key,"crashed",later(6,32));const recovered=JSON.parse(enc(q));
+ assert.equal(view(recovered).outbox[0].status,"reserved");
+ assert.throws(()=>reserve(recovered,opening.key,"new-sender",later(6,33)),/not pending/);
+ q=recordAttempt(recovered,opening.key,"uncertain","crashed",later(6,33));assert.equal(view(q).outbox[0].status,"uncertain");
+ assert.throws(()=>reserve(q,closing.key,"bad-order-2",later(6,34)),/earlier transition/);
+ let exhausted=recordResult(empty(),make(5,"failed"),end(5));const exhaustedKey=view(exhausted).outbox[0].key;
+ for(let n=1;n<=3;n++){exhausted=reserve(exhausted,exhaustedKey,"reject-"+n,later(5,31+n));exhausted=recordAttempt(exhausted,exhaustedKey,"rejected","reject-"+n,later(5,31+n));}
+ assert.equal(view(exhausted).outbox[0].status,"exhausted");
+ assert.throws(()=>reserve(exhausted,exhaustedKey,"reject-4",later(5,35)),/not pending/);
+ const day="2026-12-06",summaryAt=day+"T15:45:00.000Z";
+ const daily=(task,h,m)=>{
+  const start=day+"T"+h+":"+m+":00.000Z",finish=new Date(Date.parse(start)+60000).toISOString(),r={...make(6),task,runId:"daily-"+task,scheduledAt:start,startedAt:start,finishedAt:finish};
+  if(task==="audit"){r.coverage=null;r.records=null;r.aliasDiagnostic=null;r.checks=["historical-integrity","deployment-match","capture-evidence"].map(name=>({name,status:"pass",evidence:"Fixture"}));}
+  else{const roster=CATALOG[task];r.coverage={expected:roster.length,verified:roster.length,failed:0,pending:0,verifiedIds:[...roster],failedIds:[],pendingIds:[]};if(task!=="mlb-capture")r.aliasDiagnostic=null;}
+  return r;
+ };
+ const slots=[daily("lmp-capture","14","00"),daily("lmb-capture","14","30"),daily("mlb-capture","15","00"),daily("audit","15","30")];let dayJournal=empty();
+ for(const r of slots.slice(0,3))dayJournal=recordResult(dayJournal,r,r.finishedAt);
+ assert.throws(()=>queueSummary(dayJournal,day,summaryAt),/missing daily task audit/);
+ dayJournal=recordResult(dayJournal,slots[3],slots[3].finishedAt);dayJournal=queueSummary(dayJournal,day,summaryAt);
+ assert.equal(view(dayJournal).outbox.length,1);assert.equal(view(dayJournal).outbox[0].runs.length,4);
+ assert.deepEqual(queueSummary(dayJournal,day,summaryAt),dayJournal);
+ const summaryKey=view(dayJournal).outbox[0].key;dayJournal=reserve(dayJournal,summaryKey,"daily-send",summaryAt);dayJournal=recordAttempt(dayJournal,summaryKey,"accepted","daily-send",summaryAt);
+ assert.equal(view(dayJournal).outbox[0].status,"accepted");
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"diamante-incident-qa-")),file=path.join(dir,"journal.json");
  try{
   atomic(file,enc(empty()));const initial=sha(enc(empty())),saved=commit(file,initial,()=>j);
@@ -159,7 +233,7 @@ function selfTest(){
   fs.writeFileSync(file,"{bad");assert.throws(()=>read(file,saved.digest),/checkpoint/);
   atomic(file,enc(j));assert.equal(read(file,saved.digest).digest,saved.digest);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
- console.log("Diamante incident journal: lifecycle, dedup, escalation, recovery, uncertain delivery, retry and isolated persistence OK");
+ console.log("Diamante incident journal: lifecycle, reservation, delivery ordering, retry, crash quarantine, daily summary and isolated persistence OK");
 }
-module.exports={empty,recordResult,recordMissing,recordAttempt,view,read,commit};
+module.exports={empty,recordResult,recordMissing,reserve,recordAttempt,queueSummary,view,read,commit};
 if(require.main===module){if(process.argv.length===3&&process.argv[2]==="--self-test")selfTest();else{console.error("Isolated QA only: --self-test");process.exitCode=1;}}
