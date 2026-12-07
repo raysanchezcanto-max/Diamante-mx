@@ -248,13 +248,22 @@ export function explicitLmpTechnicalNotice(text:string,viewingClub:string):{rows
  const raw=text.trim();
  const change=raw.match(/^(.+?)\s+informa la activación de\s+([^,;.!?]+?)\s+como\s+(m[aá]nager);\s+regresando como (entrenador de banca|coach de banca)\s+([^,;.!?]+?)\.?$/iu);
  const group=change?null:raw.match(/^(.+?)\s+informa la baja del (m[aá]nager)\s+([^,;.!?]+?)\s+y de\s+([^,;.!?]+?)\.\s*Activando en su lugar,\s*como (m[aá]nager) a\s+([^,;.!?]+?),\s*como (entrenador de tercera base|coach de tercera base) a\s+([^,;.!?]+?),\s*y como (entrenador de primera base|coach de primera base) a\s+([^,;.!?]+?)\.?$/iu);
- if(!change&&!group)return null;
- if(canonicalLmpClub((change??group!)[1])!==viewer)return null;
+ const appointment=raw.match(/^(.+?)\s+informa la alta como (m[aá]nager) de\s+([^,;.!?]+?);\s+de igual forma,\s+([^,;.!?]+?)\s+pasa a ser (entrenador de banca|coach de banca) de nueva cuenta\.?$/iu);
+ const appointments=raw.match(/^(.+?)\s+informa la alta como (m[aá]nager) a\s+([^,;.!?]+?);\s+además del (entrenador de pitcheo|coach de pitcheo)\s+([^,;.!?]+?)\.\s+De igual forma,\s+([^,;.!?]+?)\s+pasa a ser (entrenador de banca|coach de banca)\s+y\s+([^,;.!?]+?),\s+(entrenador de catcheo|coach de catcheo)\.?$/iu);
+ if(!change&&!group&&!appointment&&!appointments)return null;
+ if(canonicalLmpClub((change??group??appointment??appointments!)[1])!==viewer)return null;
  const valid=(s:string)=>explicitName(s)===s.trim()&&!canonicalLmpClub(s)&&!/\b(?:jugadores?|entrenadores?|coach|manager|mánager|otros|plantilla|equipo)\b/i.test(s)&&!/\s+y\s+/i.test(s);
  const make=(name:string,role:string,action:string):PersonRow=>({name:name.trim(),role:role.toLowerCase().replace(/^manager$/,"mánager"),action,group:"Cuerpo técnico"});
  if(change){
   if(![change[2],change[5]].every(valid)||change[2]===change[5])return null;
   return {rows:[make(change[2],change[3],"Nombramiento"),make(change[5],change[4],"Regreso")],unclassifiedNames:[]};
+ }
+ if(appointment||appointments){
+  const names=appointment?[appointment[3],appointment[4]]:[appointments![3],appointments![5],appointments![6],appointments![8]];
+  if(!names.every(valid)||new Set(names.map(s=>s.trim().toLocaleLowerCase("es"))).size!==names.length)return null;
+  if(appointment)return {rows:[make(appointment[3],appointment[2],"Nombramiento"),make(appointment[4],appointment[5],"Regreso")],unclassifiedNames:[]};
+  const p=appointments!;
+  return {rows:[make(p[3],p[2],"Nombramiento"),make(p[5],p[4],"Nombramiento"),make(p[6],p[7],"Reasignación"),make(p[8],p[9],"Reasignación")],unclassifiedNames:[]};
  }
  const g=group!;
  const names=[g[3],g[4],g[6],g[8],g[10]];
