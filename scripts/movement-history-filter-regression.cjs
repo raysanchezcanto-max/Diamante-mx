@@ -619,6 +619,30 @@ for(const fixture of technicalNotices){
 }
 assert.equal(explicitLmpTechnicalNotice("Yaquis de Obregón activa al lanzador Juan Pérez por decisión del manager.","Yaquis de Obregón"),null);
 assert.equal(explicitLmpTechnicalNotice("Jaguares de Nayarit informa la activación de José Miranda, desactivando en su lugar a Obed Balderas. Además, informa la baja del entrenador de pitcheo Miguel Ángel López, dando de alta a Keone Kela.","Jaguares de Nayarit"),null);
+
+const recentStaffNotices=[
+ {club:"Tomateros de Culiacán",description:"Tomateros de Culiacán informa la alta como manager de Juan Gabriel Castro; de igual forma, Robinson Cancel pasa a ser entrenador de banca de nueva cuenta.",names:["Juan Gabriel Castro","Robinson Cancel"],roles:["mánager","entrenador de banca"],actions:["Nombramiento","Regreso"]},
+ {club:"Venados de Mazatlán",description:"Venados de Mazatlán informa la alta como manager a Roberto Vizcarra; además del entrenador de pitcheo Martín Enriquez. De igual forma, Rafy Valenzuela pasa a ser entrenador de banca y Alfredo Meza, entrenador de catcheo.",names:["Roberto Vizcarra","Martín Enriquez","Rafy Valenzuela","Alfredo Meza"],roles:["mánager","entrenador de pitcheo","entrenador de banca","entrenador de catcheo"],actions:["Nombramiento","Nombramiento","Reasignación","Reasignación"]}
+];
+for(const fixture of recentStaffNotices){
+ const result=explicitLmpTechnicalNotice(fixture.description,fixture.club);
+ assert.ok(result,fixture.club);
+ assert.deepEqual(result.rows.map(x=>x.name),fixture.names);
+ assert.deepEqual(result.rows.map(x=>x.role),fixture.roles);
+ assert.deepEqual(result.rows.map(x=>x.action),fixture.actions);
+ assert.ok(result.rows.every(x=>x.group==="Cuerpo técnico"));
+ assert.deepEqual(result.unclassifiedNames,[]);
+ const projected=projectMovementCards([{key:"2026-12-05",league:"LMP",club:fixture.club,date:"2026-12-05",label:"Cuerpo técnico",description:fixture.description,people:result.rows,detailRows:result.rows,links:[],officialRegister:true}]);
+ assert.equal(projected.length,1);
+ assert.deepEqual(projected[0].typeIds,["staff"]);
+ assert.deepEqual(movementCardFilterGroups(projected[0]),["staff"]);
+ assert.equal(movementDescription(projected[0]),fixture.description);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description,"Águilas de Mexicali"),null);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description+" Además, activa al lanzador Juan Pérez.",fixture.club),null);
+ assert.equal(explicitLmpTechnicalNotice(fixture.description.replace("informa","no informa"),fixture.club),null);
+ assert.ok(explicitLmpTechnicalNotice(fixture.description.replaceAll("entrenador","coach"),fixture.club));
+}
+console.log("LMP December 5 explicit multi-person technical appointments: OK");
 const {parseLmpCaptureRecords}=require("../lib/lmpCaptureRecords.ts");
 const originalLmpRaw={response:{movements:[{transactionDate:"2026-12-03",description:"  El club da de alta al coach Juan Pérez.  "},{transactionDate:"2026-12-03",description:"Otra operación."}]}};
 assert.deepEqual(parseLmpCaptureRecords(originalLmpRaw),[{date:"2026-12-03",description:"El club da de alta al coach Juan Pérez."},{date:"2026-12-03",description:"Otra operación."}]);
