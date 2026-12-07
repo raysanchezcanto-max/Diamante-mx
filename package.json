@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && npm run test:mlb-aliases && npm run test:mlb-alias-ledger && npm run test:mlb-alias-persistence && npm run test:execution-status && npm run test:incident-journal && npm run test:alert-mailbox && npm run test:mailbox-consumer && npm run test:capture-checkpoint && npm run test:lmp-resumable-pilot && npm run test:capture-crash && npm run test:lmp-archive-persistence && npm run test:publication-coordinator && npm run test:lmp-integrated-shadow && next build",
+    "build": "npm run test:lmp-youtube && npm run test:lmp-postgame && npm run test:lmp-overnight && npm run test:club-profiles && npm run test:club-statistics && npm run test:game-cards && npm run test:mlb-profiles && npm run test:news && npm run test:mlb-aliases && npm run test:mlb-alias-ledger && npm run test:mlb-alias-persistence && npm run test:execution-status && npm run test:incident-journal && npm run test:alert-mailbox && npm run test:mailbox-consumer && npm run test:capture-checkpoint && npm run test:lmp-resumable-pilot && npm run test:capture-crash && npm run test:lmp-archive-persistence && npm run test:publication-coordinator && npm run test:lmp-integrated-shadow && npm run test:lmp-portable-checkpoint && next build",
     "start": "next start",
     "test:lmp-youtube": "node scripts/lmp-youtube-regression.cjs",
     "test:lmp-postgame": "node scripts/lmp-postgame-regression.cjs",
@@ -36,7 +36,8 @@
     "test:capture-crash": "node scripts/diamante-capture-crash-qa.cjs --self-test",
     "test:lmp-archive-persistence": "node scripts/lmp-archive-persistence-qa.cjs --self-test",
     "test:publication-coordinator": "node scripts/diamante-publication-coordinator-qa.cjs --self-test",
-    "test:lmp-integrated-shadow": "node scripts/lmp-integrated-shadow.cjs --self-test"
+    "test:lmp-integrated-shadow": "node scripts/lmp-integrated-shadow.cjs --self-test",
+    "test:lmp-portable-checkpoint": "node scripts/lmp-portable-checkpoint-qa.cjs --self-test"
   },
   "dependencies": {
     "next": "latest",
