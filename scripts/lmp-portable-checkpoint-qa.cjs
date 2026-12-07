@@ -54,7 +54,8 @@ function validate(s,b,fixture=false){
 }
 function snapshot(db,b,fixture=false){
  const x=db.prepare("SELECT * FROM identity").get();fail(x&&hash(x.body)===x.digest,"identity digest");
- const s={version:1,mode:"shadow-portable-qa",operational:false,publicationAllowed:false,identity:JSON.parse(x.body),clubs:Object.fromEntries(IDS.map(id=>[id,db.prepare("SELECT * FROM clubs WHERE id=?").get(id)])),plan:db.prepare("SELECT * FROM plan WHERE id=1").get()||null};
+ const s={version:1,mode:"shadow-portable-qa",operational:false,publicationAllowed:false,identity:JSON.parse(x.body),clubs:Object.fromEntries(IDS.map(id=>[id,{...db.prepare("SELECT * FROM clubs WHERE id=?").get(id)}])),plan:null};
+ const stored=db.prepare("SELECT * FROM plan WHERE id=1").get();if(stored)s.plan={...stored};
  return validate(s,b,fixture);
 }
 function inspect(file,b,fixture=false){
