@@ -8,6 +8,10 @@
     "clubs": {
       "aguilas": [
         {
+          "date": "2099-12-31",
+          "description": "[QA ONLY] synthetic movement fixture — never publish to production"
+        },
+        {
           "date": "2026-12-06",
           "description": "Águilas de Mexicali informa la activación de Ángel López Atondo; desactivando a Sergio Garcia-Repper."
         },
