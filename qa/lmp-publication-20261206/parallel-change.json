@@ -1,0 +1,6 @@
+{
+  "mode": "QA_ONLY_NEVER_MERGE",
+  "operational": false,
+  "purpose": "independent parallel metadata change",
+  "base": "f9ab1254f5359e40f481cbdf1207e22562bf8ec4"
+}
