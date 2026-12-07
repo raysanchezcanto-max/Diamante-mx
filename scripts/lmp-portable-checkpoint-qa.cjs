@@ -46,7 +46,7 @@ function validate(s,b,fixture=false){
    fail(!replay&&c.evidence===null&&c.digest===null,"unverified evidence");
    if(c.state==="pending")fail(c.attempts===0&&c.token===null&&c.reason===null,"pending state");
    else if(c.state==="reserved")fail(c.attempts>0&&uuid(c.token)&&c.reason===null,"quarantine state");
-   else fail(c.state==="failed"&&c.attempts>0&&c.token===null&&["http","timeout-or-network","invalid-response"].includes(c.reason),"failure state");
+   else fail(c.state==="failed"&&c.attempts>0&&c.token===null&&["http","timeout-or-network","invalid-response","interrupted-confirmed-offline"].includes(c.reason),"failure state");
   }
  }
  if(s.plan!==null)fail(exact(s.plan,["id","body","digest"])&&s.plan.id===1&&typeof s.plan.body==="string"&&hash(s.plan.body)===s.plan.digest&&Object.values(s.clubs).every(c=>c.state==="verified"),"plan integrity");
