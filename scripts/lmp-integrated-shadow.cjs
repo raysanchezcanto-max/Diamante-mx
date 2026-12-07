@@ -108,4 +108,5 @@ async function main(){
   console.log(JSON.stringify({...compact(p),called}));
  }finally{db.close();}
 }
+module.exports={baseline,open,makePlan,compact,batch};
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
