@@ -50,6 +50,18 @@ if [[ "$MODE" != --recover ]]; then
   GUARD="$BASE/bin/lenovo-lmp-source-guard-qa.cjs"
   [[ -f "$GUARD" && ! -L "$GUARD" && "$(git hash-object "$GUARD")" == "0fe3332853f53f02f7f5516efc435a5d2ca87fd9" ]] || block "source guard drift"
   "$NODE" "$LINK" --preflight
+  "$NODE" - "$APPROVED" "$HOST" <<'NODE'
+const assert=require("node:assert/strict");
+const [head,host]=process.argv.slice(2);
+(async()=>{
+ const r=await fetch("https://diamante-mx.vercel.app/api/history/lmp/aguilas",{method:"HEAD",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
+ assert.equal(r.status,200);
+ assert.equal(r.headers.get("x-diamante-commit"),head);
+ assert.equal(r.headers.get("x-diamante-deployment"),host);
+ assert.equal(await r.text(),"");
+ console.log("SOURCE PREFLIGHT: OK");
+})().catch(e=>{console.error("SOURCE PREFLIGHT BLOCKED: "+e.message);process.exitCode=65;});
+NODE
   if [[ "$MODE" == --daily-preflight ]]; then
     echo "DAILY PREFLIGHT ONLY: no capture, no reservation"
     exit 0
