@@ -1,4 +1,4 @@
-import { archivedLmpMovements, mergeLmpRosterHistory } from "./archivedLmpMovements";
+import { archivedLmpMovements, mergeLmpRosterHistory, collapseReviewedLmpVariants } from "./archivedLmpMovements";
 import {cache} from "react";
 import type { LmpClubNews, LmpClubPlayer, LmpClubRecord, AlgodonerosFixture } from "./lmpAlgodonerosContent";
 import { localizeLmpMovement, spanishBaseballRole } from "./baseballSpanishTerms";
@@ -128,5 +128,5 @@ export const getLmpDirectoryMovements=cache(async(id:number):Promise<LmpDirector
   return [{date,description:localizeLmpMovement(description)}];
  });
  // No atribuir cambios del cuerpo técnico al API de altas y bajas de jugadores.
- return [...mergeLmpRosterHistory(rosterMovements,archive),...staff].sort((a,b)=>b.date.localeCompare(a.date));
+ return [...collapseReviewedLmpVariants(mergeLmpRosterHistory(rosterMovements,archive)),...staff].sort((a,b)=>b.date.localeCompare(a.date));
 });
