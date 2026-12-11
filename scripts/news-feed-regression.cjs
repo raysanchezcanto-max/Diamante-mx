@@ -917,7 +917,20 @@ for(const path of ["app/equipos/mlb/[id]/page.tsx","app/equipos/lmb/[slug]/page.
 }
 check(read("components/MovementPeopleDetails.tsx").includes("desglose parcial")&&!read("components/MovementPeopleDetails.tsx").includes("<MovementGeminiDetails"),"Single movement presentation with visible partial source");
 
-const {archivedLmpMovements,mergeLmpRosterHistory}=require("../lib/archivedLmpMovements.ts");
+const {archivedLmpMovements,mergeLmpRosterHistory,collapseReviewedLmpVariants}=require("../lib/archivedLmpMovements.ts");
+const reviewedA={date:"2026-12-10",description:"Águilas de Mexicali activa al lanzador Sergio Garcia-Repper, desactivando a Brandon Jaime."};
+const reviewedB={date:"2026-12-10",description:"Águilas de Mexicali informa la activación de Sergio Garcia-Repper, desactivando a Brandon Jaime."};
+check(mergeLmpRosterHistory([reviewedA,reviewedB],[]).length===2,"Raw LMP source variants are preserved");
+for(const rows of [[reviewedA,reviewedB],[reviewedB,reviewedA]]){
+ const visible=collapseReviewedLmpVariants(rows);
+ check(visible.length===1&&visible[0]===reviewedA,"Reviewed pair displays complete original text independent of source order");
+}
+check(collapseReviewedLmpVariants([reviewedB])[0]===reviewedB,"Single alternate never disappears when preferred text absent");
+for(const other of [{...reviewedB,date:"2026-12-11"},{...reviewedB,description:reviewedB.description.replace("Brandon Jaime","Otro Jugador")},{...reviewedB,description:reviewedB.description.replace("Sergio Garcia-Repper","Otro Lanzador")},{...reviewedB,description:reviewedB.description+" Además, devuelve a otro jugador a la bolsa."}]){
+ check(collapseReviewedLmpVariants([reviewedA,other]).length===2,"Different date, players or additional facts stay visible");
+}
+check(read("lib/lmpClubDirectoryData.ts").includes("collapseReviewedLmpVariants(mergeLmpRosterHistory(rosterMovements,archive))"),"LMP shared directory applies reviewed equivalence only to display");
+
 const savedCaneros=archivedLmpMovements("caneros");
 const savedMixed=savedCaneros.filter(r=>r.date==="2025-12-18"&&r.description.includes("Yahir Gámez")&&r.description.includes("Félix Fermín"));
 check(savedMixed.length===1,"Previously observed mixed bulletin preserved exactly once");
