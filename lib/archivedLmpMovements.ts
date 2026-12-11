@@ -21,3 +21,15 @@ export function mergeLmpRosterHistory<T extends ArchivedLmpMovement>(recent:read
   seen.add(key);return true;
  }).sort((a,b)=>b.date.localeCompare(a.date));
 }
+
+/** Editorial equivalence, restricted to the reviewed pair. Never removes
+ * raw source records from the archive or combines unreviewed player names.
+ */
+export function collapseReviewedLmpVariants<T extends ArchivedLmpMovement>(rows:readonly T[]):T[]{
+ const day="2026-12-10";
+ const preferred="Águilas de Mexicali activa al lanzador Sergio Garcia-Repper, desactivando a Brandon Jaime.";
+ const alternate="Águilas de Mexicali informa la activación de Sergio Garcia-Repper, desactivando a Brandon Jaime.";
+ const normalize=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
+ const present=rows.some(r=>r.date===day&&normalize(r.description)===preferred);
+ return rows.filter(r=>!(present&&r.date===day&&normalize(r.description)===alternate));
+}
