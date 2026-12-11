@@ -24,7 +24,7 @@ check_engine() {
 check_engine scripts/diamante-execution-status.cjs f18f0ac2555d251d2a5264d8f2ed17f44bd05a06
 check_engine scripts/lmp-resumable-readonly-pilot.cjs ad93ab91efeeddd6d5e7943525045aa38f9484e1
 check_engine scripts/lmp-integrated-shadow.cjs 0dfe98030d658e15fc87404f467de6ebf8e55239
-check_engine scripts/lmp-portable-checkpoint-qa.cjs ad6ac7f45c8d985986769b0baff0a6eb4ce1cf
+check_engine scripts/lmp-portable-checkpoint-qa.cjs ad6ac7f45c8d985986769b0baff0a6eb4ce1cecf
 check_engine scripts/lmp-shadow-supervised-qa.cjs fb14952896166ea16ceb2880efd8645ef236f8d8
 check_engine lib/baseballSpanishTerms.ts 3f82227b10343277cb0a48f8041066284faf51dc
 # Reject deletion or alteration of the original historical floor, even on a reviewed HEAD.
