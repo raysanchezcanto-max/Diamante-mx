@@ -3,6 +3,22 @@
   "clubs": {
     "aguilas": [
       {
+        "date": "2026-12-10",
+        "description": "Águilas de Mexicali activa al lanzador Sergio Garcia-Repper, desactivando a Brandon Jaime."
+      },
+      {
+        "date": "2026-12-10",
+        "description": "Águilas de Mexicali informa la activación de Sergio Garcia-Repper, desactivando a Brandon Jaime."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Águilas de Mexicali informa la activación del receptor Brandon Jaime, desactivando a Roberto Misael González."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Águilas de Mexicali informa la activación de Roberto González, Antonio Castañeda y Gabriel Ponce. Desactivando a Phillip Evans, Ángel López Atondo y Yamil Castillo."
+      },
+      {
         "date": "2026-12-06",
         "description": "Águilas de Mexicali informa la activación de Ángel López Atondo; desactivando a Sergio Garcia-Repper."
       },
@@ -229,6 +245,18 @@
     ],
     "naranjeros": [
       {
+        "date": "2026-12-10",
+        "description": "Naranjeros de Hermosillo informa la activación de Nick Margevicius y Enrique Castillo, desactivando a Jimmy Burnette y Rolando Mora."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Naranjeros de Hermosillo informa la activación de Rolando Mora, José Albertos, Cristhofer Lozoya y Sergio Burruel. Desactivando a Augusto Mendieta, Joel Ibarra, Enrique Castillo y Agustín Acosta."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Naranjeros de Hermosillo informa la activación de Omar Muñoz y Edson García, desactivando a Wilmer Ríos y Reivaj García."
+      },
+      {
         "date": "2026-12-06",
         "description": "Naranjeros de Hermosillo informa la activación de Alan Rangel, Colten Brewer, Enrique Castillo y Joel Ibarra. Desactivando a Fernando Salas, Blake Cederlind, Cristhofer Lozoya y Eduardo Vera."
       },
@@ -454,6 +482,22 @@
       }
     ],
     "yaquis": [
+      {
+        "date": "2026-12-09",
+        "description": "Yaquis de Obregón informa la activación de Víctor Márquez, desactivando a Cristian Alvarado."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Yaquis de Obregón cede los derechos definitivos de Luis Urías al Club Naranjeros de Hermosillo. Recibiendo a cambio los derechos de Wilmer Ríos, Reivaj García y Ángel Gabriel Hernández."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Yaquis de Ciudad Obregón cede los derechos de Wilmer Ríos al Club Algodoneros de Guasave. Recibiendo a cambio los derechos definitivos de Ángel Arredondo."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Yaquis de Ciudad Obregón informa la desactivación de Víctor Márquez, activando en su lugar a Reivaj García."
+      },
       {
         "date": "2026-12-05",
         "description": "Yaquis de Obregón informa la activación de Calvin Estrada, desactivando a Connor Sadzeck."
@@ -693,6 +737,18 @@
     ],
     "caneros": [
       {
+        "date": "2026-12-10",
+        "description": "Cañeros de Los Mochis informa la desactivación de Raúl Castellón, activando en su lugar a Luis Roberto Urías."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Cañeros de Los Mochis informa la desactivación de Erubiel Armenta, activando en su lugar a Raúl Castellón."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Cañeros de Los Mochis informa la desactivación de Irving Cota, activando en su lugar a Erubiel Armenta."
+      },
+      {
         "date": "2026-12-06",
         "description": "Cañeros de Los Mochis informa la activación de Irving Cota, desactivando a Raúl Castellón."
       },
@@ -923,6 +979,10 @@
     ],
     "tomateros": [
       {
+        "date": "2026-12-08",
+        "description": "Tomateros de Culiacán informa la activación del lanzador derecho Florencio Serrano. Desactivando a Fernando Villegas."
+      },
+      {
         "date": "2026-12-05",
         "description": "Tomateros de Culiacán informa la activación de Luis Patiño, desactivando a Jesús Higuera."
       },
@@ -1152,6 +1212,18 @@
       }
     ],
     "venados": [
+      {
+        "date": "2026-12-10",
+        "description": "Venados de Mazatlán informa la activación de Ernesto Borges y Edgar Rodríguez. Desactivando a Hendrick Briones y Héctor Jacquez."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Venados de Mazatlán desactiva a Jesús Corralez y Edgar Rodríguez. Activando en su lugar a Bryan Corral y Hendrick Briones."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Venados de Mazatlán informa la activación de Víctor Morales y Edgar Rodríguez. Desactivando a Hendrick Briones y Ernesto Borges."
+      },
       {
         "date": "2026-12-06",
         "description": "Venados de Mazatlán informa la activación de los lanzadores derechos Hendrick Briones y Jesús Corralez. Desactivando a Víctor Morales y Edgar Rodríguez."
@@ -1395,6 +1467,18 @@
     ],
     "jaguares": [
       {
+        "date": "2026-12-10",
+        "description": "Jaguares de Nayarit informa la desactivación de Randy Acosta, Adolfo Ramírez, Porfirio Guerrero y Chrsitian Mejia. Activando a Faustino Carrera, Edwin Zamudio, Marco Fregozo y José Miranda."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Jaguares de Nayarit informa la desactivación de Marco Fregozo y Edwin Zamudio; activando en su lugar a José Soria y Randy Acosta."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Jaguares de Nayarit informa la activación de Diego Hernández, Adolfo Ramírez y Manuel Orduño. Desactivando a José Miranda, Randy Acosta y Juan Pablo López."
+      },
+      {
         "date": "2026-12-06",
         "description": "Jaguares de Nayarit informa la activación de Marco Antonio Fregozo y Randy Acosta; desactivando a José Soria y José Miranda."
       },
@@ -1620,6 +1704,14 @@
       }
     ],
     "charros": [
+      {
+        "date": "2026-12-10",
+        "description": "Charros de Jalisco informa la activación de Oscar Valenzuela, desactivando a Dario Gardea."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Charros de Jalisco informa la activación de Jonathan López, Nolan Blackwood y Carlos Baez. Desactivando a Patrick Murphy, Jared Serna y Axel Muñoz."
+      },
       {
         "date": "2026-12-06",
         "description": "Charros de Jalisco informa la activación de Jesús Córdova, desactivando al lanzador Manny Bañuelos."
@@ -1850,6 +1942,14 @@
       }
     ],
     "mayos": [
+      {
+        "date": "2026-12-09",
+        "description": "Mayos de Navojoa informa la activación de Luis Villavicencio, desactivando a André Sánchez."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Mayos de Navoja informa la desactivación de Luis Villavicencio y Eduardo Mares. Activando en su lugar a Alejandro Quezada y Jonathan Cortes."
+      },
       {
         "date": "2026-12-06",
         "description": "Mayos de Navojoa informa la activación de Eduardo Mares, desactivando a Alejandro Quezada."
@@ -2088,6 +2188,18 @@
       }
     ],
     "algodoneros": [
+      {
+        "date": "2026-12-10",
+        "description": "Algodoneros de Guasave informa la activación de Heber Villalobos, desactivando a Víctor Rodríguez."
+      },
+      {
+        "date": "2026-12-09",
+        "description": "Algodoneros de Guasave activa a Juan David Yépez y Víctor Rodríguez; desactivando en su lugar a Kristian Delgado y Heber Villalobos."
+      },
+      {
+        "date": "2026-12-08",
+        "description": "Algodoneros de Guasave informa la activación de Josué Gómez, Ángel Erro, Sergio Pérez y Heber Villalobos. Desactivando a Kevin Ribón, Yael Romero, Víctor Rodríguez y Manuel Octavio Castro; además de devolver a la bolsa de la liga al catcher Xorge Carrillo."
+      },
       {
         "date": "2026-12-06",
         "description": "Algodoneros de Guasave informa la activación de Kevin Ribón y Víctor Rodríguez. Desactivando a Joel Rangel y Josué Gómez."
