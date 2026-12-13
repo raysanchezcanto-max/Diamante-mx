@@ -3,6 +3,10 @@
   "clubs": {
     "aguilas": [
       {
+        "date": "2026-12-11",
+        "description": "Águilas de Mexicali informa la activación de Ángel López Atondo y Yamil Castillo. Desactivando a Touki Toussaint y Ernesto Zaragoza."
+      },
+      {
         "date": "2026-12-10",
         "description": "Águilas de Mexicali activa al lanzador Sergio Garcia-Repper, desactivando a Brandon Jaime."
       },
@@ -245,6 +249,10 @@
     ],
     "naranjeros": [
       {
+        "date": "2026-12-11",
+        "description": "Naranjeros de Hermosillo informa la activación del infield Luis Urías, desactivando al outfield Miguel Guzmán."
+      },
+      {
         "date": "2026-12-10",
         "description": "Naranjeros de Hermosillo informa la activación de Nick Margevicius y Enrique Castillo, desactivando a Jimmy Burnette y Rolando Mora."
       },
@@ -482,6 +490,10 @@
       }
     ],
     "yaquis": [
+      {
+        "date": "2026-12-11",
+        "description": "Yaquis de Obregón informa la activación de Cristian Alvarado y Eury Ramos, desactivando a Jesús Luna."
+      },
       {
         "date": "2026-12-09",
         "description": "Yaquis de Obregón informa la activación de Víctor Márquez, desactivando a Cristian Alvarado."
@@ -737,6 +749,10 @@
     ],
     "caneros": [
       {
+        "date": "2026-12-11",
+        "description": "Cañeros de Los Mochis informa la activación del lanzador Daniel Duarte, desactivando a Luis Roberto Urías."
+      },
+      {
         "date": "2026-12-10",
         "description": "Cañeros de Los Mochis informa la desactivación de Raúl Castellón, activando en su lugar a Luis Roberto Urías."
       },
@@ -979,6 +995,10 @@
     ],
     "tomateros": [
       {
+        "date": "2026-12-11",
+        "description": "Tomateros de Culiacán informa la activación de Fernando Villegas, desactivando a Ramiro Peña."
+      },
+      {
         "date": "2026-12-08",
         "description": "Tomateros de Culiacán informa la activación del lanzador derecho Florencio Serrano. Desactivando a Fernando Villegas."
       },
@@ -1212,6 +1232,10 @@
       }
     ],
     "venados": [
+      {
+        "date": "2026-12-11",
+        "description": "Venados de Mazatlán informa la activación de Hendrick Briones y Jesús Corralez, desactivando a Ernesto Borges y Leonel Becerra."
+      },
       {
         "date": "2026-12-10",
         "description": "Venados de Mazatlán informa la activación de Ernesto Borges y Edgar Rodríguez. Desactivando a Hendrick Briones y Héctor Jacquez."
@@ -1467,6 +1491,10 @@
     ],
     "jaguares": [
       {
+        "date": "2026-12-11",
+        "description": "Jaguares de Nayarit informa la activación de Porfirio Guerrero y Cristian Mejia. Desactivando a Marco Fregozo y Brandon Villarreal."
+      },
+      {
         "date": "2026-12-10",
         "description": "Jaguares de Nayarit informa la desactivación de Randy Acosta, Adolfo Ramírez, Porfirio Guerrero y Chrsitian Mejia. Activando a Faustino Carrera, Edwin Zamudio, Marco Fregozo y José Miranda."
       },
@@ -1705,6 +1733,10 @@
     ],
     "charros": [
       {
+        "date": "2026-12-11",
+        "description": "Charros de Jalisco informa la activación de Darío Gardea, Axel Muñoz y Jimmy Endersby, desactivando a Carlos Baez, Irving Vázquez y Cade Gotta."
+      },
+      {
         "date": "2026-12-10",
         "description": "Charros de Jalisco informa la activación de Oscar Valenzuela, desactivando a Dario Gardea."
       },
@@ -1942,6 +1974,10 @@
       }
     ],
     "mayos": [
+      {
+        "date": "2026-12-11",
+        "description": "Mayos de Navojoa informa la activación de Eduardo Mares y André Sánchez, desactivando a Edwyn Valle y Denny Roman."
+      },
       {
         "date": "2026-12-09",
         "description": "Mayos de Navojoa informa la activación de Luis Villavicencio, desactivando a André Sánchez."
@@ -2188,6 +2224,10 @@
       }
     ],
     "algodoneros": [
+      {
+        "date": "2026-12-11",
+        "description": "Algodoneros de Guasave informa la activación de Francisco Córdoba y Jeff Ibarra; desactivando Heber Villalobos y Ángel Erro."
+      },
       {
         "date": "2026-12-10",
         "description": "Algodoneros de Guasave informa la activación de Heber Villalobos, desactivando a Víctor Rodríguez."
