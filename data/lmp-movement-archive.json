@@ -3,6 +3,10 @@
   "clubs": {
     "aguilas": [
       {
+        "date": "2026-12-13",
+        "description": "Águilas de Mexicali informa la activación de Roberto González y Brandon Jaime, desactivando a Alonso Becerra y Yamil Castillo."
+      },
+      {
         "date": "2026-12-11",
         "description": "Águilas de Mexicali informa la activación de Ángel López Atondo y Yamil Castillo. Desactivando a Touki Toussaint y Ernesto Zaragoza."
       },
@@ -248,6 +252,10 @@
       }
     ],
     "naranjeros": [
+      {
+        "date": "2026-12-13",
+        "description": "Naranjeros de Hermosillo informa la activación de Saúl Soto y Joel Ibarra, desactivando aCristhofer Lozoya y Orlando Gonzalez."
+      },
       {
         "date": "2026-12-11",
         "description": "Naranjeros de Hermosillo informa la activación del infield Luis Urías, desactivando al outfield Miguel Guzmán."
@@ -749,6 +757,10 @@
     ],
     "caneros": [
       {
+        "date": "2026-12-13",
+        "description": "Cañeros de Los Mochis informa la activación de Luis Miguel Romero y Miguel Ángel León, desactivando a Yoan López y Irving Cota."
+      },
+      {
         "date": "2026-12-11",
         "description": "Cañeros de Los Mochis informa la activación del lanzador Daniel Duarte, desactivando a Luis Roberto Urías."
       },
@@ -1233,6 +1245,14 @@
     ],
     "venados": [
       {
+        "date": "2026-12-13",
+        "description": "Venados de Mazatlán informa la activación de Héctor Villalobos, Víctor Morales y Alex Tolosa. Desactivando a Hendrick Briones, Guilermo Arvizu y Raúl Zoé Carrillo."
+      },
+      {
+        "date": "2026-12-13",
+        "description": "Venados de Mazatlán recibe los derechos del jugador Héctor Villalobos en calidad de préstamo por la temporada 2026-2027, proveniente de Jaguares de Nayarit."
+      },
+      {
         "date": "2026-12-11",
         "description": "Venados de Mazatlán informa la activación de Hendrick Briones y Jesús Corralez, desactivando a Ernesto Borges y Leonel Becerra."
       },
@@ -1491,6 +1511,10 @@
     ],
     "jaguares": [
       {
+        "date": "2026-12-13",
+        "description": "Jaguares de Nayarit informa la activación de Marco Fregozo y Aldo Nuñez, desactivando a José Miranda y Adolfo Ramírez."
+      },
+      {
         "date": "2026-12-11",
         "description": "Jaguares de Nayarit informa la activación de Porfirio Guerrero y Cristian Mejia. Desactivando a Marco Fregozo y Brandon Villarreal."
       },
@@ -1732,6 +1756,10 @@
       }
     ],
     "charros": [
+      {
+        "date": "2026-12-13",
+        "description": "Charros de Jalisco informa la activación de Axel Muñoz e Irving Vázquez, desactivando a Jared Serna y Darío Gardea."
+      },
       {
         "date": "2026-12-11",
         "description": "Charros de Jalisco informa la activación de Darío Gardea, Axel Muñoz y Jimmy Endersby, desactivando a Carlos Baez, Irving Vázquez y Cade Gotta."
@@ -2224,6 +2252,14 @@
       }
     ],
     "algodoneros": [
+      {
+        "date": "2026-12-13",
+        "description": "Algodoneros de Guasave informa la cesión de los derechos definitivos de Ian Saúl Medina y Kevin Antonio Ribón al Club de Béisbol Mayos de Navojoa, recibiendo a cambio a Edwyn Valle y Denny Román."
+      },
+      {
+        "date": "2026-12-13",
+        "description": "Algodoneros de Guasave informa la activación de Denny Román y Edwyn Valle, desactivando a Demetrio Gutiérrez y Nestor Anguamea."
+      },
       {
         "date": "2026-12-11",
         "description": "Algodoneros de Guasave informa la activación de Francisco Córdoba y Jeff Ibarra; desactivando Heber Villalobos y Ángel Erro."
